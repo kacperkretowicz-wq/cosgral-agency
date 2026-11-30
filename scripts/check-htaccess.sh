@@ -50,7 +50,7 @@ expect() {
 
 # The site
 for url in / /index.html /portfolio.html /o-nas.html /privacy-policy.html /uslugi/systemy-crm.html \
-  /portfolio-strona-mj.html /robots.txt /sitemap.xml /contact.php /i18n/copy.json \
+  /portfolio-strona-mj.html /robots.txt /sitemap.xml /llms.txt /contact.php /i18n/copy.json \
   /portfolio-media/graphics/manifest.json /vendor/three-0.170.0.module.min.js /touch-feel.js; do
   expect 200 "$url"
 done

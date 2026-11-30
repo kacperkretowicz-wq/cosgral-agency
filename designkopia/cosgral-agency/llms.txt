@@ -1,0 +1,43 @@
+# COSGRAL
+
+> COSGRAL (cosgral.agency) to polska agencja cyfrowa prowadzona przez dwóch programistów-założycieli. Projektuje i wdraża strony internetowe, aplikacje webowe, systemy CRM, automatyzacje procesów, pozycjonowanie SEO i GEO (widoczność w odpowiedziach AI) oraz grafikę i montaż wideo dla firm. Działa w całej Polsce, po polsku i po angielsku.
+>
+> COSGRAL is a Polish digital agency run by two developer founders: websites, web apps, CRM systems, process automation, SEO and GEO (visibility in AI answers), graphic design and video editing for businesses across Poland, in Polish and English.
+
+Zespół: Jakub Gral (CEO & Founder — frontend, design, automatyzacje) i Kacper Kosikowski (COO & Founder — aplikacje i systemy). Kontakt: kontakt@cosgral.pl, +48 533 790 518 (Jakub), +48 571 798 397 (Kacper). Bezpłatny audyt projektu przez formularz na stronie głównej.
+
+## Usługi
+
+- [Tworzenie stron internetowych](https://cosgral.pl/uslugi/tworzenie-stron-internetowych.html): strony wizytówkowe, landing page pod kampanie i rozbudowane serwisy firmowe — nowoczesny stack, szybkość i design.
+- [Projektowanie aplikacji](https://cosgral.pl/uslugi/projektowanie-aplikacji.html): panele klienckie, narzędzia wewnętrzne i integracje z API — aplikacje webowe pod realny proces pracy firmy.
+- [Pozycjonowanie SEO i GEO](https://cosgral.pl/uslugi/pozycjonowanie-seo-geo.html): pozycjonowanie w Google (SEO) i w odpowiedziach AI (GEO) — audyt techniczny, treści, dane strukturalne, mierzalne wyniki.
+- [Wdrażanie automatyzacji](https://cosgral.pl/uslugi/wdrazanie-automatyzacji.html): automatyzacja procesów sprzedażowych, marketingowych i operacyjnych.
+- [Systemy CRM](https://cosgral.pl/uslugi/systemy-crm.html): wdrożenie i konfiguracja CRM, migracja danych, automatyzacja lejka sprzedaży.
+- [Grafika i montaż wideo](https://cosgral.pl/uslugi/grafika-i-montaz-wideo.html): identyfikacja wizualna, grafika social media i montaż wideo produktowego.
+
+## Realizacje
+
+- [Wszystkie realizacje](https://cosgral.pl/portfolio.html): strony, systemy i automatyzacje, montaż wideo, grafiki.
+- [Juicy Events — strona internetowa](https://cosgral.pl/portfolio-strona-juicy-events.html): serwis agencji eventowej działającej w całej Polsce.
+- [Trove Archive — sklep internetowy](https://cosgral.pl/portfolio-strona-trove.html): e-commerce vintage luxury.
+- [Aleksandra Szczepanek — strona internetowa](https://cosgral.pl/portfolio-strona-aleksandra-szczepanek.html): makijażystka — pakiety ślubne, sklep ze szkoleniami online.
+- [MJ Social Media — landing page](https://cosgral.pl/portfolio-strona-mj.html): strona content creatora.
+- [CRM z mapą dla handlowców — TelForceOne S.A.](https://cosgral.pl/portfolio-telforceone-crm.html): baza klientów i mapa dla przedstawicieli handlowych.
+- [Kontrola stanów i prognozowanie — TelForceOne S.A.](https://cosgral.pl/portfolio-telforceone-forecast.html): stany magazynowe i prognoza zapotrzebowania.
+- [Generator kodów Code 39 — TelForceOne S.A.](https://cosgral.pl/portfolio-telforceone-code39.html): aplikacja do kodów kreskowych.
+- [Chatbot AI do wiadomości klientów](https://cosgral.pl/portfolio-chatbot-ai.html): Instagram, Facebook i WWW — FAQ, wyceny, przekazanie do konsultanta.
+- [CRM leadów i dealów](https://cosgral.pl/portfolio-crm-leady.html): leady, pipeline, notatki i przypomnienia.
+- [Panel sklepu i monitoring cen — Trove](https://cosgral.pl/portfolio-trove-panel.html): stany, marketplace i alerty.
+- [Workflow zamówienie → faktura → paczka — Trove](https://cosgral.pl/portfolio-trove-workflow.html): automatyzacja obsługi zamówień.
+- [Montaż wideo](https://cosgral.pl/portfolio-montaz.html) i [grafiki](https://cosgral.pl/portfolio-grafiki.html): rolki, reklamy i grafiki social media.
+
+## Firma
+
+- [O nas](https://cosgral.pl/o-nas.html): zespół i sposób pracy.
+- [Strona główna](https://cosgral.pl/): usługi, proces współpracy, FAQ i formularz kontaktowy.
+- Social media: [LinkedIn](https://www.linkedin.com/company/cosgral-agency), [Instagram](https://www.instagram.com/cosgral.agency), [Facebook](https://www.facebook.com/people/cosgralagency/61591582027536/).
+
+## Optional
+
+- [Polityka prywatności](https://cosgral.pl/privacy-policy.html)
+- [Mapa strony](https://cosgral.pl/sitemap.xml)
