@@ -210,7 +210,8 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
   .art-tile__art {inset:16% 7% 23%;}.web-word{font-size:12vw;}.apps-type{font-size:5.5vw;}.seo-type{font-size:6.7vw;}.auto-type{font-size:4.9vw;}.crm-type{font-size:8vw;}.creative-type{font-size:7vw;}
   .editorial-page .gyro-enable {font-size:9px;padding:10px 12px;border-radius:14px;}
   .browser-sheet {width:85%;height:44%;left:5%;}.browser-sheet::after{inset:18px 6px 6px;}
-  .project-gallery,.project-gallery[data-layout='grid'] {grid-template-columns:1fr 1fr;grid-template-rows:none;gap:30px 12px;}
+  .project-gallery,.project-gallery[data-layout='grid'] {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;gap:30px 12px;}
+  .project-gallery > * {min-width:0;}
   .project-gallery .project-card:nth-child(n) {grid-column:auto;grid-row:auto;}
   .project-gallery .project-card:nth-child(1),.project-gallery .project-card:nth-child(4) {grid-column:1/-1;}
   .project-gallery .project-card__art {aspect-ratio:.78;min-height:200px;}
