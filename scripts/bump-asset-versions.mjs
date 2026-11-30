@@ -20,7 +20,9 @@ const base = process.argv[2] || "origin/main";
 const changed = execFileSync("git", ["diff", "--name-only", base, "--", SITE], { cwd: ROOT, encoding: "utf8" })
   .split("\n")
   .concat(execFileSync("git", ["ls-files", "--others", "--exclude-standard", SITE], { cwd: ROOT, encoding: "utf8" }).split("\n"))
-  .filter((f) => /\.(css|js|mjs|json)$/.test(f) && !/manifest\.json$|\/vendor\//.test(f));
+  .filter((f) => /\.(css|js|mjs|json)$/.test(f) && !/manifest\.json$|\/vendor\//.test(f) && fs.existsSync(path.join(ROOT, f)));
+// copy.json is fetched by i18n.js with i18n.js's own ?v, so bump the loader too.
+if (changed.includes(`${SITE}/i18n/copy.json`) && !changed.includes(`${SITE}/i18n.js`)) changed.push(`${SITE}/i18n.js`);
 if (!changed.length) {
   console.log("No changed assets.");
   process.exit(0);
