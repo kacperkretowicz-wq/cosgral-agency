@@ -44,12 +44,17 @@ body.is-nav-menu-open.is-nav-services-expanded .home-cube-portal { filter: none;
   transition: color 180ms ease, text-shadow 240ms ease, transform 240ms cubic-bezier(.2,.8,.2,1);
 }
 .nav-overlay__list a::after { display:none !important; }
-.nav-overlay__list a:hover,
 .nav-overlay__list a:focus-visible {
   color:#fff;
   text-shadow:0 0 10px rgba(255,255,255,.55),0 0 26px rgba(164,199,255,.45);
   transform:scale(1.045);
 }
+@media (hover: hover) {
+  .nav-overlay__list a:hover {
+  color:#fff;
+  text-shadow:0 0 10px rgba(255,255,255,.55),0 0 26px rgba(164,199,255,.45);
+  transform:scale(1.045);
+} }
 .nav-overlay__list a:focus-visible { outline:1px solid rgba(255,255,255,.55); outline-offset:4px; border-radius:3px; }
 @media (prefers-reduced-motion:reduce) { .nav-overlay__list a {transition:none;} }
 html.is-nav-menu-open .nav-overlay__stage,

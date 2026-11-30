@@ -96,8 +96,10 @@ html[data-theme="light"] .cg-chat-launcher {
   box-shadow: none;
 }
 
-.cg-chat-launcher:hover {
+@media (hover: hover) {
+  .cg-chat-launcher:hover {
   transform: scale(1.06);
+}
 }
 
 .cg-chat-launcher:active {
@@ -494,9 +496,11 @@ html[data-theme="light"] .cg-chat-form input {
   transition: transform 0.35s var(--cg-chat-ease), opacity 0.2s ease, filter 0.2s ease;
 }
 
-.cg-chat-form button:hover:not(:disabled) {
+@media (hover: hover) {
+  .cg-chat-form button:hover:not(:disabled) {
   transform: scale(1.04);
   filter: brightness(1.06);
+}
 }
 
 .cg-chat-form button:disabled {

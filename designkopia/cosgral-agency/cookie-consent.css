@@ -88,8 +88,10 @@
   transition: color 0.15s ease;
 }
 
-.cookie-banner__link:hover {
+@media (hover: hover) {
+  .cookie-banner__link:hover {
   color: rgba(255, 255, 255, 0.75);
+}
 }
 
 @media (max-width: 480px) {

@@ -3,3 +3,5 @@
 .netlify
 
 .tmp-cosgral-hub/
+
+node_modules/

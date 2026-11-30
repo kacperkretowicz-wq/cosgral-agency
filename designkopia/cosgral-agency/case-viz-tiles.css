@@ -90,9 +90,14 @@
   transition: color 0.25s ease;
 }
 
-.case-viz-intro__index a:hover,
 .case-viz-intro__index a:focus-visible {
   color: var(--viz-ink);
+}
+
+@media (hover: hover) {
+  .case-viz-intro__index a:hover {
+  color: var(--viz-ink);
+}
 }
 
 .case-viz-intro__index span {
@@ -185,13 +190,21 @@
   transition: border-color 0.35s ease, box-shadow 0.45s ease;
 }
 
-.case-viz-tile__stage:hover,
 .case-viz-tile__stage:focus-within,
 .case-viz-tile.is-active .case-viz-tile__stage {
   border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
     0 40px 90px rgba(0, 0, 0, 0.72),
     0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) {
+  .case-viz-tile__stage:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
 }
 
 .case-viz-tile__stage::before {
@@ -268,7 +281,8 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  user-select: none;
+  -webkit-user-select: none;
+          user-select: none;
   pointer-events: auto;
   cursor: default;
 }
@@ -347,11 +361,18 @@
   font-weight: 500;
 }
 
-.viz-price-grid__cell.is-alert,
-.viz-price-grid__cell:hover {
+.viz-price-grid__cell.is-alert {
   border-color: rgba(255, 255, 255, 0.45);
   background: rgba(255, 255, 255, 0.08);
   transform: translateY(-2px);
+}
+
+@media (hover: hover) {
+  .viz-price-grid__cell:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
 }
 
 .viz-alert-feed {
@@ -435,10 +456,16 @@
 .viz-orbit__node:nth-child(5) { bottom: 4%; left: 42%; }
 .viz-orbit__node:nth-child(6) { top: 42%; left: 0; }
 
-.case-viz-tile.is-active .viz-orbit__node,
-.viz-orbit__node:hover {
+.case-viz-tile.is-active .viz-orbit__node {
   background: rgba(255, 255, 255, 0.12);
   transform: scale(1.08);
+}
+
+@media (hover: hover) {
+  .viz-orbit__node:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.08);
+}
 }
 
 .viz-gauge {
@@ -636,10 +663,16 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.viz-chat__actions button:hover,
 .viz-chat__actions button:focus-visible {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (hover: hover) {
+  .viz-chat__actions button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
 }
 
 .viz-map {
@@ -680,10 +713,16 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.viz-map__pin.is-on,
-.viz-map__pin:hover {
+.viz-map__pin.is-on {
   transform: translate(-50%, -50%) scale(1.25);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) {
+  .viz-map__pin:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12);
+}
 }
 
 .viz-barcode {

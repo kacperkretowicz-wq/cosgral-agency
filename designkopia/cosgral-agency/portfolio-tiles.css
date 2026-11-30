@@ -353,11 +353,17 @@ body.portfolio-page--tiles .portfolio-chapter__bg .sys-fan__more {
   cursor: pointer;
   transition: color 0.25s ease, opacity 0.25s ease, background 0.25s ease;
 }
-.portfolio-chapters__arrow:hover:not(:disabled),
 .portfolio-chapters__arrow:focus-visible:not(:disabled) {
   color: rgba(255, 255, 255, 0.95);
   background: rgba(255, 255, 255, 0.1);
   outline: none;
+}
+@media (hover: hover) {
+  .portfolio-chapters__arrow:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
 }
 .portfolio-chapters__arrow:disabled {
   opacity: 0.28;
@@ -376,10 +382,15 @@ body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__dot.is-active {
 body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow {
   color: rgba(0, 0, 0, 0.45);
 }
-body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:hover:not(:disabled),
 body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:focus-visible:not(:disabled) {
   color: rgba(0, 0, 0, 0.88);
   background: rgba(0, 0, 0, 0.08);
+}
+@media (hover: hover) {
+  body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:hover:not(:disabled) {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.08);
+}
 }
 .portfolio-chapters.is-expanded .portfolio-chapters__pager {
   opacity: 0;
@@ -702,7 +713,8 @@ body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:focus-vis
   inset: 0;
   z-index: 1;
   pointer-events: auto;
-  user-select: none;
+  -webkit-user-select: none;
+          user-select: none;
   touch-action: none;
 }
 .sys-fan__head {
@@ -845,11 +857,17 @@ body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:focus-vis
   cursor: pointer;
   transition: color 0.25s ease, opacity 0.25s ease, background 0.25s ease;
 }
-.sys-fan__arrow:hover,
 .sys-fan__arrow:focus-visible {
   color: rgba(255, 255, 255, 0.95);
   background: rgba(255, 255, 255, 0.1);
   outline: none;
+}
+@media (hover: hover) {
+  .sys-fan__arrow:hover {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
 }
 .sys-fan__arrow svg {
   display: block;
@@ -940,11 +958,17 @@ body.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__arrow:focus-vis
   cursor: pointer;
   transition: border-color 0.45s ease;
 }
-.sys-fan__more:hover,
 .sys-fan__more:focus-visible {
   color: #fff;
   border-color: #fff;
   outline: none;
+}
+@media (hover: hover) {
+  .sys-fan__more:hover {
+  color: #fff;
+  border-color: #fff;
+  outline: none;
+}
 }
 
 /* Catalog matches detail framing (closer); click only pulls back slightly */
@@ -1079,7 +1103,8 @@ body.portfolio-page--tiles .chapter-show__foot {
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.4);
   white-space: nowrap;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+          user-select: none;
 }
 .chapter-montaz__belt.reels-tiles,
 body.portfolio-page--tiles #montaz .reels-tiles {
