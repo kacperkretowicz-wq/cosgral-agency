@@ -11,4 +11,15 @@ DirectoryIndex index.html
 
   # Pretty URLs for other HTML pages
   RewriteRule ^o-nas/?$ /o-nas.html [R=301,L]
+
+  # Working files that sit in the repo folder but are not part of the site
+  # (tests, notes, generators, experiments). Deploys skip them now; this also
+  # closes copies uploaded by earlier deploys.
+  RewriteRule ^(test-output|archive|inspo|cg-mitosis|scripts|\.backup[^/]*)(/|$) - [F,L]
+  RewriteRule \.(py|pyc|md|sh|log)$ - [F,L,NC]
+  RewriteRule ^(efekty\.txt|layout-plan\.json|White_cube_logo_animation_[^/]*\.mp4)$ - [F,L]
+
+  # Old homepage variants and design labs: gone for good (410 tells search
+  # engines to drop them instead of indexing duplicate copies of the site).
+  RewriteRule ^(index-v2|index-v3|index_stable|index-bg-test|index-hero-video-test|efekty-lab|inspo|inspo-gallery|background-mockups-preview|Qwen_html_[^/]*)\.html$ - [G,L]
 </IfModule>

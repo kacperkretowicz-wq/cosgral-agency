@@ -25,7 +25,19 @@ lftp -u "$USER","$PASS" "$HOST" <<LFTP
 set ftp:ssl-allow no
 set net:timeout 30
 set net:max-retries 3
-mirror -R --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob .git* "$SRC/" "$REMOTE"
+mirror -R --verbose --parallel=4 \
+  --exclude-glob .DS_Store --exclude-glob .git* \
+  --exclude-glob test-output/ --exclude-glob archive/ --exclude-glob inspo/ \
+  --exclude-glob cg-mitosis/ --exclude-glob scripts/ --exclude-glob .backup*/ \
+  --exclude-glob node_modules/ \
+  --exclude-glob *.py --exclude-glob *.pyc --exclude-glob *.md --exclude-glob *.sh \
+  --exclude-glob efekty.txt --exclude-glob layout-plan.json \
+  --exclude-glob White_cube_logo_animation_*.mp4 \
+  --exclude-glob index-v2.html --exclude-glob index-v3.html --exclude-glob index_stable.html \
+  --exclude-glob index-bg-test.html --exclude-glob index-hero-video-test.html \
+  --exclude-glob efekty-lab.html --exclude-glob inspo.html --exclude-glob inspo-gallery.html \
+  --exclude-glob background-mockups-preview.html --exclude-glob Qwen_html_*.html \
+  "$SRC/" "$REMOTE"
 bye
 LFTP
 

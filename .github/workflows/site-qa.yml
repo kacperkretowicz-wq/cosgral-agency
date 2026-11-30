@@ -41,6 +41,10 @@ jobs:
       - run: npm test
       - name: Stylesheets are prefixed and touch-safe (fix with npm run css:fix)
         run: npm run css:check
+      - name: .htaccess keeps the site up and working files closed
+        run: |
+          command -v apache2 >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq apache2)
+          bash scripts/check-htaccess.sh
 
   browsers:
     name: Pages in ${{ matrix.engine }}
