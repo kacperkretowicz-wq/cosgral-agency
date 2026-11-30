@@ -54,7 +54,7 @@
 
   var STILL = "portfolio-media/showcase/chapter-stills/";
   var ACC = STILL + "accents/";
-  var GFX = "portfolio-media/graphics/juicy-events/";
+  var GFX = "portfolio-media/graphics/juicy-events/thumb/";
   var REEL = "portfolio-media/reels/";
 
   var EXPAND_KEYS = { web: 1, systems: 1, video: 1, graphics: 1 };

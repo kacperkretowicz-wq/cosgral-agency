@@ -414,7 +414,7 @@
 
   bindLightboxUi();
 
-  fetch("portfolio-media/reels/manifest.json?v=20261018self1")
+  fetch("portfolio-media/reels/manifest.json?v=20261130thumb1")
     .then(function (r) {
       return r.json();
     })

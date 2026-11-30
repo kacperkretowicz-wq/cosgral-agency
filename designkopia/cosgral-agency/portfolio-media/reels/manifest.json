@@ -7,7 +7,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/006.mp4",
-          "poster": "portfolio-media/reels/orlincy/006-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/006-poster.jpg",
           "full": "portfolio-media/reels/orlincy/006-full.mp4",
           "w": 720,
           "h": 1280
@@ -23,7 +23,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/002.mp4",
-          "poster": "portfolio-media/reels/orlincy/002-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/orlincy/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -31,7 +31,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/003.mp4",
-          "poster": "portfolio-media/reels/orlincy/003-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/003-poster.jpg",
           "full": "portfolio-media/reels/orlincy/003-full.mp4",
           "w": 720,
           "h": 1280
@@ -39,7 +39,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/004.mp4",
-          "poster": "portfolio-media/reels/orlincy/004-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/004-poster.jpg",
           "full": "portfolio-media/reels/orlincy/004-full.mp4",
           "w": 720,
           "h": 1280
@@ -47,7 +47,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/005.mp4",
-          "poster": "portfolio-media/reels/orlincy/005-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/005-poster.jpg",
           "full": "portfolio-media/reels/orlincy/005-full.mp4",
           "w": 720,
           "h": 1280
@@ -61,7 +61,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/reklamy/001.mp4",
-          "poster": "portfolio-media/reels/reklamy/001-poster.jpg",
+          "poster": "portfolio-media/reels/reklamy/thumb/001-poster.jpg",
           "full": "portfolio-media/reels/reklamy/001-full.mp4",
           "w": 720,
           "h": 1280
@@ -69,7 +69,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/reklamy/002.mp4",
-          "poster": "portfolio-media/reels/reklamy/002-poster.jpg",
+          "poster": "portfolio-media/reels/reklamy/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/reklamy/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -77,7 +77,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/reklamy/003.mp4",
-          "poster": "portfolio-media/reels/reklamy/003-poster.jpg",
+          "poster": "portfolio-media/reels/reklamy/thumb/003-poster.jpg",
           "full": "portfolio-media/reels/reklamy/003-full.mp4",
           "w": 720,
           "h": 1280
@@ -85,7 +85,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/reklamy/004.mp4",
-          "poster": "portfolio-media/reels/reklamy/004-poster.jpg",
+          "poster": "portfolio-media/reels/reklamy/thumb/004-poster.jpg",
           "full": "portfolio-media/reels/reklamy/004-full.mp4",
           "w": 720,
           "h": 1280
@@ -93,7 +93,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/reklamy/005.mp4",
-          "poster": "portfolio-media/reels/reklamy/005-poster.jpg",
+          "poster": "portfolio-media/reels/reklamy/thumb/005-poster.jpg",
           "full": "portfolio-media/reels/reklamy/005-full.mp4",
           "w": 720,
           "h": 1280
@@ -107,7 +107,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/001.mp4",
-          "poster": "portfolio-media/reels/far-east/001-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/001-poster.jpg",
           "full": "portfolio-media/reels/far-east/001-full.mp4",
           "w": 720,
           "h": 1280
@@ -115,7 +115,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/002.mp4",
-          "poster": "portfolio-media/reels/far-east/002-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/far-east/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -123,7 +123,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/003.mp4",
-          "poster": "portfolio-media/reels/far-east/003-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/003-poster.jpg",
           "full": "portfolio-media/reels/far-east/003-full.mp4",
           "w": 720,
           "h": 1280
@@ -131,7 +131,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/004.mp4",
-          "poster": "portfolio-media/reels/far-east/004-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/004-poster.jpg",
           "full": "portfolio-media/reels/far-east/004-full.mp4",
           "w": 720,
           "h": 1280
@@ -139,7 +139,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/005.mp4",
-          "poster": "portfolio-media/reels/far-east/005-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/005-poster.jpg",
           "full": "portfolio-media/reels/far-east/005-full.mp4",
           "w": 720,
           "h": 1280
@@ -163,7 +163,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/008.mp4",
-          "poster": "portfolio-media/reels/far-east/008-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/008-poster.jpg",
           "full": "portfolio-media/reels/far-east/008-full.mp4",
           "w": 720,
           "h": 1280
@@ -171,7 +171,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/009.mp4",
-          "poster": "portfolio-media/reels/far-east/009-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/009-poster.jpg",
           "full": "portfolio-media/reels/far-east/009-full.mp4",
           "w": 720,
           "h": 1280
@@ -187,7 +187,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/far-east/011.mp4",
-          "poster": "portfolio-media/reels/far-east/011-poster.jpg",
+          "poster": "portfolio-media/reels/far-east/thumb/011-poster.jpg",
           "full": "portfolio-media/reels/far-east/011-full.mp4",
           "w": 720,
           "h": 1280
@@ -209,7 +209,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/bts/002.mp4",
-          "poster": "portfolio-media/reels/bts/002-poster.jpg",
+          "poster": "portfolio-media/reels/bts/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/bts/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -223,7 +223,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/anna-jarosik/001.mp4",
-          "poster": "portfolio-media/reels/anna-jarosik/001-poster.jpg",
+          "poster": "portfolio-media/reels/anna-jarosik/thumb/001-poster.jpg",
           "full": "portfolio-media/reels/anna-jarosik/001-full.mp4",
           "w": 720,
           "h": 1280
@@ -231,7 +231,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/anna-jarosik/002.mp4",
-          "poster": "portfolio-media/reels/anna-jarosik/002-poster.jpg",
+          "poster": "portfolio-media/reels/anna-jarosik/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/anna-jarosik/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -239,7 +239,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/anna-jarosik/003.mp4",
-          "poster": "portfolio-media/reels/anna-jarosik/003-poster.jpg",
+          "poster": "portfolio-media/reels/anna-jarosik/thumb/003-poster.jpg",
           "full": "portfolio-media/reels/anna-jarosik/003-full.mp4",
           "w": 720,
           "h": 1280
@@ -247,7 +247,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/anna-jarosik/004.mp4",
-          "poster": "portfolio-media/reels/anna-jarosik/004-poster.jpg",
+          "poster": "portfolio-media/reels/anna-jarosik/thumb/004-poster.jpg",
           "full": "portfolio-media/reels/anna-jarosik/004-full.mp4",
           "w": 720,
           "h": 1280
@@ -255,7 +255,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/anna-jarosik/005.mp4",
-          "poster": "portfolio-media/reels/anna-jarosik/005-poster.jpg",
+          "poster": "portfolio-media/reels/anna-jarosik/thumb/005-poster.jpg",
           "full": "portfolio-media/reels/anna-jarosik/005-full.mp4",
           "w": 720,
           "h": 1280
@@ -269,7 +269,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/self-initiated/001.mp4",
-          "poster": "portfolio-media/reels/self-initiated/001-poster.jpg",
+          "poster": "portfolio-media/reels/self-initiated/thumb/001-poster.jpg",
           "full": "portfolio-media/reels/self-initiated/001-full.mp4",
           "w": 720,
           "h": 1280
@@ -277,7 +277,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/self-initiated/002.mp4",
-          "poster": "portfolio-media/reels/self-initiated/002-poster.jpg",
+          "poster": "portfolio-media/reels/self-initiated/thumb/002-poster.jpg",
           "full": "portfolio-media/reels/self-initiated/002-full.mp4",
           "w": 720,
           "h": 1280
@@ -285,7 +285,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/self-initiated/003.mp4",
-          "poster": "portfolio-media/reels/self-initiated/003-poster.jpg",
+          "poster": "portfolio-media/reels/self-initiated/thumb/003-poster.jpg",
           "full": "portfolio-media/reels/self-initiated/003-full.mp4",
           "w": 720,
           "h": 1280
@@ -293,7 +293,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/self-initiated/004.mp4",
-          "poster": "portfolio-media/reels/self-initiated/004-poster.jpg",
+          "poster": "portfolio-media/reels/self-initiated/thumb/004-poster.jpg",
           "full": "portfolio-media/reels/self-initiated/004-full.mp4",
           "w": 720,
           "h": 1280
@@ -301,7 +301,7 @@
         {
           "type": "video",
           "src": "portfolio-media/reels/orlincy/motion-with-intention.mp4",
-          "poster": "portfolio-media/reels/orlincy/motion-with-intention-poster.jpg",
+          "poster": "portfolio-media/reels/orlincy/thumb/motion-with-intention-poster.jpg",
           "full": "portfolio-media/reels/self-initiated/005-full.mp4",
           "w": 720,
           "h": 1280
