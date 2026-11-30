@@ -2,6 +2,12 @@
    Typografia jak Parhouse (Geomanist): Satoshi — wolny geometryczny odpowiednik */
 @import url("assets/fonts/satoshi/satoshi.css?v=20261020portfolio1");
 
+/* iOS Safari: no automatic text inflation in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 :root {
   --bg: #030303;
   --bg-card: #0a0a0a;

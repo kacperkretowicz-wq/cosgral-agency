@@ -1,3 +1,9 @@
+/* iOS Safari: no automatic text inflation in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* COSGRAL HOME — dark minimal + globe 3D */
 /* Fonty: <link rel="stylesheet"> w <head> index.html (równolegle z tym plikiem,
    @import tutaj ładował je dopiero po pobraniu i sparsowaniu całego CSS). */
