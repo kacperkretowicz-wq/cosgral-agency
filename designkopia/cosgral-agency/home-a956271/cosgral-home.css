@@ -2178,10 +2178,10 @@ html.is-footer-step .cosgral-footer-wordmark {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.55);
 }
 .footer-bottom a {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   transition: color 0.25s var(--ease);
 }
 @media (hover: hover) {

@@ -72,14 +72,13 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.4rem;
+  gap: 0;
 }
 
 .case-viz-intro__index a {
   display: grid;
   grid-template-columns: 1.6rem 1fr;
   gap: 0.55rem;
-  align-items: baseline;
   color: var(--viz-faint);
   text-decoration: none;
   font-family: var(--font-mono);
@@ -87,6 +86,8 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.35;
+  min-height: 24px;
+  align-items: center;
   transition: color 0.25s ease;
 }
 
@@ -102,6 +103,14 @@
 
 .case-viz-intro__index span {
   color: rgba(255, 255, 255, 0.28);
+}
+
+/* Touch: each module link gets a finger-sized row (was ~15px tall). */
+@media (pointer: coarse) {
+  .case-viz-intro__index a {
+    min-height: 2rem;
+    align-items: center;
+  }
 }
 
 /* —— Scroll rail of interactive tiles —— */
@@ -911,7 +920,8 @@
   .case-viz-tile__copy {
     position: static;
     max-width: none;
-    padding: 0;
+    /* The stage runs edge to edge on phones; the words keep the page gutter. */
+    padding: 0 clamp(1.1rem, 3.5vw, 2.5rem);
   }
   .case-viz-tile__title {
     max-width: none;

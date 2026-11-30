@@ -300,8 +300,73 @@
     syncRaf = null;
   }
 
+  /* ---------- keyboard & screen-reader handling ----------
+     Opened from the keyboard, focus moves to the first link; Tab stays inside
+     the menu; the rest of the page is inert while it is open; closing returns
+     focus to the toggle. Pointer/touch opens never draw a focus ring. */
+  var keyboardOpen = false;
+  var focusBeforeOpen = null;
+  var inertNodes = [];
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "Tab") keyboardOpen = true;
+  }, true);
+  document.addEventListener("pointerdown", function () { keyboardOpen = false; }, true);
+
+  function menuFocusables() {
+    var list = [toggle];
+    overlay.querySelectorAll("a[href], button:not([disabled])").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && r.height && getComputedStyle(el).visibility !== "hidden" && !el.closest("[aria-hidden='true']")) list.push(el);
+    });
+    return list;
+  }
+
+  function setPageInert(on) {
+    if (on) {
+      inertNodes = [];
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === overlay || el === nav || el.contains(nav) || el.contains(overlay)) return;
+        if (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName) || el.hasAttribute("inert")) return;
+        el.setAttribute("inert", "");
+        inertNodes.push(el);
+      });
+    } else {
+      inertNodes.forEach(function (el) { el.removeAttribute("inert"); });
+      inertNodes = [];
+    }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !isOpen) return;
+    var items = menuFocusables();
+    if (!items.length) return;
+    var i = items.indexOf(document.activeElement);
+    var next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    items[next].focus();
+  });
+
+  function syncMenuA11y(open) {
+    setPageInert(open);
+    if (open) {
+      focusBeforeOpen = document.activeElement;
+      if (keyboardOpen) {
+        setTimeout(function () {
+          if (!isOpen) return;
+          var first = menuFocusables()[1];
+          if (first) first.focus({ preventScroll: true });
+        }, 60);
+      }
+    } else if (overlay.contains(document.activeElement) || document.activeElement === document.body) {
+      var back = focusBeforeOpen && document.contains(focusBeforeOpen) && !overlay.contains(focusBeforeOpen) ? focusBeforeOpen : toggle;
+      if (keyboardOpen || overlay.contains(document.activeElement)) back.focus({ preventScroll: true });
+    }
+  }
+
   function setOpenState(open) {
+    var wasOpen = isOpen;
     isOpen = open;
+    if (wasOpen !== open) syncMenuA11y(open);
     nav.classList.toggle("is-open", open);
     overlay.classList.toggle("is-open", open);
     overlay.setAttribute("aria-hidden", open ? "false" : "true");

@@ -212,6 +212,10 @@ body.portfolio-theme-page--video .portfolio-theme-layer__veil--video {
 body.portfolio-theme-page--systems .portfolio-tile-bg {
   opacity: 1 !important;
   z-index: 1;
+  /* Same colour the WebGL field clears to. The opaque canvas covers it when
+     WebGL runs; without WebGL (iOS Lockdown Mode, old devices, lost context)
+     the dark type would otherwise sit on a black page. */
+  background: #eef1f6;
 }
 body.portfolio-theme-page--systems .portfolio-theme-stage {
   z-index: 0;

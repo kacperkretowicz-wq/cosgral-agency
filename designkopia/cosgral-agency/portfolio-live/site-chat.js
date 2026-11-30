@@ -566,26 +566,33 @@
       if (m && m.role === "visitor" && m.body) blob += " " + m.body;
     });
     var low = blob.toLowerCase();
-    var confused = /o czym ty mów|nie rozumiem/i.test(String(userBody || ""));
+    var confused = /o czym ty mów|nie rozumiem|what do you mean|don'?t understand/i.test(String(userBody || ""));
     var greeting = /^(witam|cześć|czesc|hej|heja|siema|hello|hi|dzień dobry|dzien dobry)[\s!.?,]*$/i.test(
       String(userBody || "").trim(),
     );
     var body;
     if (greeting) {
-      body =
-        "Cześć — tu Cosgral AI. Nad czym chcesz poukładać projekt: strona, sklep, CRM, SEO, automatyzacja czy wideo?";
-    } else if (/sklep|e-?comm|woo|shopify|koszyk/.test(low)) {
+      body = tx(
+        "Cześć — tu Cosgral AI. Nad czym chcesz poukładać projekt: strona, sklep, CRM, SEO, automatyzacja czy wideo?",
+        "Hi — Cosgral AI here. What would you like to work on: a website, an online shop, CRM, SEO, automation or video?");
+    } else if (/sklep|e-?comm|woo|shopify|koszyk|shop|store|cart/.test(low)) {
       body = confused
-        ? "Przepraszam — wracam do sklepu. W Cosgral robimy e-commerce (WooCommerce / Shopify): katalog, zamówienia, płatności. Jaka branża, ile produktów i na kiedy start?"
-        : "Sklep internetowy zrobimy w Cosgral — WooCommerce albo Shopify, z zamówieniami i dodawaniem produktów. Jaka branża i na kiedy start?";
+        ? tx("Przepraszam — wracam do sklepu. W Cosgral robimy e-commerce (WooCommerce / Shopify): katalog, zamówienia, płatności. Jaka branża, ile produktów i na kiedy start?",
+            "Sorry — back to the shop. At Cosgral we build e-commerce (WooCommerce / Shopify): catalogue, orders, payments. What industry, how many products, and when would you like to launch?")
+        : tx("Sklep internetowy zrobimy w Cosgral — WooCommerce albo Shopify, z zamówieniami i dodawaniem produktów. Jaka branża i na kiedy start?",
+            "We can build your online shop — WooCommerce or Shopify, with orders and product management. What industry, and when would you like to launch?");
     } else if (/crm|leady|hubspot|pipedrive/.test(low)) {
-      body = "CRM ogarniamy: HubSpot, Pipedrive albo panel pod Was. Ile osób w zespole i z czego korzystacie dziś?";
-    } else if (/stron|landing|www|witryn/.test(low)) {
-      body = "Stronę firmową albo landing zrobimy pod zapytania. Jest już witryna, czy start od zera?";
+      body = tx("CRM ogarniamy: HubSpot, Pipedrive albo panel pod Was. Ile osób w zespole i z czego korzystacie dziś?",
+        "We handle CRM: HubSpot, Pipedrive or a custom panel. How big is your team and what do you use today?");
+    } else if (/stron|landing|www|witryn|website|site/.test(low)) {
+      body = tx("Stronę firmową albo landing zrobimy pod zapytania. Jest już witryna, czy start od zera?",
+        "We'll build a company site or landing page that brings in enquiries. Do you have a site already, or are we starting from scratch?");
     } else {
       body = confused
-        ? "Masz rację, za ogólnie. Napisz w jednym zdaniu: strona, sklep, CRM, SEO, automatyzacja czy wideo?"
-        : "Napisz krótko, co chcesz ruszyć (strona, sklep, CRM, SEO, automatyzacja) i na kiedy.";
+        ? tx("Masz rację, za ogólnie. Napisz w jednym zdaniu: strona, sklep, CRM, SEO, automatyzacja czy wideo?",
+            "Fair point, that was vague. In one sentence: website, shop, CRM, SEO, automation or video?")
+        : tx("Napisz krótko, co chcesz ruszyć (strona, sklep, CRM, SEO, automatyzacja) i na kiedy.",
+            "Tell me briefly what you'd like to start (website, shop, CRM, SEO, automation) and by when.");
     }
     return {
       id: "ai-local-" + uuid(),

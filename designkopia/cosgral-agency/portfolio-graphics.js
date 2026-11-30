@@ -242,6 +242,11 @@
       groupName +
       " " +
       (idx + 1) +
+      '" aria-label="' +
+      (document.documentElement.lang === "en" ? "Open: " : "Powiększ: ") +
+      groupName +
+      " " +
+      (idx + 1) +
       '"'
     );
   }

@@ -366,6 +366,11 @@
           group.name +
           " " +
           (idx + 1) +
+          '" aria-label="' +
+          (document.documentElement.lang === "en" ? "Play: " : "Odtwórz: ") +
+          group.name +
+          " " +
+          (idx + 1) +
           '" data-reel-audio="' +
           (item.audio === false ? "false" : "true") +
           '" style="--ar:' +

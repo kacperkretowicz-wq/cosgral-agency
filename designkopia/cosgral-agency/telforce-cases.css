@@ -295,6 +295,17 @@ body.case-page--no-fx #portfolio-sand-front {
   vertical-align: middle;
   background: rgba(255, 255, 255, 0.35);
 }
+/* Light systems field (WebGL clears to #eef1f6): the dark-theme greys above
+   would be white on near-white. */
+body.is-tile-bg-light .case-study--systems .case-study__eyebrow {
+  color: rgba(17, 17, 17, 0.6);
+}
+body.is-tile-bg-light .case-study--systems .case-study__client {
+  color: rgba(17, 17, 17, 0.82);
+}
+body.is-tile-bg-light .case-study--systems .case-study__client::before {
+  background: rgba(17, 17, 17, 0.35);
+}
 .case-study--systems .case-study__title {
   max-width: 16ch;
   margin-bottom: 0.85rem;
