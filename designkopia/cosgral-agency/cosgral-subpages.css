@@ -2776,11 +2776,19 @@ body.is-grafiki-cinema-end #grafiki .graphics-collage__footer a {
     right: 6px;
     translate: 0 -50%;
   }
-  .graphics-lightbox__figure,
-  .graphics-lightbox__img,
-  .graphics-lightbox__video,
-  .reels-lightbox__figure,
-  .reels-lightbox__video {
+  .graphics-lightbox .graphics-lightbox__close,
+  .reels-lightbox .reels-lightbox__close {
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+  }
+  .graphics-lightbox .graphics-lightbox__figure,
+  .graphics-lightbox .graphics-lightbox__img,
+  .graphics-lightbox .graphics-lightbox__video,
+  .reels-lightbox .reels-lightbox__figure,
+  .reels-lightbox .reels-lightbox__video {
     max-height: 86svh;
   }
 }
