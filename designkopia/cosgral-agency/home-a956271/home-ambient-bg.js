@@ -199,6 +199,10 @@
     // Limit 60 FPS dla monitorów 144Hz/240Hz, aby nie przepalać GPU
     var interval = 1000 / (qualityTier===2 ? 30 : 60);
     var elapsed = now - lastFrameTime;
+    if (!external && window.cosgralGfx && !window.cosgralGfx.allow("ambient", now)) {
+      next();
+      return;
+    }
     if (!external && elapsed < interval - .65) {
       next();
       return;

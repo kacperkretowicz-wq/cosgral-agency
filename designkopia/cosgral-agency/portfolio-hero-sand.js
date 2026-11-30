@@ -194,7 +194,7 @@ import { createShardGeometry } from "./cube-shape.js?v=20260918d";
       antialias: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.25 : 1.5));
+    renderer.setPixelRatio(window.cosgralGfx ? window.cosgralGfx.dpr(MOBILE ? 1.25 : 1.5) : Math.min(window.devicePixelRatio || 1, MOBILE ? 1.25 : 1.5));
     renderer.setClearColor(0x000000, 0);
 
     var scene = new THREE.Scene();
@@ -514,6 +514,8 @@ import { createShardGeometry } from "./cube-shape.js?v=20260918d";
     queueSand();
     if (!cgShown(backCanvas) && !cgShown(frontCanvas)) return;
     var menuIsActive = (window.cosgralCube?.getMenuBlend?.() || 0) > 0.001;
+    if (!menuIsActive && !menuSandVisible && !menuSandBoost && !menuParticlePass && !menuSandHold &&
+        window.cosgralGfx && !window.cosgralGfx.allow("sand", performance.now())) return;
     var sectionIndex = window.cosgralPortfolioStepper?.getIndex?.();
     // Keep the existing sand frame while scrolling past the hero. Its tiny
     // particles are decorative; the gallery gets the rendering budget.
