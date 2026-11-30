@@ -131,6 +131,45 @@
       requestOrientationAccess(true);
     });
     document.body.appendChild(gateEl);
+    // Without a hero gate rule the floating button would sit on the content once
+    // the reader scrolls in, so it steps aside.
+    if (!document.body.classList.contains("home-page")) {
+      var onGateScroll = function () {
+        if (!gateEl) { window.removeEventListener("scroll", onGateScroll); return; }
+        var away = (window.scrollY || 0) > window.innerHeight * 0.5;
+        gateEl.style.opacity = away ? "0" : "";
+        gateEl.style.visibility = away ? "hidden" : "";
+        gateEl.style.pointerEvents = away ? "none" : "";
+      };
+      window.addEventListener("scroll", onGateScroll, { passive: true });
+      onGateScroll();
+    }
+  }
+
+  // iOS asks once per session; afterwards requestPermission() resolves "granted"
+  // without a prompt, but only inside a user gesture: re-grant on the first tap
+  // instead of showing the button again on every page.
+  function armSilentRegrant() {
+    var done = false;
+    var off = function () {
+      document.removeEventListener("click", onTap, true);
+      document.removeEventListener("touchend", onTap, true);
+    };
+    var onTap = function () {
+      if (done || orient.active) { off(); return; }
+      DeviceOrientationEvent.requestPermission()
+        .then(function (result) {
+          if (result !== "granted") return;
+          done = true;
+          off();
+          orient.permission = "granted";
+          enableOrientation();
+          hideGate();
+        })
+        .catch(function () {});
+    };
+    document.addEventListener("click", onTap, true);
+    document.addEventListener("touchend", onTap, true);
   }
 
   function requestOrientationAccess(fromGesture) {
@@ -278,9 +317,7 @@
     if (remembered) {
       // Po wcześniejszym TURN ON 3D — od razu nasłuchuj na każdej podstronie.
       enableOrientation();
-      window.setTimeout(function () {
-        if (!orient.active && needsIosPermission) showGate();
-      }, 2200);
+      if (needsIosPermission) armSilentRegrant();
       return;
     }
 

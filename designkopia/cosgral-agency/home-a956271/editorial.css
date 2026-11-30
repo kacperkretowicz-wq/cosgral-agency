@@ -319,7 +319,8 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
   .editorial-page .editorial-process .home-process__step {grid-template-columns:26px 1fr;gap:15px;padding:28px 0;}
   .editorial-page .editorial-process .home-process__step-title {font-size:26px;}
   .editorial-page .editorial-process .home-process__step-body {font-size:15px;}
-  .contact-footer .contact-footer__layout {grid-template-columns:1fr;gap:46px;}
+  .contact-footer .contact-footer__layout {grid-template-columns:minmax(0,1fr);gap:46px;}
+  .contact-footer .contact-footer__layout > * {min-width:0;}
   .contact-footer .home-contact__title {font-size:68px;}
   .contact-footer .audit-form {gap:24px 18px;}
   .contact-footer .audit-form__row :is(input,textarea) {font-size:16px;min-height:44px;}

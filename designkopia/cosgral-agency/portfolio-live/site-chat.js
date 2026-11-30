@@ -43,6 +43,34 @@
     return node;
   }
 
+  // The chat is built in script, outside data-i18n: keep its copy in PL/EN here
+  // and relabel on every language switch.
+  function isEn() {
+    var i18n = window.cosgralI18n;
+    var l = (i18n && i18n.getLang && i18n.getLang()) || document.documentElement.lang;
+    return l === "en";
+  }
+  function tx(pl, en) { return isEn() ? en : pl; }
+  var labels = [];
+  function bind(node, attr, pl, en) {
+    labels.push([node, attr, pl, en]);
+    if (attr === "text") node.textContent = tx(pl, en);
+    else node.setAttribute(attr, tx(pl, en));
+    return node;
+  }
+  function relabel() {
+    labels.forEach(function (b) {
+      if (b[1] === "text") b[0].textContent = tx(b[2], b[3]);
+      else b[0].setAttribute(b[1], tx(b[2], b[3]));
+    });
+    if (typeof launcher !== "undefined") {
+      launcher.setAttribute("aria-label", open ? tx("Zamknij czat", "Close chat") : tx("Otwórz czat", "Open chat"));
+    }
+    if (typeof setEyebrow === "function" && typeof eyebrow !== "undefined") setEyebrow();
+  }
+  window.addEventListener("cosgral:langchange", relabel);
+  window.addEventListener("cosgral:i18n-ready", relabel);
+
   var visitorKey = getVisitorKey();
   var open = false;
   var knownIds = Object.create(null);
@@ -131,12 +159,12 @@
 
   function setEyebrow() {
     if (humanTakeover) {
-      var who = activeHumanName || "Zespół";
+      var who = activeHumanName || tx("Zespół", "Team");
       eyebrow.textContent = who;
       statusDot.title = who + " online";
     } else {
       eyebrow.textContent = "Cosgral AI";
-      statusDot.title = "Asystent online";
+      statusDot.title = tx("Asystent online", "Assistant online");
     }
   }
 
@@ -145,7 +173,7 @@
     takeoverNoticeShown = true;
     if (empty.parentNode) empty.remove();
     var notice = el("div", "cg-chat-notice", {
-      text: name + " dołączył do rozmowy",
+      text: name + tx(" dołączył do rozmowy", " joined the conversation"),
     });
     msgs.appendChild(notice);
     scrollBottom();
@@ -197,7 +225,7 @@
 
   var panel = el("div", "cg-chat-panel");
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Czat z Cosgral");
+  bind(panel, "aria-label", "Czat z Cosgral", "Chat with Cosgral");
   panel.setAttribute("aria-hidden", "true");
 
   var head = el("div", "cg-chat-head");
@@ -219,11 +247,11 @@
       html: ICON_CHAT,
     }),
   );
-  empty.appendChild(el("div", "cg-chat-empty__label", { text: "Napisz do nas" }));
+  empty.appendChild(bind(el("div", "cg-chat-empty__label"), "text", "Napisz do nas", "Write to us"));
   empty.appendChild(
-    el("div", "cg-chat-empty__text", {
-      text: "Opisz, czego szukasz — Cosgral AI doradzi i poprowadzi rozmowę, aż dołączy Jakub albo Kacper.",
-    }),
+    bind(el("div", "cg-chat-empty__text", {}), "text",
+      "Opisz, czego szukasz — Cosgral AI doradzi i poprowadzi rozmowę, aż dołączy Jakub albo Kacper.",
+      "Describe what you are looking for — Cosgral AI will advise and keep the conversation going until Jakub or Kacper joins."),
   );
   msgs.appendChild(empty);
 
@@ -233,10 +261,10 @@
     name: "message",
     autocomplete: "off",
     maxlength: "2000",
-    placeholder: "Twoja wiadomość…",
-    "aria-label": "Wiadomość",
   });
-  var submit = el("button", null, { type: "submit", text: "Wyślij" });
+  bind(input, "placeholder", "Twoja wiadomość…", "Your message…");
+  bind(input, "aria-label", "Wiadomość", "Message");
+  var submit = bind(el("button", null, { type: "submit" }), "text", "Wyślij", "Send");
   form.appendChild(input);
   form.appendChild(submit);
 
@@ -247,8 +275,8 @@
   var launcher = el("button", "cg-chat-launcher", {
     type: "button",
     "aria-expanded": "false",
-    "aria-label": "Otwórz czat",
   });
+  launcher.setAttribute("aria-label", tx("Otwórz czat", "Open chat"));
   var stage = el("span", "cg-chat-launcher__stage");
   var cubeCanvas = el("canvas", "cg-chat-cube-canvas");
   cubeCanvas.setAttribute("data-cg-chat-cube", "1");
@@ -258,7 +286,7 @@
   });
   stage.appendChild(cubeCanvas);
   stage.appendChild(iconClose);
-  var label = el("span", "cg-chat-label", { text: "LIVE CZAT" });
+  var label = bind(el("span", "cg-chat-label"), "text", "LIVE CZAT", "LIVE CHAT");
   launcher.appendChild(stage);
   launcher.appendChild(label);
   var badge = el("span", "cg-chat-badge");
@@ -279,7 +307,7 @@
     }
 
     launcher.setAttribute("aria-expanded", open ? "true" : "false");
-    launcher.setAttribute("aria-label", open ? "Zamknij czat" : "Otwórz czat");
+    launcher.setAttribute("aria-label", open ? tx("Zamknij czat", "Close chat") : tx("Otwórz czat", "Open chat"));
     panel.setAttribute("aria-hidden", open ? "false" : "true");
     document.documentElement.classList.toggle("is-chat-open", open);
     document.body.classList.toggle("is-chat-open", open);

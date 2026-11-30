@@ -757,6 +757,7 @@ main { position: relative; z-index: 1; }
   inset: 0;
   z-index: 0;
   background: rgba(3, 3, 3, 0.32);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   opacity: 0;
   transition: opacity 0.55s var(--ease);
@@ -2657,7 +2658,7 @@ body.is-grafiki-cinema-end #grafiki .graphics-collage__footer a {
   border-bottom: 0;
 }
 .graphics-gallery__head {
-  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.25rem, 3vw, 2rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 3vw, 2rem);
 }
 .graphics-gallery__title {
   font-size: clamp(1.6rem, 3.5vw, 2.4rem);
@@ -2736,6 +2737,7 @@ body.is-grafiki-cinema-end #grafiki .graphics-collage__footer a {
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   line-height: 1;
   background: rgba(10, 10, 10, 0.78);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   cursor: pointer;
   transition:
@@ -2759,6 +2761,29 @@ body.is-grafiki-cinema-end #grafiki .graphics-collage__footer a {
 .portfolio-lightbox__nav[hidden] {
   display: none;
 }
+/* Phones: the figure spans the whole width, so arrows parked beside it would sit
+   off screen. Keep them inside its edges, at a full 44px touch size. */
+@media (max-width: 700px) {
+  .portfolio-lightbox__nav {
+    width: 44px;
+    height: 44px;
+  }
+  .portfolio-lightbox__nav--prev {
+    left: 6px;
+    translate: 0 -50%;
+  }
+  .portfolio-lightbox__nav--next {
+    right: 6px;
+    translate: 0 -50%;
+  }
+  .graphics-lightbox__figure,
+  .graphics-lightbox__img,
+  .graphics-lightbox__video,
+  .reels-lightbox__figure,
+  .reels-lightbox__video {
+    max-height: 86svh;
+  }
+}
 
 /* Lightbox */
 body.is-lightbox-open {
@@ -2780,6 +2805,7 @@ body.is-lightbox-open {
   inset: 0;
   border: 0;
   background: rgba(3, 3, 3, 0.92);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   cursor: pointer;
 }
@@ -3125,7 +3151,7 @@ html.reduce-motion .reels-tiles__card {
 }
 .reels-gallery__group:last-child { border-bottom: 0; }
 .reels-gallery__head {
-  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.25rem, 3vw, 2rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 3vw, 2rem);
 }
 .reels-gallery__title {
   font-size: clamp(1.6rem, 3.5vw, 2.4rem);
@@ -3199,6 +3225,7 @@ html.reduce-motion .reels-tiles__card {
   inset: 0;
   border: 0;
   background: rgba(3, 3, 3, 0.92);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   cursor: pointer;
 }
@@ -3839,6 +3866,7 @@ html.is-nav-menu-open .nav-overlay__stage {
 }
 .nav-overlay.is-services-expanded .nav-overlay__backdrop {
   background: rgba(0, 0, 0, 0.95);
+  -webkit-backdrop-filter: blur(38px);
   backdrop-filter: blur(38px);
 }
 .nav-overlay.is-services-expanded .nav-overlay__stage {

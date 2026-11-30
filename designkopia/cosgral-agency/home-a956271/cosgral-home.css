@@ -630,6 +630,7 @@ html:not(.reduce-motion) body.home-page:not(.is-ready) {
   inset: 0;
   z-index: 0;
   background: rgba(3, 3, 3, 0.38);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   opacity: 0;
   transition: opacity 0.55s var(--ease);
@@ -799,6 +800,7 @@ html.reduce-motion .nav-overlay__char {
   font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
   border: 1px solid var(--border);
   background: rgba(255,255,255,0.04);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition: transform 0.35s var(--ease), background 0.25s, border-color 0.25s;
 }
@@ -1026,6 +1028,7 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
   border-radius: 50%;
   background: rgba(8, 8, 8, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   animation: fan-tap-pulse-icon 1.15s ease-in-out infinite;
 }
@@ -2930,6 +2933,7 @@ html.is-nav-menu-open .nav-overlay__stage {
 }
 .nav-overlay.is-services-expanded .nav-overlay__backdrop {
   background: rgba(0, 0, 0, 0.95);
+  -webkit-backdrop-filter: blur(38px);
   backdrop-filter: blur(38px);
 }
 .nav-overlay.is-services-expanded .nav-overlay__stage {
