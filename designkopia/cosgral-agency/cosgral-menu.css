@@ -21,7 +21,7 @@ body.is-nav-menu-open .cosgral-menu-cube { visibility: visible; }
 html.reduce-motion .cosgral-menu-cube { display: none; }
 
 /* The menu sits above every page layer, galleries and expanded sections included */
-body.is-nav-menu-open::before {
+body.has-nav-menu::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -30,8 +30,17 @@ body.is-nav-menu-open::before {
   backdrop-filter: none !important;
   background: radial-gradient(ellipse at center, rgba(8, 9, 9, .95), rgba(8, 9, 9, .99)) !important;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s var(--ease, ease);
+}
+body.has-nav-menu.is-nav-menu-open::before { opacity: 0; }
+body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
   opacity: 1;
-  transition: opacity .34s var(--ease, ease);
+  transition-duration: .60s;
+}
+html.reduce-motion body.has-nav-menu::before,
+html.reduce-motion body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
+  transition: none;
 }
 body.is-nav-menu-open .cosgral-menu-cube { z-index: 9995 !important; }
 body.is-nav-menu-open .nav-overlay { z-index: 10000 !important; background: transparent !important; opacity: 1 !important; }
@@ -138,6 +147,7 @@ body.is-nav-menu-open.is-cube-menu-front .nav-overlay__stage { filter: none; }
   transition: transform .28s var(--ease, ease), color .25s var(--ease, ease);
 }
 .nav-overlay.is-services-expanded .nav-overlay__sublist a {
+  opacity: 1;
   pointer-events: auto;
   font-size: clamp(12px, calc(var(--menu-face-size) * .050), 24px);
   padding: calc(var(--menu-face-size) * .011) 0;

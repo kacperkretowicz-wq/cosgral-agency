@@ -1,13 +1,13 @@
 /**
  * COSGRAL — Cookie Consent Banner
- * GDPR/RODO compliant. Vanilla JS, no deps.
- * Stores choice in localStorage under "cosgral-cookies".
+ * Shows on the first homepage visit. Seeing it is separate from making a choice.
  * Values: "all" | "necessary" | null (no choice yet)
  */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "cosgral-cookies";
+  var SEEN_KEY = "cosgral-cookie-banner-seen";
   var BANNER_ID   = "cookie-banner";
 
   function getChoice() {
@@ -15,13 +15,6 @@
   }
   function setChoice(val) {
     try { localStorage.setItem(STORAGE_KEY, val); } catch (e) {}
-  }
-
-  /* Resolve the privacy-policy URL relative to current page depth */
-  function privacyUrl() {
-    var depth = (location.pathname.match(/\//g) || []).length - 1;
-    var prefix = depth > 0 ? "../" : "";
-    return prefix + "privacy-policy.html";
   }
 
   function t(pl, en) {
@@ -52,7 +45,7 @@
 
     var link = document.createElement("a");
     link.className = "cookie-banner__link";
-    link.href = privacyUrl();
+    link.href = "privacy-policy.html";
     link.setAttribute("data-i18n", "cookie.policy_link");
     link.setAttribute("data-no-transition", "");
     link.textContent = t("Polityka prywatności", "Privacy policy");
@@ -89,6 +82,7 @@
     banner.appendChild(actions);
 
     document.body.appendChild(banner);
+    window.addEventListener("pagehide", removeBanner, { once: true });
 
     /* Update labels when i18n is ready */
     window.addEventListener("cosgral:langchange", function () {
@@ -108,12 +102,14 @@
   }
 
   function init() {
-    if (getChoice() !== null) return; /* already decided */
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", buildBanner);
-    } else {
-      buildBanner();
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+      return;
     }
+    if (!document.body.hasAttribute("data-homepage") || getChoice() !== null) return;
+    try { if (localStorage.getItem(SEEN_KEY) === "1") return; } catch (e) {}
+    buildBanner();
+    try { localStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
   }
 
   /* Public API */

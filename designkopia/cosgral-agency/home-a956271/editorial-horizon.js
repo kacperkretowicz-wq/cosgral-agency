@@ -5,7 +5,7 @@ export function sampleHorizonProgress(value){
   return Math.max(0,Math.min(1,value));
 }
 
-export function createHorizon(section, reduced) {
+export function createHorizon(section, reduced, touchLayout) {
   const surface=section.querySelector('.tone-wipe__surface');
   const copy=section.querySelector('.tone-wipe__copy');
   const reverse=section.classList.contains('tone-wipe--dark');
@@ -71,8 +71,8 @@ export function createHorizon(section, reduced) {
   }
   function resizeBuffer(){
     if(!gl||lost)return;
-    // Preserve pixel density; only defer allocation until the section is nearby.
-    const ratio=Math.min(devicePixelRatio||1,matchMedia('(max-width:700px)').matches?1.5:1.25);
+    // The soft gradient stays sharp enough below device resolution on phones.
+    const ratio=Math.min(devicePixelRatio||1,touchLayout ? 0.8 : 1.25);
     const w=Math.max(1,Math.round(width*ratio)),h=Math.max(1,Math.round(height*ratio));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
     dirty=true;
@@ -92,6 +92,7 @@ export function createHorizon(section, reduced) {
   }
   function frame(now){
     raf=0;if(!near||document.hidden||destroyed)return;
+    if(touchLayout){if(dirty){dirty=false;draw();}return;}
     const dt=Math.min(.032,Math.max(.001,(now-(last||now-16.7))/1000));last=now;
     speed+=(-95*bend-12*speed)*dt;
     bend=Math.max(-.045,Math.min(.045,bend+speed*dt));
@@ -124,7 +125,8 @@ export function createHorizon(section, reduced) {
     update(value){
       const next=clamp(value),delta=next-progress;
       if(Math.abs(delta)<.000001)return;
-      speed+=Math.max(-.18,Math.min(.18,delta*7));progress=next;dirty=true;schedule();
+      if(!touchLayout)speed+=Math.max(-.18,Math.min(.18,delta*7));
+      progress=next;dirty=true;schedule();
     },
     isLightAt(x,y){
       if(section.classList.contains('is-static'))return !reverse;

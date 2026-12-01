@@ -29,7 +29,7 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
   const own = {
     introDone:()=>true,forceIntro:()=>{},getMenuBlend:()=>menuBlend,
     getMenuFaceRect:()=>faceRect(),getMenuFaceAnchorRect:()=>null,
-    getMenuOpenDuration:()=>1.25,getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35,
+    getMenuOpenDuration:()=>1.25*(window.cosgralNavMenu?.openTimeScale??1),getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35*(window.cosgralNavMenu?.openTimeScale??1),
     getMenuLabelReveal:()=>smooth(0.25,0.78,menuBlend),getMenuLabelReadability:()=>smooth(0.25,0.78,menuBlend),
     getMenuCubeDimMul:()=>1,isSideEntry:()=>true,
     openMenu(){if(!menuTarget)captureMenuPose();menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;start();wake();return api;},
@@ -200,7 +200,8 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
     if(document.hidden||contextLost)return;
     rafId=requestAnimationFrame(frame);
     const dt=Math.min(0.05,Math.max(0.001,(now-(lastTime||now-16.7))/1000));lastTime=now;
-    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-dt*(menuTarget?4.5:7)));
+    const menuRate=menuTarget?4.5/(window.cosgralNavMenu?.openTimeScale??1):7;
+    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-dt*menuRate));
     if(Math.abs(menuTarget-menuBlend)<0.0001)menuBlend=menuTarget;
     const idle=menuTarget===0&&menuBlend===0;
     portal.classList.toggle('is-active',!idle);

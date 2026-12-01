@@ -766,7 +766,7 @@ body.is-nav-menu-open .home-cube-portal .home-hero__canvas {
   filter: none;
 }
 /* Dim page under the cube; keep menu links above */
-body.is-nav-menu-open::before {
+body.has-nav-menu::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -775,8 +775,16 @@ body.is-nav-menu-open::before {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s var(--ease, ease);
+}
+body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
   opacity: 1;
-  transition: opacity 0.34s var(--ease);
+  transition-duration: .60s;
+}
+html.reduce-motion body.has-nav-menu::before,
+html.reduce-motion body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
+  transition: none;
 }
 body.is-nav-menu-open .nav-overlay {
   z-index: 520;
@@ -2966,6 +2974,7 @@ html.is-nav-menu-open .nav-overlay__stage {
   transition: transform 0.28s var(--ease), color 0.25s var(--ease);
 }
 .nav-overlay.is-services-expanded .nav-overlay__sublist a {
+  opacity: 1;
   pointer-events: auto;
 }
 .nav-overlay__sublist a::after {

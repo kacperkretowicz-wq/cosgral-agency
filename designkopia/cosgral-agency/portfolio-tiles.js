@@ -139,34 +139,34 @@
 
   var SHOW_LAYOUTS = [
     [
-      { x: "-28vw", y: "-26vh", w: "min(12vw, 6.5rem)", r: "-4deg", z: 2 },
-      { x: "26vw", y: "-22vh", w: "min(16vw, 8.5rem)", r: "3deg", z: 3, wide: true },
-      { x: "-32vw", y: "4vh", w: "min(14vw, 7.5rem)", r: "0deg", z: 4 },
-      { x: "0vw", y: "-2vh", w: "min(13vw, 7rem)", r: "0deg", z: 6, portrait: true },
-      { x: "30vw", y: "8vh", w: "min(15vw, 8rem)", r: "2deg", z: 3 },
-      { x: "-22vw", y: "26vh", w: "min(13vw, 7rem)", r: "-2deg", z: 2 },
-      { x: "8vw", y: "28vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 5 },
-      { x: "28vw", y: "30vh", w: "min(14vw, 7.5rem)", r: "4deg", z: 2 },
+      { x: "17%", y: "22%", w: "min(12vw, 6.5rem)", r: "-4deg", z: 2 },
+      { x: "83%", y: "21%", w: "min(16vw, 8.5rem)", r: "3deg", z: 3, wide: true },
+      { x: "13%", y: "54%", w: "min(14vw, 7.5rem)", r: "0deg", z: 4 },
+      { x: "49%", y: "18%", w: "min(13vw, 7rem)", r: "0deg", z: 6, portrait: true },
+      { x: "85%", y: "55%", w: "min(15vw, 8rem)", r: "2deg", z: 3 },
+      { x: "21%", y: "80%", w: "min(13vw, 7rem)", r: "-2deg", z: 2 },
+      { x: "51%", y: "79%", w: "min(12vw, 6.5rem)", r: "0deg", z: 5 },
+      { x: "78%", y: "81%", w: "min(14vw, 7.5rem)", r: "4deg", z: 2 },
     ],
     [
-      { x: "-30vw", y: "-20vh", w: "min(14vw, 7.5rem)", r: "0deg", z: 3, portrait: true },
-      { x: "4vw", y: "-28vh", w: "min(11vw, 6rem)", r: "0deg", z: 2 },
-      { x: "28vw", y: "-18vh", w: "min(13vw, 7rem)", r: "0deg", z: 4 },
-      { x: "-26vw", y: "10vh", w: "min(15vw, 8rem)", r: "-3deg", z: 5 },
-      { x: "24vw", y: "6vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 3 },
-      { x: "-8vw", y: "26vh", w: "min(13vw, 7rem)", r: "0deg", z: 4 },
-      { x: "18vw", y: "28vh", w: "min(14vw, 7.5rem)", r: "2deg", z: 2 },
-      { x: "32vw", y: "22vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 3 },
+      { x: "17%", y: "23%", w: "min(14vw, 7.5rem)", r: "0deg", z: 3, portrait: true },
+      { x: "52%", y: "18%", w: "min(11vw, 6rem)", r: "0deg", z: 2 },
+      { x: "84%", y: "25%", w: "min(13vw, 7rem)", r: "0deg", z: 4 },
+      { x: "17%", y: "58%", w: "min(15vw, 8rem)", r: "-3deg", z: 5 },
+      { x: "83%", y: "57%", w: "min(12vw, 6.5rem)", r: "0deg", z: 3 },
+      { x: "29%", y: "81%", w: "min(13vw, 7rem)", r: "0deg", z: 4 },
+      { x: "57%", y: "78%", w: "min(14vw, 7.5rem)", r: "2deg", z: 2 },
+      { x: "86%", y: "81%", w: "min(12vw, 6.5rem)", r: "0deg", z: 3 },
     ],
     [
-      { x: "-24vw", y: "-28vh", w: "min(13vw, 7rem)", r: "0deg", z: 3 },
-      { x: "22vw", y: "-26vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 2 },
-      { x: "-32vw", y: "0vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 4, portrait: true },
-      { x: "0vw", y: "2vh", w: "min(15vw, 8rem)", r: "0deg", z: 5 },
-      { x: "30vw", y: "2vh", w: "min(14vw, 7.5rem)", r: "0deg", z: 3 },
-      { x: "-20vw", y: "28vh", w: "min(13vw, 7rem)", r: "-2deg", z: 2 },
-      { x: "10vw", y: "26vh", w: "min(12vw, 6.5rem)", r: "0deg", z: 4 },
-      { x: "28vw", y: "28vh", w: "min(13vw, 7rem)", r: "3deg", z: 2, wide: true },
+      { x: "20%", y: "20%", w: "min(13vw, 7rem)", r: "0deg", z: 3 },
+      { x: "76%", y: "19%", w: "min(12vw, 6.5rem)", r: "0deg", z: 2 },
+      { x: "13%", y: "52%", w: "min(12vw, 6.5rem)", r: "0deg", z: 4, portrait: true },
+      { x: "49%", y: "27%", w: "min(15vw, 8rem)", r: "0deg", z: 5 },
+      { x: "86%", y: "52%", w: "min(14vw, 7.5rem)", r: "0deg", z: 3 },
+      { x: "22%", y: "79%", w: "min(13vw, 7rem)", r: "-2deg", z: 2 },
+      { x: "51%", y: "81%", w: "min(12vw, 6.5rem)", r: "0deg", z: 4 },
+      { x: "81%", y: "81%", w: "min(13vw, 7rem)", r: "3deg", z: 2, wide: true },
     ],
   ];
 
@@ -369,8 +369,8 @@
         if (img) img.src = src;
         tile.classList.toggle("is-portrait", !!L.portrait);
         tile.classList.toggle("is-wide", !!L.wide);
-        tile.style.setProperty("--sh-x", L.x);
-        tile.style.setProperty("--sh-y", L.y);
+        tile.style.setProperty("--sh-left", L.x);
+        tile.style.setProperty("--sh-top", L.y);
         tile.style.setProperty("--sh-w", L.w);
         tile.style.setProperty("--sh-r", L.r);
         tile.style.setProperty("--sh-z", String(L.z));

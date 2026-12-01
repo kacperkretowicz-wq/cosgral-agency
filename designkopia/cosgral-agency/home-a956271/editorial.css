@@ -39,7 +39,7 @@ body.editorial-page {background:var(--carbon); color:var(--paper);line-height:1.
 .runway-word {width:max-content;flex:none;font-size:8.8vw;font-weight:700;letter-spacing:-.07em;line-height:.9;color:#a9aeb7;opacity:1;white-space:nowrap;text-align:center;transform:none;}
 .runway-word em {font-style:normal;color:var(--steel);}
 .editorial-services {background:var(--carbon);z-index:5;}
-.services-art-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.services-art-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .art-tile {position:relative;aspect-ratio:.94;overflow:hidden;text-decoration:none;color:var(--paper);background:#141617;border:1px solid #333638;border-radius:1px;isolation:isolate;--art-x:0px;--art-y:0px;}
 .art-tile__top {position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;z-index:3;}
 .art-tile__label {position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:end;justify-content:space-between;gap:12px;z-index:3;font-size:clamp(17px,1.65vw,28px);font-weight:400;letter-spacing:-.045em;line-height:1.05;}
@@ -157,14 +157,13 @@ body.editorial-page {background:var(--carbon); color:var(--paper);line-height:1.
 .editorial-page .nav-overlay {z-index:110;}
 .editorial-page .site-nav {z-index:120;}
 .editorial-page.is-nav-menu-open .home-cube-portal {z-index:109;}
-.editorial-page.is-nav-menu-open::before {background:radial-gradient(ellipse at center,rgba(8,9,9,.95),rgba(8,9,9,.99));}
+.editorial-page.has-nav-menu::before {background:radial-gradient(ellipse at center,rgba(8,9,9,.95),rgba(8,9,9,.99));}
 .editorial-page .nav-overlay__list a {font-family:Arial,Helvetica,sans-serif;font-weight:300;letter-spacing:.04em;}
 .editorial-page .home-cursor__ring {width:25px;height:25px;margin:-12.5px;}
 .editorial-page .home-cursor__dot {width:4px;height:4px;margin:-2px;}
 .editorial-page .gyro-enable {z-index:130;}
 html.editorial-document.has-light-chat .cg-chat-launcher__stage {background:transparent;border-radius:0;}
 html.editorial-document.has-light-chat .cg-chat-label {color:#181a1c;}
-html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {opacity:0;visibility:hidden;pointer-events:none;}
 [data-editorial-reveal] {opacity:1;}
 .editorial-motion .editorial-hero .home-hero__content {opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.22,1,.36,1);}
 .editorial-motion .editorial-ready .editorial-hero .home-hero__content {opacity:1;transform:translateY(0);}
@@ -177,7 +176,7 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
   .editorial-head h2 {font-size:clamp(48px,10vw,85px);}
   .editorial-head p {font-size:13px;max-width:400px;}
   .section-index {margin-bottom:45px;}
-  .services-art-grid {grid-template-columns:repeat(2,1fr);gap:10px;}
+  .services-art-grid {gap:10px;}
   .art-tile__top {top:15px;left:15px;right:15px;}
   .art-tile__label {left:15px;right:15px;bottom:16px;font-size:22px;}
   .web-word {font-size:11vw;}.seo-type {font-size:8.3vw;}.apps-type {font-size:4.6vw;}.auto-type {font-size:6.7vw;}.creative-type {font-size:6.4vw;}.crm-type {font-size:7vw;}
@@ -306,8 +305,9 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
 .contact-footer__nav {display:flex;gap:26px;padding-bottom:5px;flex-wrap:wrap;}
 .contact-footer__nav a {font-size:12px;color:#9a9fa7;text-decoration:none;}
 .contact-footer .footer-bottom {padding-top:22px;}
-.editorial-page .gyro-enable {height:40px;padding:0 14px;font-size:9px;letter-spacing:.1em;border-radius:30px;bottom:calc(20px + env(safe-area-inset-bottom,0px));}
-.editorial-page:has(.gyro-enable:not(.is-done)) .hero-caption__right {padding-bottom:32px;}
+.editorial-page .gyro-enable {height:40px;padding:0 14px;font-size:9px;letter-spacing:.1em;border-radius:30px;top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;}
+.editorial-page .gyro-enable[hidden],
+html.is-nav-menu-open .editorial-page .gyro-enable {display:none;}
 @media(min-width:901px) and (max-height:650px){
   .editorial-hero .home-hero__title {font-size:min(10.7vw,calc(var(--stable-vh, 1svh) * 27));}
   .editorial-hero .home-hero__content {bottom:17%;}
@@ -363,10 +363,14 @@ html.cube-fly .home-cube-poster {opacity:0;transition:none;}
 
 /* Keep the WebGL projection and background stable as phone browser chrome moves. */
 @media (max-width:900px), (pointer:coarse) {
-  .editorial-page .home-cube-portal,
+  .editorial-page .home-cube-portal {
+    bottom:auto;
+    height:calc(var(--stable-vh,1svh)*100);
+  }
   .editorial-page .home-ambient {
     bottom:auto;
     height:calc(var(--stable-vh,1svh)*100);
+    height:100lvh;
   }
 }
 
@@ -399,7 +403,6 @@ html.cube-fly .home-cube-poster {opacity:0;transition:none;}
  .art-tile__label{font-size:20px;grid-template-columns:minmax(0,1fr) 22px;gap:6px}
  .service-card-arrow{width:22px;height:22px}.service-card-arrow svg{width:12px;height:12px}
 }
-@media(max-width:430px){.services-art-grid{grid-template-columns:1fr}.art-tile{--tile-pad:20px;aspect-ratio:1}.art-tile__label{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html:not(.force-motion) .art-tile__art,html:not(.force-motion) .service-card-arrow{transition:none}html:not(.force-motion) .editorial-motion .service-illustration.kinetic-art{animation:none}}
 html.reduce-motion .service-illustration.kinetic-art{animation:none}
 
@@ -424,8 +427,18 @@ html.reduce-motion .service-illustration.kinetic-art{animation:none}
 .tone-wipe.is-static {height:0!important;margin:0!important;overflow:hidden;}
 @media (max-width:900px), (pointer:coarse) {
  .editorial-page .site-nav__logo-img {width:36px}
- .editorial-motion .tone-wipe:not(.is-static) {height:calc(var(--stable-vh,1svh) * 135)}
- .editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {height:calc(var(--stable-vh,1svh) * 145);margin-top:0}
+ .tone-wipe {--wipe-viewport:calc(var(--stable-vh,1vh) * 100)}
+ .editorial-motion .tone-wipe:not(.is-static) {
+   height:calc(var(--wipe-viewport) + var(--stable-vh,1svh) * 35);
+ }
+ .editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {
+   height:calc(var(--wipe-viewport) + var(--stable-vh,1svh) * 45);
+   margin-top:0;
+ }
+ .editorial-motion .tone-wipe:not(.is-static) .tone-wipe__sticky {height:var(--wipe-viewport)}
+}
+@supports (height:100lvh) {
+ .tone-wipe {--wipe-viewport:100lvh}
 }
 
 /* The legacy texture is absent in this checkout; avoid requesting a missing image. */

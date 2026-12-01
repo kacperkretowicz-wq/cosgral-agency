@@ -1,5 +1,6 @@
 /* Keep toolbar/keyboard resizes from moving the document underneath a finger. */
 (function () {
+  if (window.CSS?.supports("height", "100svh")) return;
   var root = document.documentElement;
   var width = 0;
   function measure() {

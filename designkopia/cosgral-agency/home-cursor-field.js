@@ -12,6 +12,7 @@
   var noGyroPages =
     document.body.classList.contains("graphics-gallery-page") ||
     document.body.classList.contains("reels-gallery-page");
+  var home = document.body.hasAttribute("data-homepage");
 
   var COARSE = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   var MOBILE =
@@ -78,7 +79,6 @@
         state.nx = state.tnx;
         state.ny = state.tny;
       }
-      applyPointer();
     }
     startPointerLoop();
   }
@@ -98,10 +98,6 @@
     orient.active = true;
     startPointerLoop();
     state.fromOrientation = true;
-    try {
-      sessionStorage.setItem(GYRO_KEY, "1");
-    } catch (err) {}
-    hideGate();
   }
 
   function enableOrientation() {
@@ -113,111 +109,62 @@
 
   function hideGate() {
     if (!gateEl) return;
-    gateEl.classList.add("is-done");
-    window.setTimeout(function () {
-      if (gateEl && gateEl.parentNode) gateEl.parentNode.removeChild(gateEl);
-      gateEl = null;
-    }, 420);
+    gateEl.remove();
+    gateEl = null;
+    window.removeEventListener("scroll", syncGateVisibility);
+    window.removeEventListener("pageshow", syncGateVisibility);
+  }
+
+  function syncGateVisibility() {
+    var away = window.scrollY > 48;
+    if (gateEl && gateEl.hidden !== away) gateEl.hidden = away;
   }
 
   function showGate() {
-    if (!MOBILE || gateEl || orient.active) return;
-    if (orient.permission === "denied") return;
+    if (!home || gateEl || orient.active) return;
     gateEl = document.createElement("button");
     gateEl.type = "button";
     gateEl.className = "gyro-enable";
     gateEl.setAttribute("data-no-transition", "");
     gateEl.setAttribute("data-i18n", "editorial.gyro_label");
     gateEl.setAttribute("data-i18n-aria-label", "editorial.gyro_label");
-    var gyroLabel = window.cosgralI18n?.t("editorial.gyro_label") || "Włącz żyroskop";
+    var gyroLabel = window.cosgralI18n?.t("editorial.gyro_label") ||
+      (document.documentElement.lang === "en" ? "Enable 3D effect" : "Włącz efekt 3D");
     gateEl.setAttribute("aria-label", gyroLabel);
     gateEl.textContent = gyroLabel;
     gateEl.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      requestOrientationAccess(true);
+      requestOrientationAccess();
     });
     document.body.appendChild(gateEl);
-    // Subpages have no hero gate rule: once the reader scrolls into the content the
-    // floating button would sit on top of the text, so it steps aside.
-    if (!document.body.classList.contains("home-page")) {
-      var onGateScroll = function () {
-        if (!gateEl) { window.removeEventListener("scroll", onGateScroll); return; }
-        var away = (window.scrollY || 0) > window.innerHeight * 0.5;
-        gateEl.style.opacity = away ? "0" : "";
-        gateEl.style.visibility = away ? "hidden" : "";
-        gateEl.style.pointerEvents = away ? "none" : "";
-      };
-      window.addEventListener("scroll", onGateScroll, { passive: true });
-      onGateScroll();
-    }
+    window.addEventListener("scroll", syncGateVisibility, { passive: true });
+    window.addEventListener("pageshow", syncGateVisibility);
+    syncGateVisibility();
   }
 
   // iOS asks once per session; after that requestPermission() resolves "granted"
   // without a prompt, but still only inside a user gesture. Re-grant on the first
   // tap instead of showing the button again on every page.
   function armSilentRegrant() {
-    var done = false;
-    var off = function () {
-      document.removeEventListener("click", onTap, true);
-      document.removeEventListener("touchend", onTap, true);
-    };
-    var onTap = function () {
-      if (done || orient.active) { off(); return; }
-      DeviceOrientationEvent.requestPermission()
-        .then(function (result) {
-          if (result !== "granted") return;
-          done = true;
-          off();
-          orient.permission = "granted";
-          enableOrientation();
-          hideGate();
-        })
-        .catch(function () {});
-    };
-    document.addEventListener("click", onTap, true);
-    document.addEventListener("touchend", onTap, true);
+    document.addEventListener("click", function () {
+      if (!orient.active) requestOrientationAccess();
+    }, { capture: true, once: true });
   }
 
-  function requestOrientationAccess(fromGesture) {
-    if (typeof DeviceOrientationEvent === "undefined") {
-      orient.permission = "unsupported";
-      hideGate();
-      return;
-    }
-
-    if (needsIosPermission) {
-      if (!fromGesture) {
-        showGate();
-        return;
-      }
-      DeviceOrientationEvent.requestPermission()
-        .then(function (result) {
-          orient.permission = result;
-          if (result === "granted") {
-            try {
-              sessionStorage.setItem(GYRO_KEY, "1");
-            } catch (err) {}
-            enableOrientation();
-            hideGate();
-          } else {
-            showGate();
-          }
-        })
-        .catch(function () {
-          orient.permission = "denied";
-          showGate();
-        });
-      return;
-    }
-
-    // Android / browsers without permission API
-    orient.permission = "granted";
-    try {
-      sessionStorage.setItem(GYRO_KEY, "1");
-    } catch (err) {}
-    enableOrientation();
+  function requestOrientationAccess() {
     hideGate();
+    function finish(result) {
+      orient.permission = result;
+      if (result !== "granted") return;
+      try { sessionStorage.setItem(GYRO_KEY, "1"); } catch (err) {}
+      enableOrientation();
+    }
+    if (needsIosPermission) {
+      DeviceOrientationEvent.requestPermission().then(finish, function () { finish("denied"); });
+    } else {
+      finish("granted");
+    }
   }
 
   document.addEventListener(
@@ -307,7 +254,7 @@
   }
 
   function armMobileGyro() {
-    if (!MOBILE) return;
+    if (!MOBILE || typeof DeviceOrientationEvent === "undefined") return;
 
     window.addEventListener("orientationchange", function () {
       orient.baseBeta = null;
@@ -326,24 +273,7 @@
       return;
     }
 
-    if (needsIosPermission) {
-      var reveal = function () {
-        if (!orient.active) showGate();
-      };
-      if (document.body.classList.contains("is-ready")) reveal();
-      else {
-        window.addEventListener(
-          "load",
-          function () {
-            window.setTimeout(reveal, 700);
-          },
-          { once: true }
-        );
-        window.setTimeout(reveal, 4200);
-      }
-    } else {
-      requestOrientationAccess(false);
-    }
+    showGate();
   }
 
   if (!noGyroPages) armMobileGyro();

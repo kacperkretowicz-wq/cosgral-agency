@@ -1979,8 +1979,8 @@
       "en": "Everything.<br>Connected."
     },
     "gyro_label": {
-      "pl": "Włącz żyroskop",
-      "en": "Enable gyroscope"
+      "pl": "Włącz efekt 3D",
+      "en": "Enable 3D effect"
     }
   },
   "service_num_01": {

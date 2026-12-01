@@ -1,4 +1,4 @@
-import { createHorizon, sampleHorizonProgress } from './editorial-horizon.js?v=20261030graphite1';
+import { createHorizon, sampleHorizonProgress } from './editorial-horizon.js?v=20261201mobile';
 /* Native flow and artwork entrances that follow the scroll. */
 const root=document.documentElement, preference=matchMedia('(prefers-reduced-motion: reduce)');
 const force=!!window.cosgralMotion?.force;
@@ -30,24 +30,31 @@ const touchLayout=matchMedia('(max-width:900px), (pointer:coarse)').matches;
 let animated=root.classList.contains('editorial-motion');
 const animations=[],pointerStops=[],horizons=[];
 const lightSections=[...document.querySelectorAll('.tone-light')];
+const themeColor=document.querySelector('meta[name="theme-color"]');
+const darkThemeColor=themeColor?.content;
 let lightGeometry=[],chatLine=0,lastNavLight=null,lastChatLight=null;
-let refreshTimer,layoutRevision=0,galleryAnimating=false;
+let refreshTimer,layoutRevision=0,galleryAnimating=false,lightFrame=0;
 function refresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(!galleryAnimating)ScrollTrigger?.refresh();},120);}
 
 window.addEventListener('cosgral:horizon-layout',refresh);
 document.querySelectorAll('[data-tone-wipe]').forEach(section=>{
-  const horizon=createHorizon(section,!animated);
-  horizons.push({section,horizon});
+  const stage=section.querySelector('.tone-wipe__sticky');
+  const horizon=createHorizon(section,!animated,touchLayout);
+  horizons.push({section,stage,horizon});
   if(!animated||section.classList.contains('is-static'))return;
   const state={progress:0}, first=!section.classList.contains('tone-wipe--dark');
-  animations.push(gsap.to(state,{progress:1,ease:'none',onUpdate:()=>{horizon.update(first?sampleHorizonProgress(state.progress):state.progress);lightNavigation();},
-    scrollTrigger:{trigger:section,start:'top top',end:'bottom bottom',scrub:first ? .65 : .5,invalidateOnRefresh:true}}));
+  animations.push(gsap.to(state,{progress:1,ease:'none',onUpdate:()=>{
+    horizon.update(first?sampleHorizonProgress(state.progress):state.progress);
+    if(touchLayout)queueLightNavigation();
+  },scrollTrigger:{
+    trigger:section,start:'top top',
+    end:touchLayout?()=>'+='+Math.max(1,section.offsetHeight-stage.offsetHeight):'bottom bottom',
+    scrub:touchLayout ? true : (first ? 0.65 : 0.5),invalidateOnRefresh:true
+  }}));
 });
 
 if(ScrollTrigger){
   ScrollTrigger.create({id:'shatter-beat',start:()=>innerHeight*.18,end:()=>innerHeight*1.32});
-  ScrollTrigger.create({trigger:'#uslugi',start:'top 90%',end:'max',
-    onToggle:self=>root.classList.toggle('is-gyro-outside-hero',self.isActive)});
 }
 // Entrances scrub in both directions, without restarting a timed fade on every scroll.
 if(animated){
@@ -134,31 +141,51 @@ function measureLightNavigation(){
   lightNavigation();
 }
 function lightNavigation(){
-  const scroll=window.scrollY;
+  const scroll=window.scrollY,width=innerWidth,height=innerHeight;
+  const visibleHeight=window.visualViewport?.height||height;
+  const visibleHorizons=[];
+  for(const {section,stage,horizon} of horizons){
+    if(section.classList.contains('is-static'))continue;
+    const rect=section.getBoundingClientRect();
+    if(rect.top<height&&rect.bottom>0)visibleHorizons.push({rect,stage:stage.getBoundingClientRect(),horizon});
+  }
   const lightAt=(x,y)=>{
-    for(const {section,horizon} of horizons){
-      if(section.classList.contains('is-static'))continue;
-      const rect=section.getBoundingClientRect();
+    for(const {rect,stage,horizon} of visibleHorizons){
       if(rect.top<=y&&rect.bottom>y){
-        const stage=section.querySelector('.tone-wipe__sticky').getBoundingClientRect();
-        return horizon.isLightAt(x/innerWidth,(y-stage.top)/stage.height);
+        return horizon.isLightAt(x/width,(y-stage.top)/stage.height);
       }
     }
     return lightGeometry.some(rect=>rect.top<=scroll+y&&rect.bottom>scroll+y);
   };
-  const navLight=lightAt(innerWidth*.06,48),chatLight=lightAt(innerWidth*.5,chatLine);
+  const navLight=lightAt(width*.06,48),chatLight=lightAt(width*.5,chatLine);
   if(navLight!==lastNavLight){lastNavLight=navLight;document.body.classList.toggle('has-light-section',navLight);}
   if(chatLight!==lastChatLight){lastChatLight=chatLight;root.classList.toggle('has-light-chat',chatLight);}
   // Suspend the background only while opaque light content fills the view.
   const first=lightGeometry[0],last=lightGeometry[lightGeometry.length-1];
-  root.classList.toggle('is-ambient-covered',!!first&&scroll>=first.top&&scroll+innerHeight<=last.bottom);
+  root.classList.toggle('is-ambient-covered',!!first&&scroll>=first.top&&scroll+visibleHeight<=last.bottom);
+  if(touchLayout&&themeColor){
+    const color=lightAt(width*.5,visibleHeight-1)?'#ededed':darkThemeColor;
+    if(themeColor.content!==color)themeColor.content=color;
+  }
+}
+function queueLightNavigation(){
+  if(!lightFrame)lightFrame=requestAnimationFrame(()=>{
+    lightFrame=0;
+    lightNavigation();
+  });
 }
 if(ScrollTrigger){
-  ScrollTrigger.create({start:0,end:'max',onUpdate:lightNavigation,onRefresh:measureLightNavigation});
-  if(animated)gsap.ticker.add(lightNavigation);
+  ScrollTrigger.create({start:0,end:'max',onUpdate:touchLayout?queueLightNavigation:lightNavigation,onRefresh:measureLightNavigation});
+  if(animated&&!touchLayout)gsap.ticker.add(lightNavigation);
   measureLightNavigation();
 }
-window.addEventListener('resize',measureLightNavigation,{passive:true});
+let navigationWidth=innerWidth;
+window.addEventListener('resize',()=>{
+  if(touchLayout&&innerWidth===navigationWidth){queueLightNavigation();return;}
+  navigationWidth=innerWidth;
+  measureLightNavigation();
+},{passive:true});
+if(touchLayout)window.visualViewport?.addEventListener('resize',queueLightNavigation,{passive:true});
 window.addEventListener('pageshow',event=>{
   if(!event.persisted)return;
   requestAnimationFrame(()=>{lenis?.resize();ScrollTrigger?.refresh();measureLightNavigation();});

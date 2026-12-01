@@ -1,8 +1,5 @@
 /**
- * Services grid "explode" interaction: clicking a tile shrinks it toward its
- * nearest corner, scatters the rest outward from the click point (artistic,
- * asymmetric — not a uniform mirror), and writes that service's full content
- * into the vacated center. The tiles never navigate; clicking anywhere reverses it.
+ * The service tiles fan outward above and below a dedicated description area.
  */
 (function () {
   "use strict";
@@ -13,17 +10,17 @@
   var tiles = Array.prototype.slice.call(grid.querySelectorAll(".art-tile"));
   if (tiles.length < 2) return;
 
-  var reduced = document.documentElement.classList.contains("reduce-motion");
   var SCALE = 0.52;
   var active = null;
 
   var desc = document.createElement("div");
+  desc.id = "services-explode-description";
   desc.className = "services-explode__desc";
   desc.setAttribute("aria-live", "polite");
   desc.setAttribute("aria-hidden", "true");
   desc.inert = true;
   desc.innerHTML =
-    '<div class="services-explode__desc-inner">' +
+    '<div class="services-explode__desc-inner" tabindex="-1">' +
     '<button type="button" class="services-explode__close" aria-label="Zamknij opis usługi">×</button>' +
     '<span class="micro services-explode__tag" data-role="tag"></span>' +
     '<h3 class="services-explode__title" data-role="title"></h3>' +
@@ -33,6 +30,8 @@
     '<a class="services-explode__cta" href="#kontakt" data-role="cta"></a>' +
     "</div>";
   grid.appendChild(desc);
+  var inner = desc.firstElementChild;
+  var closeButton = inner.querySelector("button");
 
   var slot = {
     tag: desc.querySelector('[data-role="tag"]'),
@@ -58,6 +57,8 @@
     slot.lead.textContent = t("card" + n + "_desc") || "";
     slot.effect.textContent = t("card" + n + "_effect") || "";
     slot.cta.textContent = t("explode_cta") || "Kontakt";
+    closeButton.setAttribute("aria-label", window.cosgralI18n?.getLang() === "en"
+      ? "Close service description" : "Zamknij opis usługi");
 
     slot.list.textContent = "";
     var items = t("card" + n + "_items");
@@ -71,97 +72,104 @@
   }
 
   function computeLayout(clicked) {
-    var containerRect = grid.getBoundingClientRect();
-    var cw = containerRect.width, ch = containerRect.height;
-    var cx0 = cw / 2, cy0 = ch / 2;
-    var margin = Math.max(10, Math.min(28, cw * 0.022));
-    var cr = clicked.getBoundingClientRect();
-    var kx = (cr.left - containerRect.left) + cr.width / 2;
-    var ky = (cr.top - containerRect.top) + cr.height / 2;
+    var width = grid.clientWidth;
+    var reduced = document.documentElement.classList.contains("reduce-motion");
+    var gap = Math.max(20, Math.min(40, width * 0.035));
+    var margin = Math.max(10, Math.min(28, width * 0.022));
+    var step = Math.min(8, width * 0.018);
+    var scale = Math.min(SCALE, 200 / clicked.offsetWidth);
+    var rail = reduced ? gap : Math.ceil(gap + margin + clicked.offsetHeight * scale + 2 * step);
+    var textHeight = inner.offsetHeight;
 
-    tiles.forEach(function (tile) {
-      var r = tile.getBoundingClientRect();
-      var tx = (r.left - containerRect.left) + r.width / 2;
-      var ty = (r.top - containerRect.top) + r.height / 2;
-      var scaledW = r.width * SCALE, scaledH = r.height * SCALE;
-      var qx, qy, edgeOnly = false;
+    grid.style.setProperty("--explode-rail", rail + "px");
+    grid.style.setProperty("--explode-height", (textHeight + 2 * rail) + "px");
+    if (reduced) return;
 
-      if (tile === clicked) {
-        if (Math.abs(tx - cx0) < r.width * 0.15) {
-          // Middle-column tile: no natural nearby corner — send it across to
-          // the opposite edge instead of just tucking it in where it stands.
-          edgeOnly = true;
-          qy = ty < cy0 ? 1 : -1;
-        } else {
-          qx = tx < cx0 ? -1 : 1;
-          qy = ty < cy0 ? -1 : 1;
-        }
-      } else {
-        var dx = tx - kx, dy = ty - ky;
-        qx = dx === 0 ? (tx < cx0 ? -1 : 1) : (dx < 0 ? -1 : 1);
-        qy = dy === 0 ? (ty < cy0 ? -1 : 1) : (dy < 0 ? -1 : 1);
-      }
+    var centerY = grid.clientHeight / 2;
+    var clickedRow = Math.floor(tiles.indexOf(clicked) / 2);
+    var piles = [0, 0, 0, 0];
 
-      var targetX, targetY;
-      if (edgeOnly) {
-        targetX = cx0;
-        targetY = qy < 0 ? (margin + scaledH / 2) : (ch - margin - scaledH / 2);
-      } else {
-        targetX = qx < 0 ? (margin + scaledW / 2) : (cw - margin - scaledW / 2);
-        targetY = qy < 0 ? (margin + scaledH / 2) : (ch - margin - scaledH / 2);
-      }
+    tiles.forEach(function (tile, index) {
+      // Offset geometry stays stable while the cards are already transformed.
+      var left = index % 2 === 0;
+      var row = Math.floor(index / 2);
+      var above = row === clickedRow ? row < 1 : row < clickedRow;
+      var pile = (above ? 0 : 2) + (left ? 0 : 1);
+      var stagger = piles[pile]++ * step;
+      var scaledW = tile.offsetWidth * scale;
+      var scaledH = tile.offsetHeight * scale;
+      var edgeX = margin + scaledW / 2 + stagger;
+      var distanceY = textHeight / 2 + gap + scaledH / 2 + stagger;
+      var targetX = left ? edgeX : width - edgeX;
+      var targetY = centerY + (above ? -distanceY : distanceY);
 
-      tile.style.setProperty("--explode-x", (targetX - tx) + "px");
-      tile.style.setProperty("--explode-y", (targetY - ty) + "px");
-      tile.style.setProperty("--explode-scale", String(SCALE));
+      tile.style.setProperty("--explode-x", (targetX - tile.offsetLeft - tile.offsetWidth / 2) + "px");
+      tile.style.setProperty("--explode-y", (targetY - tile.offsetTop - tile.offsetHeight / 2) + "px");
+      tile.style.setProperty("--explode-scale", String(scale));
     });
   }
 
-  function open(tile) {
+  function open(tile, keyboard) {
     active = tile;
     renderDesc(tile);
-    if (!reduced) computeLayout(tile);
     tiles.forEach(function (el) { el.classList.toggle("is-active", el === tile); });
     grid.classList.add("is-exploded");
+    computeLayout(tile);
     desc.setAttribute("aria-hidden", "false");
     desc.inert = false;
     tile.setAttribute("aria-expanded", "true");
+    if (keyboard) inner.focus({ preventScroll: true });
+
+    var rect = inner.getBoundingClientRect();
+    if (rect.top < 96 || rect.top + Math.min(rect.height, 220) > window.innerHeight) {
+      inner.scrollIntoView({
+        block: "start",
+        behavior: document.documentElement.classList.contains("reduce-motion") ? "auto" : "smooth"
+      });
+    }
   }
 
   function close() {
     if (!active) return;
-    active.removeAttribute("aria-expanded");
+    if (desc.contains(document.activeElement)) active.focus({ preventScroll: true });
+    active.setAttribute("aria-expanded", "false");
     grid.classList.remove("is-exploded");
     desc.setAttribute("aria-hidden", "true");
-    if (desc.contains(document.activeElement)) active.focus();
     desc.inert = true;
     tiles.forEach(function (el) { el.classList.remove("is-active"); });
     active = null;
   }
 
   tiles.forEach(function (tile) {
+    tile.setAttribute("aria-controls", desc.id);
+    tile.setAttribute("aria-expanded", "false");
     tile.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-      // The content lives here now — a tile never navigates to a subpage.
       e.preventDefault();
-      if (active) return; // expanded: let it bubble to the document handler, which closes
-      e.stopPropagation();
-      open(tile);
+      open(tile, e.detail === 0);
     });
   });
 
-  desc.addEventListener("click", function (event) {
-    if (event.target.closest(".services-explode__close")) { event.stopPropagation(); close(); return; }
-    if (!event.target.closest(".services-explode__cta")) event.stopPropagation();
-  });
-  document.addEventListener("click", function () { if (active) close(); });
+  document.addEventListener("click", function (event) {
+    if (!active || slot.cta.contains(event.target)) return;
+    if (tiles.some(function (tile) { return tile.contains(event.target); })) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    close();
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && active) close();
   });
-  window.addEventListener("resize", function () {
-    if (active && !reduced) computeLayout(active);
-  }, { passive: true });
+
+  function updateLayout() {
+    if (active) computeLayout(active);
+  }
+  window.addEventListener("resize", updateLayout, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(updateLayout).observe(inner);
   window.addEventListener("cosgral:langchange", function () {
-    if (active) renderDesc(active);
+    if (!active) return;
+    renderDesc(active);
+    updateLayout();
   });
 })();

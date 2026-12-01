@@ -4,6 +4,11 @@
 
 .services-art-grid {
   position: relative;
+  align-content: start;
+}
+
+.services-art-grid.is-exploded {
+  min-block-size: var(--explode-height, 0px);
 }
 
 .art-tile {
@@ -15,6 +20,7 @@
    declaration is the only thing that can take the transform over while exploded. */
 .services-art-grid.is-exploded .art-tile {
   transform: translate(var(--explode-x, 0), var(--explode-y, 0)) scale(var(--explode-scale, 1)) !important;
+  opacity: 1 !important;
   z-index: 1;
 }
 .services-art-grid.is-exploded .art-tile.is-active {
@@ -24,28 +30,30 @@
 
 .services-explode__desc {
   position: absolute;
-  inset: 0;
-  z-index: 2;
+  inset: var(--explode-rail, 0px) 0;
+  z-index: 4;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  padding: clamp(16px, 7%, 72px);
+  padding-inline: clamp(12px, 4%, 48px);
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease;
 }
 .services-art-grid.is-exploded .services-explode__desc {
+  visibility: visible;
   opacity: 1;
-  pointer-events: auto;
-  transition-delay: 0.25s;
+  transition: opacity 0.3s ease 0.75s;
 }
 .services-explode__desc-inner {
-  max-width: 34rem;
-  max-height: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
+  position: relative;
+  width: min(100%, 34rem);
+  display: flow-root;
   text-align: left;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: 96px;
 }
-.services-explode__desc-inner::-webkit-scrollbar { display: none; }
+.services-art-grid.is-exploded .services-explode__desc-inner { pointer-events: auto; }
 
 .services-explode__tag {
   display: block;
@@ -124,11 +132,6 @@
 }
 }
 
-@media (max-width: 720px) {
-  .services-explode__desc { padding: 14px; }
-  .services-explode__effect { display: none; }
-}
-
 html.reduce-motion .art-tile,
 html.reduce-motion .services-explode__desc {
   transition: none !important;
@@ -141,13 +144,23 @@ html.reduce-motion .services-explode__desc {
  html:not(.reduce-motion) .services-art-grid:not(.is-exploded) .art-tile:is(:hover,:focus-visible) {scale:1.018!important;translate:0 -4px!important}
 }
 
-/* On phones the six cards form a tall column; keep the opened description in view. */
-.services-explode__close {display:none}
-@media (max-width:600px) {
- .services-art-grid .services-explode__desc {position:fixed;inset:76px 14px 18px;padding:0;z-index:10;place-items:center}
- .services-explode__desc-inner {position:relative;box-sizing:border-box;width:100%;max-height:100%;padding:28px 24px 24px;background:rgba(8,9,9,.97);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 55px rgba(0,0,0,.6);overflow-y:auto;overscroll-behavior:contain}
- .services-explode__close {display:grid;place-items:center;position:absolute;right:14px;top:12px;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#fff;font:300 24px/1 Arial,sans-serif;cursor:pointer}
- .services-explode__tag {padding-right:42px}
+.services-explode__close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: 300 24px/1 Arial, sans-serif;
+  cursor: pointer;
 }
+.services-explode__tag,
+.services-explode__title { padding-inline-end: 46px; }
 
 html.reduce-motion .services-art-grid.is-exploded .art-tile {opacity:0!important;pointer-events:none}

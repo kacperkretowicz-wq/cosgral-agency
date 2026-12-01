@@ -17,7 +17,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
   try {
-    renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+    renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!nativeScroll,powerPreference:'high-performance'});
   } catch(error) {
     canvas.parentElement.classList.add('has-cube-fallback');
     document.documentElement.classList.remove('cube-fly');window.cosgralHeroTitle=true;
@@ -103,7 +103,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
     camera.aspect=width/height;camera.clearViewOffset();camera.updateProjectionMatrix();
     // Respect real device DPR. The old forced 2x rendered four pixels even
     // for each physical pixel on a normal 1x display.
-    const cap=[1.5,1.15,1][qualityTier],limit=mobile?1800:2560;
+    const cap=(nativeScroll?[1.25,1,.85]:[1.5,1.15,1])[qualityTier],limit=mobile?1800:2560;
     pixelRatio=Math.max(.75,Math.min(nextRatio,cap,limit/Math.max(width,height)));
     renderer.setPixelRatio(pixelRatio);
     tileWidth=0;tileHeight=0;setTileSize(menuTarget>0||menuBlend>0.001);measureHeroLayout();
@@ -141,7 +141,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
     lastTime=lastPoseAt=lastRenderAt=0;requestFrame();
   });
   window.addEventListener('pageshow',()=>{lastTime=lastPoseAt=lastRenderAt=0;requestFrame();});
-  window.visualViewport?.addEventListener('resize',queueResize,{passive:true});
+  if(!nativeScroll)window.visualViewport?.addEventListener('resize',queueResize,{passive:true});
   window.cosgralPerf?.subscribe(tier=>{if(tier!==qualityTier){qualityTier=tier;queueResize();}});
   window.ScrollTrigger?.addEventListener('refresh',measureHeroLayout);
   window.addEventListener('cosgral:langchange',()=>requestAnimationFrame(measureHeroLayout));
@@ -249,7 +249,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
         orbit:{...orbitPose},heroExited,bounds:{...cubeBounds}};}},
     introDone:()=>introDone,forceIntro:beginIntro,getMenuBlend:()=>menuBlend,
     getMenuFaceRect:faceRect,getMenuFaceAnchorRect:()=>null,
-    getMenuOpenDuration:()=>1.25,getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35,
+    getMenuOpenDuration:()=>1.25*(window.cosgralNavMenu?.openTimeScale??1),getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35*(window.cosgralNavMenu?.openTimeScale??1),
     getMenuLabelReveal:()=>smooth(0.25,0.78,menuBlend),getMenuCubeDimMul:()=>1,isSideEntry:()=>progress>0.1,
     openMenu(){if(!menuTarget)captureMenuPose();menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;beginIntro();requestFrame();return this;},
     closeMenu(){
@@ -305,15 +305,17 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
     if(heroExited&&Math.abs(nextProgress-progress)<.0001&&menuBlend===0&&menuTarget===0){syncAmbient(false);return;}
     requestFrame();
     const scrollMoving=Math.abs(nextProgress-progress)>0.0004;
-    // Native touch scrolling already moves at the display rate; do not damp it twice.
-    progress=nativeScroll?nextProgress:progress+(nextProgress-progress)*(1-Math.exp(-dt*8));
+    // Safari can deliver native scroll positions in bursts during touch momentum.
+    // A short catch-up smooths the steps without adding desktop-style scroll lag.
+    progress+=(nextProgress-progress)*(1-Math.exp(-dt*(nativeScroll?30:8)));
     if(Math.abs(nextProgress-progress)<.0001)progress=nextProgress;
     const inputActive=!introDone||pointerMoving||scrollMoving||materialStudy.moving||Math.abs(menuTarget-menuBlend)>.001;
-    const renderInterval=inputActive?(1000/(qualityTier===2?30:60)):1000/24;
+    const renderInterval=inputActive?(1000/(qualityTier===2&&!nativeScroll?30:60)):1000/24;
     const renderElapsed=now-lastRenderAt;
     if(renderElapsed<renderInterval-.65)return;
     const renderDt=Math.min(.05,Math.max(.001,(now-(lastPoseAt||now-16.7))/1000));lastPoseAt=now;
-    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-renderDt*(menuTarget?4.5:7)));
+    const menuRate=menuTarget?4.5/(window.cosgralNavMenu?.openTimeScale??1):7;
+    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-renderDt*menuRate));
     if(Math.abs(menuTarget-menuBlend)<0.0001)menuBlend=menuTarget;
     if(capturePoster)pointerX=pointerY=0;
     const time=capturePoster?0:now/1000;buildScrollPose(time);
