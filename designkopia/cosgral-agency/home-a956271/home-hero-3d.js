@@ -57,6 +57,24 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
   const menuFrom={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),scale:1};
   const closeFrom={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),scale:1};
   let closeStartBlend=1;
+
+  /* Menu choreography (time based, frame-rate independent): the page dims first,
+     the cube follows after MENU_OPEN_DELAY and glides in over MENU_OPEN_DUR.
+     menuBlend is linear in time; the pose uses smooth(menuBlend) (ease-in-out),
+     the glass fades over its first 20% and the labels over 25-78%. */
+  const MENU_OPEN_DELAY=0.28,MENU_OPEN_DUR=1.85,MENU_CLOSE_DUR=1.0;
+  let openFromBlend=0;
+  function menuProgressAt(now){
+    const t=Math.max(0,(now-menuChangedAt)/1000);
+    if(menuTarget){
+      const delay=openFromBlend>0.02?0:MENU_OPEN_DELAY;
+      const span=Math.max(0.001,MENU_OPEN_DUR*(1-openFromBlend));
+      return Math.min(1,openFromBlend+(1-openFromBlend)*clamp((t-delay)/span,0,1));
+    }
+    const span=Math.max(0.001,MENU_CLOSE_DUR*closeStartBlend);
+    const b=closeStartBlend*(1-clamp(t/span,0,1));
+    return b<0.0001?0:b;
+  }
   const targetQ=new THREE.Quaternion();
   const menuQ=new THREE.Quaternion();
   const euler=new THREE.Euler(),v=new THREE.Vector3();
@@ -249,9 +267,9 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
         orbit:{...orbitPose},heroExited,bounds:{...cubeBounds}};}},
     introDone:()=>introDone,forceIntro:beginIntro,getMenuBlend:()=>menuBlend,
     getMenuFaceRect:faceRect,getMenuFaceAnchorRect:()=>null,
-    getMenuOpenDuration:()=>1.25*(window.cosgralNavMenu?.openTimeScale??1),getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35*(window.cosgralNavMenu?.openTimeScale??1),
+    getMenuOpenDuration:()=>MENU_OPEN_DELAY+MENU_OPEN_DUR,getMenuCloseDuration:()=>MENU_CLOSE_DUR,getMenuLinksDelay:()=>MENU_OPEN_DELAY+MENU_OPEN_DUR*0.25,
     getMenuLabelReveal:()=>smooth(0.25,0.78,menuBlend),getMenuCubeDimMul:()=>1,isSideEntry:()=>progress>0.1,
-    openMenu(){if(!menuTarget)captureMenuPose();menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;beginIntro();requestFrame();return this;},
+    openMenu(){if(!menuTarget){captureMenuPose();openFromBlend=menuBlend;}menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;beginIntro();requestFrame();return this;},
     closeMenu(){
       closeFrom.position.copy(group.position);closeFrom.quaternion.copy(group.quaternion);closeFrom.scale=group.scale.x;
       closeStartBlend=Math.max(0.001,menuBlend);menuTarget=0;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+40;requestFrame();return this;
@@ -314,9 +332,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
     const renderElapsed=now-lastRenderAt;
     if(renderElapsed<renderInterval-.65)return;
     const renderDt=Math.min(.05,Math.max(.001,(now-(lastPoseAt||now-16.7))/1000));lastPoseAt=now;
-    const menuRate=menuTarget?4.5/(window.cosgralNavMenu?.openTimeScale??1):7;
-    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-renderDt*menuRate));
-    if(Math.abs(menuTarget-menuBlend)<0.0001)menuBlend=menuTarget;
+    menuBlend=menuProgressAt(now);
     if(capturePoster)pointerX=pointerY=0;
     const time=capturePoster?0:now/1000;buildScrollPose(time);
     if(flightState==='idle'){
@@ -330,7 +346,7 @@ import { createCubeMaterialStudy } from './home-cube-materials.js?v=20261019perf
       if(k<1)applyFlight(k);else{flightState='done';introDone=true;sendHeroTitle();}
     }
     if(menuBlend>0){
-      const mb=smooth(0,1,menuBlend);screenPosition(width*0.5,height*0.49,0.36,v);
+      const mb=smooth(0,1,menuTarget?(menuBlend-openFromBlend)/Math.max(.001,1-openFromBlend):menuBlend);screenPosition(width*0.5,height*0.49,0.36,v);
       const breathing=reduced?0:Math.sin(time*0.65);
       v.y+=breathing*0.020;
       menuQ.setFromEuler(euler.set(reduced?0:Math.sin(time*0.41)*0.012,

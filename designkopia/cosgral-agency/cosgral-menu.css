@@ -31,13 +31,17 @@ body.has-nav-menu::before {
   background: radial-gradient(ellipse at center, rgba(8, 9, 9, .95), rgba(8, 9, 9, .99)) !important;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .22s var(--ease, ease);
+  /* Close: one slow fade, in step with the cube's 1.0s flight home. */
+  transition: opacity 1.05s cubic-bezier(.45, 0, .25, 1);
 }
 body.has-nav-menu.is-nav-menu-open::before { opacity: 0; }
 body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
+  /* Open: one continuous ease to a steady dim that holds while the menu is open. */
   opacity: 1;
-  transition-duration: .60s;
+  transition: opacity 1.5s cubic-bezier(.4, 0, .2, 1);
 }
+/* While the cube flies home after close, keep it above the fading dim. */
+body.is-nav-menu-settling .cosgral-menu-cube { visibility: visible; z-index: 9995 !important; }
 html.reduce-motion body.has-nav-menu::before,
 html.reduce-motion body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
   transition: none;

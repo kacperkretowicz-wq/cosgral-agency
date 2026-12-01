@@ -613,8 +613,11 @@
     if (el.__fxAnim) el.__fxAnim.cancel();
     el.classList.remove("fx-wait");
     if (!el.animate) return;
+    // Menu labels are already moved by GSAP (home-nav-menu.js). A second offset here
+    // made WebKit bake 18px into GSAP's transform, pushing "Usługi" onto its sub-list.
+    var inMenu = !!el.closest(".nav-overlay");
     el.__fxAnim = el.animate(
-      [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
+      inMenu ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
       { duration: 700, delay: delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
     );
   }
@@ -634,7 +637,7 @@
   window.addEventListener("cosgral:menu-state", function (e) {
     if (!e.detail || !e.detail.open || !menuUnits.length) return;
     menuUnits.forEach(hideUnit);
-    setTimeout(function () { revealAll(menuUnits, 50); }, 120);
+    setTimeout(function () { revealAll(menuUnits, 60); }, 700); // with the cube face reveal
   });
 
   var fadeIO = new IntersectionObserver(function (entries) {

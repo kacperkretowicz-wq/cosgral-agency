@@ -21,6 +21,24 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
   const reduced = root.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let menuBlend=0,menuTarget=0,menuChangedAt=0,effectPauseUntil=0,closeStartBlend=1;
+
+  /* Menu choreography (time based, frame-rate independent): the page dims first,
+     the cube follows after MENU_OPEN_DELAY and glides in over MENU_OPEN_DUR.
+     menuBlend is linear in time; the pose uses smooth(menuBlend) (ease-in-out),
+     the glass fades over its first 20% and the labels over 25-78%. */
+  const MENU_OPEN_DELAY=0.28,MENU_OPEN_DUR=1.85,MENU_CLOSE_DUR=1.0;
+  let openFromBlend=0;
+  function menuProgressAt(now){
+    const t=Math.max(0,(now-menuChangedAt)/1000);
+    if(menuTarget){
+      const delay=openFromBlend>0.02?0:MENU_OPEN_DELAY;
+      const span=Math.max(0.001,MENU_OPEN_DUR*(1-openFromBlend));
+      return Math.min(1,openFromBlend+(1-openFromBlend)*clamp((t-delay)/span,0,1));
+    }
+    const span=Math.max(0.001,MENU_CLOSE_DUR*closeStartBlend);
+    const b=closeStartBlend*(1-clamp(t/span,0,1));
+    return b<0.0001?0:b;
+  }
   let glass=null,renderer=null,started=false,failed=false;
   const fromPose={position:null,quaternion:null,scale:1};
 
@@ -29,10 +47,10 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
   const own = {
     introDone:()=>true,forceIntro:()=>{},getMenuBlend:()=>menuBlend,
     getMenuFaceRect:()=>faceRect(),getMenuFaceAnchorRect:()=>null,
-    getMenuOpenDuration:()=>1.25*(window.cosgralNavMenu?.openTimeScale??1),getMenuCloseDuration:()=>0.8,getMenuLinksDelay:()=>0.35*(window.cosgralNavMenu?.openTimeScale??1),
+    getMenuOpenDuration:()=>MENU_OPEN_DELAY+MENU_OPEN_DUR,getMenuCloseDuration:()=>MENU_CLOSE_DUR,getMenuLinksDelay:()=>MENU_OPEN_DELAY+MENU_OPEN_DUR*0.25,
     getMenuLabelReveal:()=>smooth(0.25,0.78,menuBlend),getMenuLabelReadability:()=>smooth(0.25,0.78,menuBlend),
     getMenuCubeDimMul:()=>1,isSideEntry:()=>true,
-    openMenu(){if(!menuTarget)captureMenuPose();menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;start();wake();return api;},
+    openMenu(){if(!menuTarget){captureMenuPose();openFromBlend=menuBlend;}menuTarget=1;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+100;start();wake();return api;},
     closeMenu(){captureClosePose();closeStartBlend=Math.max(0.001,menuBlend);menuTarget=0;menuChangedAt=performance.now();effectPauseUntil=menuChangedAt+40;wake();return api;}
   };
   const api = new Proxy(own, {
@@ -200,15 +218,13 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
     if(document.hidden||contextLost)return;
     rafId=requestAnimationFrame(frame);
     const dt=Math.min(0.05,Math.max(0.001,(now-(lastTime||now-16.7))/1000));lastTime=now;
-    const menuRate=menuTarget?4.5/(window.cosgralNavMenu?.openTimeScale??1):7;
-    menuBlend+=(menuTarget-menuBlend)*(1-Math.exp(-dt*menuRate));
-    if(Math.abs(menuTarget-menuBlend)<0.0001)menuBlend=menuTarget;
+    menuBlend=menuProgressAt(now);
     const idle=menuTarget===0&&menuBlend===0;
     portal.classList.toggle('is-active',!idle);
     if(idle&&!group.visible){cancelAnimationFrame(rafId);rafId=0;return;}
     const time=now/1000;logoPose(pose);
     if(menuBlend>0){
-      const mb=smooth(0,1,menuBlend);screenPosition(width*0.5,height*0.49,0.36,v);
+      const mb=smooth(0,1,menuTarget?(menuBlend-openFromBlend)/Math.max(.001,1-openFromBlend):menuBlend);screenPosition(width*0.5,height*0.49,0.36,v);
       const breathing=reduced?0:Math.sin(time*0.65);
       v.y+=breathing*0.020;
       menuQ.setFromEuler(euler.set(Math.sin(time*0.41)*0.012,Math.sin(time*0.35)*0.024,Math.sin(time*0.30)*0.009));

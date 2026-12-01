@@ -772,15 +772,24 @@ body.has-nav-menu::before {
   inset: 0;
   z-index: 512;
   background: rgba(0, 0, 0, 0.64);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* No backdrop blur: it switched on mid-fade when the open class left. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .22s var(--ease, ease);
+  /* Close: one slow fade, in step with the cube's 1.0s flight home. */
+  transition: opacity 1.05s cubic-bezier(.45, 0, .25, 1);
 }
 body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {
+  /* Open: one continuous ease to a steady dim that holds while the menu is open. */
   opacity: 1;
-  transition-duration: .60s;
+  transition: opacity 1.5s cubic-bezier(.4, 0, .2, 1);
+}
+/* While the cube flies home after close, keep it above the fading dim. */
+body.is-nav-menu-settling .home-cube-portal {
+  z-index: 518 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 html.reduce-motion body.has-nav-menu::before,
 html.reduce-motion body.has-nav-menu.is-nav-menu-open:not(.is-nav-menu-closing)::before {

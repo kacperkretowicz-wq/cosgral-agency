@@ -18,6 +18,7 @@
   var servicesExpanded = false;
   var menuTargetOpen = false;
   var menuDriveToken = 0;
+  var settleTimer = null;
   var syncRaf = null;
   var servicesLink = null;
   var servicesItem = null;
@@ -369,9 +370,10 @@
     gsap.killTweensOf(chars);
     gsap.set(chars, { opacity: 1, y: 0, clearProps: "filter,transform" });
     gsap.set(links, { clipPath: "inset(0 0% 0 0)" });
+    // Labels arrive as the cube face settles (cube: 0.28s delay + 1.85s glide).
     gsap.fromTo(links, { opacity: 0, y: 8 }, {
-      opacity: 1, y: 0, duration: 0.2 * OPEN_TIME_SCALE, stagger: 0.018 * OPEN_TIME_SCALE,
-      ease: "power2.out", overwrite: true, clearProps: "transform",
+      opacity: 1, y: 0, duration: 0.55, stagger: 0.06, delay: 0.7,
+      ease: "sine.out", overwrite: true, clearProps: "transform",
     });
   }
 
@@ -418,16 +420,16 @@
     gsap.to(chars, {
       opacity: 0,
       y: -8,
-      duration: 0.14,
+      duration: 0.3,
       stagger: { each: 0.004, from: "end" },
-      ease: "power2.in",
+      ease: "power1.inOut",
       overwrite: true,
     });
     gsap.to(links, {
       clipPath: "inset(0 0 0 100%)",
-      duration: 0.16,
+      duration: 0.32,
       stagger: 0.02,
-      ease: "power2.in",
+      ease: "power1.inOut",
       overwrite: true,
     });
   }
@@ -498,7 +500,8 @@
   function driveMenuOpen() {
     menuTargetOpen = true;
     bumpDriveToken();
-    document.body.classList.remove("is-nav-menu-closing");
+    clearTimeout(settleTimer);
+    document.body.classList.remove("is-nav-menu-closing", "is-nav-menu-settling");
 
     if (!isOpen) {
       prepareNavLabels();
@@ -534,6 +537,14 @@
       if (token !== menuDriveToken) return;
       if (menuTargetOpen) return;
       finishOverlay();
+      // The cube keeps gliding home for ~1s; hold it above the fading dim meanwhile.
+      if (!REDUCED) {
+        document.body.classList.add("is-nav-menu-settling");
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          if (!menuTargetOpen) document.body.classList.remove("is-nav-menu-settling");
+        }, 1100);
+      }
       setOpenState(false);
       if (onComplete) onComplete();
     };
