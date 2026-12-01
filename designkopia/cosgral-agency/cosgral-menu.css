@@ -181,3 +181,5 @@ body.is-nav-menu-open.is-cube-menu-front .nav-overlay__stage { filter: none; }
   .nav-overlay.is-services-expanded .nav-overlay__sublist a { text-align: center; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-overlay__list a { transition: none; } }
+html.reduce-motion .nav-overlay.is-services-expanded .nav-overlay__sublist a { opacity: 1 !important; transform: none !important; }
+html.reduce-motion .nav-overlay.is-services-expanded .nav-overlay__sublist { visibility: visible; }

@@ -15,7 +15,7 @@
     { id: "trove-panel",  href: "portfolio-trove-panel.html",          tag: "Aplikacja",                 client: "Trove",            title: "Panel sklepu i monitoring cen",  desc: "Trove ręcznie porównywało ceny na Allegro i własnym sklepie w arkuszach. Panel zbiera stany i ceny kanałów z alertami przecen — reakcja na spadek marży tego samego dnia, nie po tygodniu.", img: STILL + "ui-price-monitor-bw.jpg" },
     { id: "crm-leady",    href: "portfolio-crm-leady.html",            tag: "CRM",                       client: "",                 title: "CRM leadów i dealów",            desc: "Leady ginęły między skrzynką, czatem i karteczkami — follow-upy się spóźniały. CRM prowadzi od pierwszego kontaktu do deala: pipeline, notatki i przypomnienia w jednym lejku.", img: STILL + "ui-kanban-bw.jpg" },
     { id: "chatbot",      href: "portfolio-chatbot-ai.html",           tag: "Automatyzacja",             client: "",                 title: "Chatbot AI dla klientów",        desc: "Po godzinach Instagram i Messenger zasypywały te same pytania, a zespół odpisywał rano z opóźnieniem. Bot zamyka FAQ 24/7, zbiera lead i oddaje rozmowę konsultantowi z kontekstem.", img: STILL + "ui-chatbot-bw.jpg" },
-    { id: "trove-flow",   href: "portfolio-trove-workflow.html",       tag: "Automatyzacja",             client: "Trove",            title: "Zamówienie \u2192 faktura \u2192 paczka", desc: "Każde zamówienie Trove wymagało ręcznego klejenia faktury, statusu i maila do klienta. Workflow odpala cały łańcuch sam — mniej klikania, mniej pomyłek przy fulfillmentcie.", img: STILL + "ui-invoice-flow-bw.jpg" },
+    { id: "trove-flow",   href: "portfolio-trove-workflow.html",       tag: "Automatyzacja",             client: "Trove",            title: "Zamówienie, faktura i paczka", desc: "Każde zamówienie Trove wymagało ręcznego klejenia faktury, statusu i maila do klienta. Workflow odpala cały łańcuch sam — mniej klikania, mniej pomyłek przy fulfillmentcie.", img: STILL + "ui-invoice-flow-bw.jpg" },
     { id: "ai-agent",     href: "portfolio-chatbot-ai.html",           tag: "Automatyzacja",             client: "",                 title: "Agent AI i integracje",          desc: "Chat, mail i CRM żyły osobno — handoff to było kopiuj-wklej. Agent łączy kanały w jednym przepływie: klasyfikuje sprawę, uzupełnia kartę i przekazuje ją właściwej osobie.", img: STILL + "ui-ai-agent-bw.jpg" },
     { id: "shelf",        href: "portfolio-trove-panel.html",          tag: "Aplikacja",                 client: "Trove",            title: "Shelf Sync",                     desc: "Produkt znikał z półki sprzedażowej, zanim magazyn zdążył zareagować. Shelf Sync pilnuje widoczności stanów i alarmuje, gdy oferta wypada z rynku.", img: STILL + "ui-shelf-sync-bw.jpg" },
     { id: "kpi",          href: "portfolio-telforceone-forecast.html", tag: "Analityka",                 client: "TelForceOne S.A.", title: "KPI board",                      desc: "Raporty tygodnia powstawały z kilku Exceli i zajmowały pół dnia. Board pokazuje sprzedaż i operacje na żywo — puls firmy bez budowania tabel od zera.", img: STILL + "ui-kpi-board-bw.jpg" },
@@ -29,7 +29,7 @@
     { id: "trove-panel",  href: "portfolio-trove-panel.html",          tag: "Application",              client: "Trove",            title: "Store panel & price monitoring", desc: "Trove manually compared prices on Allegro and its own store using spreadsheets. The panel aggregates stock and channel prices with discount alerts — react to margin drops the same day, not after a week.", img: STILL + "ui-price-monitor-bw.jpg" },
     { id: "crm-leady",    href: "portfolio-crm-leady.html",            tag: "CRM",                      client: "",                 title: "Leads & deals CRM",              desc: "Leads got lost between inbox, chat and sticky notes — follow-ups were late. The CRM guides from first contact to deal: pipeline, notes and reminders in one funnel.", img: STILL + "ui-kanban-bw.jpg" },
     { id: "chatbot",      href: "portfolio-chatbot-ai.html",           tag: "Automation",               client: "",                 title: "AI chatbot for clients",         desc: "After hours Instagram and Messenger were flooded with the same questions, and the team replied in the morning with delays. The bot handles FAQ 24/7, captures leads and hands off conversations to consultants with context.", img: STILL + "ui-chatbot-bw.jpg" },
-    { id: "trove-flow",   href: "portfolio-trove-workflow.html",       tag: "Automation",               client: "Trove",            title: "Order \u2192 invoice \u2192 parcel", desc: "Every Trove order required manually stitching together an invoice, status and customer email. The workflow fires the whole chain automatically — less clicking, fewer fulfilment errors.", img: STILL + "ui-invoice-flow-bw.jpg" },
+    { id: "trove-flow",   href: "portfolio-trove-workflow.html",       tag: "Automation",               client: "Trove",            title: "Order, invoice and parcel", desc: "Every Trove order required manually stitching together an invoice, status and customer email. The workflow fires the whole chain automatically — less clicking, fewer fulfilment errors.", img: STILL + "ui-invoice-flow-bw.jpg" },
     { id: "ai-agent",     href: "portfolio-chatbot-ai.html",           tag: "Automation",               client: "",                 title: "AI agent & integrations",        desc: "Chat, email and CRM lived separately — handoff was copy-paste. The agent connects channels in one flow: classifies the issue, fills the card and routes it to the right person.", img: STILL + "ui-ai-agent-bw.jpg" },
     { id: "shelf",        href: "portfolio-trove-panel.html",          tag: "Application",              client: "Trove",            title: "Shelf Sync",                     desc: "Products vanished from the sales shelf before the warehouse could react. Shelf Sync monitors stock visibility and alerts when a listing drops off the market.", img: STILL + "ui-shelf-sync-bw.jpg" },
     { id: "kpi",          href: "portfolio-telforceone-forecast.html", tag: "Analytics",                client: "TelForceOne S.A.", title: "KPI board",                      desc: "Weekly reports were built from multiple Excel files and took half a day. The board shows sales and operations live — company pulse without building tables from scratch.", img: STILL + "ui-kpi-board-bw.jpg" },
@@ -73,7 +73,7 @@
     "ai-agent": { tone: "ink", kind: "prism", pl: "AGENT<br>AI.", en: "AGENT<br>AI." },
     "shelf": { tone: "paper", kind: "halftone", pl: "Zawsze<br><em>na półce.</em>", en: "Always<br><em>on shelf.</em>" },
     "kpi": { tone: "stone", kind: "spark", pl: "Puls<br>firmy.", en: "Company<br>pulse." },
-    "network": { tone: "carbon", kind: "graph", pl: "IF →<br>THEN.", en: "IF →<br>THEN." }
+    "network": { tone: "carbon", kind: "graph", pl: "IF  / <br>THEN.", en: "IF  / <br>THEN." }
   };
   function artFor(item) {
     var art = ART[item.id] || { tone: "carbon", kind: "graph", pl: item.title, en: item.title };
@@ -257,7 +257,7 @@
       title.textContent = item.title;
       var arrow = document.createElement("i");
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗︎";
+      arrow.className = "ui-arrow";
       cap.appendChild(title);
       cap.appendChild(arrow);
       fig.appendChild(cap);
@@ -337,7 +337,7 @@
           articleEl.classList.remove("is-loading");
           articleEl.innerHTML = "";
           if (!body) {
-            articleEl.innerHTML = '<p class="sys-fan__article-fallback">' + (function(){ var i = window.cosgralI18n; return (i&&i.t('portfolio.case_fallback')||'Could not load description.') + ' <a href="' + item.href + '">' + (i&&i.t('portfolio.open_case_link')||'Open case study →') + '</a>'; })() + '</p>';
+            articleEl.innerHTML = '<p class="sys-fan__article-fallback">' + (function(){ var i = window.cosgralI18n; return (i&&i.t('portfolio.case_fallback')||'Could not load description.') + ' <a href="' + item.href + '">' + (i&&i.t('portfolio.open_case_link')||'Open case study') + '</a>'; })() + '</p>';
           } else {
             articleEl.appendChild(body);
             enhanceInjectedCase(body);
@@ -362,7 +362,7 @@
         .catch(function () {
           articleLoading = false;
           articleEl.classList.remove("is-loading");
-          articleEl.innerHTML = '<p class="sys-fan__article-fallback">' + (function(){ var i = window.cosgralI18n; return (i&&i.t('portfolio.case_fallback')||'Could not load description.') + ' <a href="' + item.href + '">' + (i&&i.t('portfolio.open_case_link')||'Open case study →') + '</a>'; })() + '</p>';
+          articleEl.innerHTML = '<p class="sys-fan__article-fallback">' + (function(){ var i = window.cosgralI18n; return (i&&i.t('portfolio.case_fallback')||'Could not load description.') + ' <a href="' + item.href + '">' + (i&&i.t('portfolio.open_case_link')||'Open case study') + '</a>'; })() + '</p>';
           articleOpen = true;
           root.classList.add("is-article-open");
           articleEl.classList.add("is-open");

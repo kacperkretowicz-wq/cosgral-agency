@@ -1,4 +1,4 @@
-import { createHorizon, sampleHorizonProgress } from './editorial-horizon.js?v=20261030graphite1';
+import { createHorizon, sampleHorizonProgress } from './editorial-horizon.js?v=20261201mob2';
 /* Native flow and artwork entrances that follow the scroll. */
 const root=document.documentElement, preference=matchMedia('(prefers-reduced-motion: reduce)');
 const force=!!window.cosgralMotion?.force;
@@ -59,7 +59,7 @@ if(animated){
       return `top ${base-(index%columns)*4}%`;
     }
     animations.push(gsap.fromTo(element,{opacity:0,y:touchLayout?0:(element.matches('.art-tile,.project-card')?54:30)},
-      {opacity:1,y:0,ease:'none',scrollTrigger:{trigger:element,start:()=>entranceLine(96),end:()=>entranceLine(72),scrub:touchLayout?true:.18,invalidateOnRefresh:true}}));
+      {opacity:1,y:0,ease:'none',scrollTrigger:{trigger:element,start:()=>entranceLine(96),end:()=>entranceLine(78),scrub:touchLayout?true:.18,invalidateOnRefresh:true}}));
   });
   if(!touchLayout)document.querySelectorAll('.project-card__art').forEach(art=>{
     const media=art.querySelector('video,.foil-ribbon,.orbit-art');if(!media)return;

@@ -289,7 +289,7 @@
       href: "portfolio-trove-workflow.html",
       tag: "Automatyzacja",
       client: "Trove",
-      title: "Zamówienie → faktura → paczka",
+      title: "Zamówienie, faktura i paczka",
       desc: "Każde zamówienie Trove wymagało ręcznego klejenia faktury, statusu i maila do klienta. Workflow odpala cały łańcuch sam — mniej klikania, mniej pomyłek przy fulfillmentcie.",
       img: "assets/cases/parcel-co.svg",
       still: "portfolio-media/showcase/chapter-stills/systems/bw/ui-invoice-flow-bw.jpg",

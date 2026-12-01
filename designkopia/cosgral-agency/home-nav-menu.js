@@ -116,12 +116,19 @@
       servicesLink.classList.toggle("is-services-active", open);
     }
 
-    if (REDUCED || !window.gsap || animate === false) return;
-
     var otherItems = overlay.querySelectorAll(".nav-overlay__list > li:not(.nav-overlay__item--services)");
-    if (open) {
+    if (window.gsap) {
       gsap.killTweensOf(otherItems);
       gsap.killTweensOf(subLinks);
+    }
+    if (REDUCED || !window.gsap || animate === false) {
+      otherItems.forEach(function (item) { item.style.opacity = open ? "0" : "1"; item.style.transform = "none"; });
+      subLinks.forEach(function (link) { link.style.opacity = open ? "1" : "0"; link.style.transform = "none"; });
+      return;
+    }
+    if (open) {
+      gsap.set(otherItems, { opacity: 0, y: -8 });
+      gsap.set(subLinks, { opacity: 0, y: 10 });
       gsap.to(otherItems, {
         opacity: 0,
         y: -8,
@@ -149,7 +156,7 @@
       return;
     }
 
-    gsap.killTweensOf(subLinks);
+    gsap.set(otherItems, { opacity: 0, y: -8 });
     gsap.to(subLinks, {
       opacity: 0,
       y: 8,
@@ -180,6 +187,46 @@
 
   setupServicesSubmenu();
   refreshMainNavLinks();
+
+  function syncCurrentPage() {
+    var path = (location.pathname || "/").replace(/\/$/, "") || "/";
+    var linksToCheck = Array.prototype.slice.call(overlay.querySelectorAll("a[href]"));
+    linksToCheck.forEach(function (link) { link.removeAttribute("aria-current"); });
+    var current = null, service = null;
+    if (path.indexOf("/uslugi/") !== -1) {
+      service = path.split("/").pop();
+      current = servicesLink;
+      subLinks.forEach(function (link) {
+        if (new URL(link.href, location.href).pathname.replace(/\/$/, "").endsWith("/" + service)) link.setAttribute("aria-current", "page");
+      });
+    } else if (/(^|\/)portfolio(?:-[^/]+)?\.html$/.test(path)) {
+      current = Array.prototype.find.call(linksToCheck, function (link) { return /portfolio\.html(?:$|#)/.test(link.getAttribute("href") || ""); });
+    } else if (/(^|\/)o-nas\.html$/.test(path)) {
+      current = Array.prototype.find.call(linksToCheck, function (link) { return /o-nas\.html$/.test(link.getAttribute("href") || ""); });
+    } else if (path === "/" || /(^|\/)index\.html$/.test(path)) {
+      // The menu scrolls without touching the hash, so read the section under the
+      // middle of the screen instead of trusting a stale #hash.
+      var section = (location.hash || "#top").slice(1);
+      var mid = window.innerHeight / 2, best = null;
+      ["top", "uslugi", "realizacje", "faq", "proces", "kontakt"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        if (r.top <= mid && r.bottom > 0) best = id;
+      });
+      if (best) section = best;
+      current = Array.prototype.find.call(linksToCheck, function (link) {
+        return (link.getAttribute("href") || "").replace(/^.*#/, "") === section;
+      });
+      if (!current) current = Array.prototype.find.call(linksToCheck, function (link) { return /#top$/.test(link.getAttribute("href") || ""); });
+    }
+    if (current) current.setAttribute("aria-current", "page");
+  }
+  syncCurrentPage();
+  window.addEventListener("pageshow", syncCurrentPage);
+  window.addEventListener("popstate", syncCurrentPage);
+  window.addEventListener("hashchange", syncCurrentPage);
+  window.addEventListener("cosgral:menu-state", function (e) { if (e.detail && e.detail.open) syncCurrentPage(); });
 
   var SECTION_INDEX = {
     top: 0,

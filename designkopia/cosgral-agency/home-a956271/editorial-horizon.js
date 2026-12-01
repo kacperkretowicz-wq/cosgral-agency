@@ -12,11 +12,19 @@ export function createHorizon(section, reduced) {
   const clamp=v=>Math.max(0,Math.min(1,v));
   let progress=reduced?1:0,gl,program,buffer,uniforms,canvas,lost=false;
   let width=1,height=1,near=false,raf=0,last=0,bend=0,speed=0,dirty=true,destroyed=false;
+  function setCopyInk(value){
+    // Flip the ink while the wave crosses the copy instead of fading through mid-grey.
+    value=clamp((value-.38)/.24);value=value*value*(3-2*value);
+    const from=reverse?[18,20,23]:[237,237,237],to=reverse?[237,237,237]:[18,20,23];
+    const rgb=from.map((channel,index)=>Math.round(channel+(to[index]-channel)*value));
+    copy.style.color=`rgb(${rgb.join(',')})`;
+    copy.style.opacity='1';copy.style.transform='none';
+  }
   function fallback(){
     section.classList.add('is-static');
     surface.style.backgroundColor=reverse?'#080909':'#ededed';
     if(canvas)canvas.hidden=true;
-    copy.style.opacity='1';copy.style.transform='none';
+    setCopyInk(1);
     window.dispatchEvent(new Event('cosgral:horizon-layout'));
   }
   if(reduced){fallback();return {update(){},destroy(){},isLightAt(){return !reverse;}};}
@@ -47,8 +55,9 @@ export function createHorizon(section, reduced) {
       color=mix(color,vec3(1.),highlight*.56);
       float grain=fract(sin(dot(floor(uv*resolution),vec2(12.9898,78.233)))*43758.5453)-.5;
       float band=smoothstep(-.8,-.1,q)*(1.-smoothstep(1.5,2.3,q));
-      float coverage=reverse>.5?1.:smoothstep(-.85,.75,q);
-      gl_FragColor=vec4(color+grain*.007*band,coverage);
+      // The wipe owns the complete sticky viewport. A transparent outside edge
+      // exposed the page background as an empty grey panel on iOS.
+      gl_FragColor=vec4(color+grain*.007*band,1.);
     }`;
   function initialize(){
     gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
@@ -81,9 +90,8 @@ export function createHorizon(section, reduced) {
     if(lost||destroyed||section.classList.contains('is-static'))return;
     const endpoint=progress<=.001||progress>=.999,end=progress>=.999;
     canvas.hidden=endpoint;
-    surface.style.backgroundColor=reverse?(end?'#080909':'#ededed'):(end?'#ededed':'transparent');
-    let reveal=clamp((progress-.70)/.2);reveal=reveal*reveal*(3-2*reveal);
-    copy.style.opacity=reveal.toFixed(4);copy.style.transform=`translate3d(0,${((1-reveal)*22).toFixed(2)}px,0)`;
+    surface.style.backgroundColor=reverse?(end?'#080909':'#ededed'):(end?'#ededed':'#080909');
+    setCopyInk(progress);
     if(endpoint)return;
     if(!gl){try{initialize();}catch(_){fallback();return;}}
     gl.useProgram(program);gl.uniform1f(uniforms.progress,progress);gl.uniform1f(uniforms.bend,bend);

@@ -283,8 +283,8 @@
       info.textContent = "";
       cfg.describe(item, groups[item.group].data, info, groups[item.group].items.length);
       var nav = el("div", "pf-gfx__nav");
-      var prev = el("button", null, "←"); prev.type = "button"; prev.setAttribute("aria-label", en() ? "Previous" : "Poprzednia");
-      var next = el("button", null, "→"); next.type = "button"; next.setAttribute("aria-label", en() ? "Next" : "Następna");
+      var prev = el("button", "ui-arrow-button ui-arrow-button--prev"); prev.type = "button"; prev.setAttribute("aria-label", en() ? "Previous" : "Poprzednia");
+      var next = el("button", "ui-arrow-button ui-arrow-button--next"); next.type = "button"; next.setAttribute("aria-label", en() ? "Next" : "Następna");
       prev.addEventListener("click", function () { stepSheet(-1); });
       next.addEventListener("click", function () { stepSheet(1); });
       nav.appendChild(prev); nav.appendChild(next);

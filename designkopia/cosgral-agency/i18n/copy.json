@@ -495,8 +495,8 @@
       "en": "Social"
     },
     "audit": {
-      "pl": "Bezpłatny audyt →",
-      "en": "Free audit →"
+      "pl": "Bezpłatny audyt",
+      "en": "Free audit"
     },
     "privacy": {
       "pl": "Polityka prywatności",
@@ -579,8 +579,8 @@
       "en": "Graphics & Video"
     },
     "link_audit": {
-      "pl": "Bezpłatny audyt →",
-      "en": "Free audit →"
+      "pl": "Bezpłatny audyt",
+      "en": "Free audit"
     }
   },
   "contact": {
@@ -999,8 +999,8 @@
       "en": "From landing pages to company sites and stores — design and delivery aligned to business goals."
     },
     "web_service": {
-      "pl": "Usługa: strony internetowe →",
-      "en": "Service: websites →"
+      "pl": "Usługa: strony internetowe",
+      "en": "Service: websites"
     },
     "mj_title": {
       "pl": "MJ Social Media",
@@ -1163,8 +1163,8 @@
       "en": "Reels, ads and BTS — from raw footage to publish-ready formats."
     },
     "montaz_service": {
-      "pl": "Usługa: montaż i wideo →",
-      "en": "Service: video editing →"
+      "pl": "Usługa: montaż i wideo",
+      "en": "Service: video editing"
     },
     "montaz_page_title": {
       "pl": "Montaż wideo",
@@ -1187,8 +1187,8 @@
       "en": "Selected graphic work for brands and events — including Juicy Events, Far East and BTS."
     },
     "grafiki_service": {
-      "pl": "Usługa: grafika i wideo →",
-      "en": "Service: design & video →"
+      "pl": "Usługa: grafika i wideo",
+      "en": "Service: design & video"
     },
     "automation_title": {
       "pl": "Systemy i automatyzacje",
@@ -1199,8 +1199,8 @@
       "en": "Apps, CRM and automated processes that organize sales, operations and customer communication."
     },
     "automation_service": {
-      "pl": "Usługa: automatyzacje →",
-      "en": "Service: automation →"
+      "pl": "Usługa: automatyzacje",
+      "en": "Service: automation"
     },
     "auto1_tag": {
       "pl": "Aplikacja",
@@ -1231,8 +1231,8 @@
       "en": "CRM for leads, deals and sales operations"
     },
     "auto2_desc": {
-      "pl": "CRM dla zespołu B2B: leady → deale → pipeline, notatki, statusy i przypomnienia w jednym miejscu. Pełna historia kontaktu bez utraty leadów między handlowcami.",
-      "en": "A B2B team CRM: leads → deals → pipeline, notes, statuses and reminders in one place. Full contact history without leads getting lost between salespeople."
+      "pl": "CRM dla zespołu B2B: leady, deale i pipeline, notatki, statusy i przypomnienia w jednym miejscu. Pełna historia kontaktu bez utraty leadów między handlowcami.",
+      "en": "A B2B team CRM: leads, deals and pipeline, notes, statuses and reminders in one place. Full contact history without leads getting lost between salespeople."
     },
     "auto3_tag": {
       "pl": "Automatyzacja",
@@ -1259,28 +1259,28 @@
       "en": "Parcel & Co."
     },
     "auto4_title": {
-      "pl": "Zamówienie → faktura → status paczki",
-      "en": "Order → invoice → parcel status"
+      "pl": "Zamówienie, faktura i status paczki",
+      "en": "Order, invoice and parcel status"
     },
     "auto4_desc": {
       "pl": "Workflow e-commerce: nowe zamówienie uruchamia eksport pod fakturę, aktualizację statusu paczki i powiadomienie klienta (e-mail/Slack). Mniej ręcznej pracy przy obsłudze zamówień.",
       "en": "An e-commerce workflow: a new order triggers invoice-ready export, parcel status updates and a customer notification (email/Slack). Less manual work in order operations."
     },
     "view_all": {
-      "pl": "Zobacz wszystko →",
-      "en": "View all →"
+      "pl": "Zobacz wszystko",
+      "en": "View all"
     },
     "view_more": {
-      "pl": "Zobacz więcej →",
-      "en": "See more →"
+      "pl": "Zobacz więcej",
+      "en": "See more"
     },
     "view_site": {
-      "pl": "Zobacz stronę →",
-      "en": "View site →"
+      "pl": "Zobacz stronę",
+      "en": "View site"
     },
     "back_portfolio": {
-      "pl": "← Wróć do portfolio",
-      "en": "← Back to portfolio"
+      "pl": "Wróć do portfolio",
+      "en": "Back to portfolio"
     },
     "lightbox_reel": {
       "pl": "Podgląd rolki",
@@ -1331,16 +1331,16 @@
       "en": "Automation"
     },
     "tf_more": {
-      "pl": "Zobacz realizację →",
-      "en": "View case study →"
+      "pl": "Zobacz realizację",
+      "en": "View case study"
     },
     "tf_art_note": {
       "pl": "Wizualizacja poglądowa",
       "en": "Illustrative visual"
     },
     "tf_back": {
-      "pl": "← Wróć do realizacji",
-      "en": "← Back to projects"
+      "pl": "Wróć do realizacji",
+      "en": "Back to projects"
     },
     "tf_crm_title": {
       "pl": "CRM z mapą dla handlowców",
@@ -1537,8 +1537,8 @@
       "en": "Posts · stories · key visuals"
     },
     "see_more_graphics": {
-      "pl": "Zobacz więcej →",
-      "en": "See more →"
+      "pl": "Zobacz więcej",
+      "en": "See more"
     },
     "see_more_systems": {
       "pl": "Zobacz więcej",
@@ -1667,8 +1667,8 @@
       "en": "Automation"
     },
     "case_trove_workflow_title": {
-      "pl": "Zamówienie → faktura → status paczki",
-      "en": "Order → invoice → parcel status"
+      "pl": "Zamówienie, faktura i status paczki",
+      "en": "Order, invoice and parcel status"
     },
     "case_trove_workflow_lede": {
       "pl": "Fulfillment nie powinien być listą ręcznych kliknięć po każdym checkoutcie. U Trove zamówienie samo odpala fakturę, paczkę i mail do klienta.",
@@ -1676,8 +1676,8 @@
     },
     "case_trove_workflow_meta": {
       "title": {
-        "pl": "Zamówienie → faktura → status paczki — Trove | COSGRAL",
-        "en": "Order → invoice → parcel status — Trove | COSGRAL"
+        "pl": "Zamówienie, faktura i status paczki — Trove | COSGRAL",
+        "en": "Order, invoice and parcel status — Trove | COSGRAL"
       },
       "description": {
         "pl": "Fulfillment nie powinien być listą ręcznych kliknięć po każdym checkoutcie. U Trove zamówienie samo odpala fakturę, paczkę i mail do klienta.",
@@ -1749,8 +1749,8 @@
       "en": "Markdown alerts"
     },
     "case_crm_leady_s1": {
-      "pl": "Leady → deale",
-      "en": "Leads → deals"
+      "pl": "Leady i deale",
+      "en": "Leads and deals"
     },
     "case_crm_leady_s2": {
       "pl": "Pipeline sprzedaży",
@@ -1901,8 +1901,8 @@
       "en": "Could not load description."
     },
     "open_case_link": {
-      "pl": "Otwórz stronę realizacji →",
-      "en": "Open case study →"
+      "pl": "Otwórz stronę realizacji",
+      "en": "Open case study"
     }
   },
   "editorial": {
@@ -1923,8 +1923,8 @@
       "en": "02 / Selected work"
     },
     "work_note": {
-      "pl": "Cztery obszary.<br>Jedna perspektywa.",
-      "en": "Four disciplines.<br>One perspective."
+      "pl": "Cztery obszary. Jedna perspektywa.",
+      "en": "Four disciplines. One perspective."
     },
     "composition": {
       "pl": "Kompozycja",
@@ -2251,20 +2251,20 @@
       "en": "See our work"
     },
     "s3_montaz": {
-      "pl": "Montaż wideo →",
-      "en": "Video editing →"
+      "pl": "Montaż wideo",
+      "en": "Video editing"
     },
     "s3_grafiki": {
-      "pl": "Grafiki i social →",
-      "en": "Graphics & social →"
+      "pl": "Grafiki i social",
+      "en": "Graphics & social"
     },
     "s3_montaz_full": {
-      "pl": "Pełna galeria montażu →",
-      "en": "Full editing gallery →"
+      "pl": "Pełna galeria montażu",
+      "en": "Full editing gallery"
     },
     "s3_grafiki_full": {
-      "pl": "Pełna galeria grafik →",
-      "en": "Full graphics gallery →"
+      "pl": "Pełna galeria grafik",
+      "en": "Full graphics gallery"
     }
   },
   "cookie": {
@@ -2387,8 +2387,8 @@
       "en": "Automation"
     },
     "trove_flow_title": {
-      "pl": "Zamówienie → faktura → paczka",
-      "en": "Order → invoice → parcel"
+      "pl": "Zamówienie, faktura i paczka",
+      "en": "Order, invoice and parcel"
     },
     "trove_flow_desc": {
       "pl": "Każde zamówienie Trove wymagało ręcznego klejenia faktury, statusu i maila do klienta. Workflow odpala cały łańcuch sam — mniej klikania, mniej pomyłek przy fulfillmentcie.",
@@ -2457,8 +2457,8 @@
       "en": "Pins on the map — click to select a route point and see location context."
     },
     "p_timeline": {
-      "pl": "Oś dnia handlowca: start → wizyty → powrót. Scrub pokazuje kolejność.",
-      "en": "Sales rep's day timeline: start → visits → return. Scrub shows order."
+      "pl": "Oś dnia handlowca: start, wizyty, powrót. Scrub pokazuje kolejność.",
+      "en": "Sales rep's day timeline: start, visits and return. Scrub shows order."
     },
     "span_drag": {
       "pl": "Przeciągnij",
@@ -2615,8 +2615,8 @@
       "en": "Generator load during batch — click a bar to show the task wave."
     },
     "p_batch_timeline": {
-      "pl": "Oś: generuj → kolejka → drukarka → potwierdzenie.",
-      "en": "Pipeline: generate → queue → printer → confirm."
+      "pl": "Oś: generuj, kolejka, drukarka i potwierdzenie.",
+      "en": "Pipeline: generate, queue, printer and confirm."
     },
     "span_drag": {
       "pl": "Przeciągnij",

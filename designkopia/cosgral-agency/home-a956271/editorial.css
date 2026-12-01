@@ -32,7 +32,7 @@ body.editorial-page {background:var(--carbon); color:var(--paper);line-height:1.
 .hero-caption {position:absolute;bottom:55px;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:end;gap:20px;}
 .hero-caption__right {max-width:220px;text-align:right;color:#7b8086;}
 .hero-scroll {display:inline-flex;align-items:center;gap:15px;color:var(--paper);text-decoration:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
-.hero-scroll::before {content:'↓';display:grid;place-items:center;width:35px;height:35px;border:1px solid #5b5e62;border-radius:50%;font-size:16px;animation:arrow-breathe 4s ease-in-out infinite;}
+.hero-scroll::before {content:'';display:grid;place-items:center;width:35px;height:35px;border:1px solid #5b5e62;border-radius:50%;animation:arrow-breathe 4s ease-in-out infinite;background-color:#9a9da0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;transform:rotate(90deg);}
 .hero-notes {position:absolute;top:clamp(112px,calc(var(--stable-vh, 1svh) * 16),170px);left:5vw;color:#72777f;max-width:240px;}
 .hero-notes span {display:block;}
 .editorial-runway {height:32vh;position:relative;overflow:hidden;padding:25px 3vw;display:flex;align-items:center;justify-content:center;}
@@ -170,7 +170,7 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
 .editorial-motion .editorial-ready .editorial-hero .home-hero__content {opacity:1;transform:translateY(0);}
 /* Independent transforms preserve the original prism, sheets and ribbon angles. */
 @keyframes art-drift {from{translate:-3px 4px;rotate:-1.25deg;}to{translate:5px -5px;rotate:1.25deg;}}
-@keyframes arrow-breathe {0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(5px);opacity:1;}}
+@keyframes arrow-breathe {0%,100%{transform:translateY(0) rotate(90deg);opacity:.5;}50%{transform:translateY(5px) rotate(90deg);opacity:1;}}
 @media(max-width:900px) {
   .editorial-section {padding-inline:6vw;}
   .editorial-head {grid-template-columns:1fr;gap:25px;margin-bottom:40px;}
@@ -338,6 +338,18 @@ html.is-gyro-outside-hero .editorial-page:not(.is-nav-menu-open) .gyro-enable {o
 .editorial-motion .editorial-services {padding-bottom:clamp(32px,4vw,64px);}
 .editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {height:calc(var(--stable-vh, 1svh) * 302);margin-top:-calc(var(--stable-vh, 1svh) * 82);background:transparent;}
 .editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) .tone-wipe__surface {background:transparent;}
+
+/* Keep real editorial copy pinned over both tone transitions. */
+.editorial-motion .tone-wipe__copy {
+  z-index:2;justify-content:center;align-items:flex-start;text-align:left;
+  padding:0 6vw;pointer-events:none;
+}
+.tone-wipe__copy-inner {width:min(100%,1200px);margin:auto;display:grid;gap:clamp(12px,2.4vh,24px);}
+.tone-wipe__copy-inner .section-label {margin:0;color:currentColor;font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+.tone-wipe__copy-inner h2 {max-width:13ch;margin:0;font-size:clamp(46px,9vw,132px);font-weight:400;line-height:.94;letter-spacing:-.065em;}
+.tone-wipe__copy-inner .tone-wipe__lead {max-width:42ch;margin:0;font-size:clamp(15px,1.8vw,22px);line-height:1.55;letter-spacing:-.015em;}
+.editorial-motion .editorial-work {padding-top:24px;}
+.editorial-motion .editorial-process {display:block;padding-top:32px;}
 @media(max-width:600px){.editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {height:calc(var(--stable-vh, 1svh) * 277);}}
 
 /* The identical rendered pose is visible while the interactive scene starts. */
@@ -430,3 +442,84 @@ html.reduce-motion .service-illustration.kinetic-art{animation:none}
 
 /* The legacy texture is absent in this checkout; avoid requesting a missing image. */
 body.editorial-page::after {background-image:none;}
+
+/* A thermal wipe always fills the sticky frame, including Safari toolbar changes. */
+.editorial-motion .tone-wipe:not(.is-static) .tone-wipe__sticky {height:calc(var(--stable-vh,1svh) * 100);}
+/* 51a60cf scrolled 55vh (dark) / 75vh (light) per wipe on desktop and 35/45vh on phones: now 1.2x that. */
+.editorial-motion .tone-wipe:not(.is-static) {height:calc(var(--stable-vh,1svh) * 166);}
+.editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {height:calc(var(--stable-vh,1svh) * 190);margin-top:calc(var(--stable-vh,1svh) * -20);}
+@media (max-width:900px), (pointer:coarse) {
+ /* The full-screen hero canvas has a transparent buffer; keep it behind page
+    sections on touch browsers, where Safari can composite that buffer opaque. */
+ .editorial-page .home-cube-portal {z-index:0;}
+ .editorial-motion .tone-wipe:not(.is-static) {height:calc(var(--stable-vh,1svh) * 142);}
+ .editorial-motion .tone-wipe:not(.tone-wipe--dark):not(.is-static) {height:calc(var(--stable-vh,1svh) * 154);margin-top:0;}
+}
+
+/* Shared editorial arrow: monochrome vector stroke, never a platform emoji. */
+.ui-arrow,
+.project-card__meta i.ui-arrow,
+.portfolio-chapter__more::after,
+a[data-i18n="portfolio.view_more"]::after,
+a[data-i18n="footer.audit"]::after {
+  display:inline-block;
+  width:.9em;
+  height:.9em;
+  margin-left:.42em;
+  vertical-align:-.08em;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.project-card__meta i.ui-arrow {margin-left:0;flex:none;width:18px;height:18px;}
+.contact-footer__email .ui-arrow {width:16px;height:16px;}
+.portfolio-chapter__more::after,a[data-i18n="portfolio.view_more"]::after,a[data-i18n="footer.audit"]::after {content:"";}
+@media (hover:hover) and (pointer:fine) {
+  a:hover .ui-arrow,a:focus-visible .ui-arrow,
+  .portfolio-chapter__more:hover::after,.portfolio-chapter__more:focus-visible::after,
+  a[data-i18n="portfolio.view_more"]:hover::after,a[data-i18n="portfolio.view_more"]:focus-visible::after {transform:translateX(3px);}
+}
+.editorial-link,.portfolio-chapter__more,.contact-footer__email {text-decoration:none;text-underline-offset:.2em;}
+
+/* Editorial hairlines sit under link labels only, never under arrow marks. */
+.editorial-link > span,.portfolio-chapter__more > span {
+  background:linear-gradient(color-mix(in srgb,currentColor 34%,transparent),color-mix(in srgb,currentColor 34%,transparent)) 0 100%/100% 1px no-repeat;
+  background-color:transparent;text-decoration:none;
+  -webkit-text-decoration:none;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);
+  transition:background-size .28s cubic-bezier(.22,1,.36,1),text-decoration-color .2s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .editorial-link > span,.portfolio-chapter__more > span {background-size:0% 1px;}
+  .editorial-link:hover > span,.editorial-link:focus-visible > span,
+  .portfolio-chapter__more:hover > span,.portfolio-chapter__more:focus-visible > span {background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;}
+}
+@media (hover:none) {
+  .editorial-link > span,.portfolio-chapter__more > span {background-size:100% 1px;}
+}
+.contact-footer__nav a,.site-footer .footer-col a:not(.footer-social__link),
+.case-study__back a,.reels-gallery-page__back a,.graphics-gallery-page__back a {
+  text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.25em;
+  text-decoration-color:color-mix(in srgb,currentColor 28%,transparent);
+}
+@media (hover:hover) and (pointer:fine) {
+  .contact-footer__nav a:hover,.site-footer .footer-col a:not(.footer-social__link):hover,
+  .pfd-link:hover,.services-explode__cta:hover,.case-study__back a:hover,
+  .reels-gallery-page__back a:hover,.graphics-gallery-page__back a:hover {
+    text-decoration-color:currentColor;
+  }
+}
+
+.pfd-link {display:inline-block;padding:0;border:0;background:none;color:inherit;text-decoration:none;}
+.pfd-link > span,.services-explode__cta > span {
+  background:linear-gradient(color-mix(in srgb,currentColor 30%,transparent),color-mix(in srgb,currentColor 30%,transparent)) 0 100%/100% 1px no-repeat;
+  text-decoration:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .pfd-link > span,.services-explode__cta > span {background-size:0% 1px;}
+  .pfd-link:hover > span,.pfd-link:focus-visible > span,.services-explode__cta:hover > span,.services-explode__cta:focus-visible > span {
+    background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;
+  }
+}
+@media (hover:none) {.pfd-link > span,.services-explode__cta > span {background-size:100% 1px;}}
+.services-explode__cta {border:0;padding:0;text-decoration:none;}

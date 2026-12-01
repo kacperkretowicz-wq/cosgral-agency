@@ -30,7 +30,7 @@
     '<p class="services-explode__lead" data-role="lead"></p>' +
     '<ul class="services-explode__list" data-role="list"></ul>' +
     '<p class="services-explode__effect" data-role="effect"></p>' +
-    '<a class="services-explode__cta" href="#kontakt" data-role="cta"></a>' +
+    '<a class="services-explode__cta" href="#kontakt" data-role="cta"><span></span></a>' +
     "</div>";
   grid.appendChild(desc);
 
@@ -57,7 +57,7 @@
     slot.title.textContent = titleEl ? titleEl.textContent : "";
     slot.lead.textContent = t("card" + n + "_desc") || "";
     slot.effect.textContent = t("card" + n + "_effect") || "";
-    slot.cta.textContent = t("explode_cta") || "Kontakt";
+    slot.cta.querySelector("span").textContent = t("explode_cta") || "Kontakt";
 
     slot.list.textContent = "";
     var items = t("card" + n + "_items");

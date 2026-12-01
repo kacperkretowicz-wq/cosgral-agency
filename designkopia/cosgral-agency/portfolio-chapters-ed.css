@@ -150,8 +150,7 @@ body.portfolio-page .portfolio-chapter .portfolio-chapter__more {
   font-weight: 400;
   letter-spacing: -0.025em;
   color: inherit;
-  border-bottom: 1px solid currentColor;
-  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  border: 0;
   pointer-events: auto;
   opacity: 0;
   transform: translate3d(0, 14px, 0);
@@ -723,7 +722,7 @@ body.portfolio-page .portfolio-tile-expand__back {
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 body.portfolio-page .portfolio-tile-expand__back::before {
-  content: "←";
+  content: ""; display:inline-block; width:14px; height:14px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform:rotate(180deg);
   font-size: 14px;
   letter-spacing: 0;
   transition: transform 0.35s var(--ed-ease);
@@ -1080,8 +1079,8 @@ html.pf-motion body.portfolio-page .portfolio-chapter .portfolio-chapter__more {
 
 /* Link: the underline draws itself */
 html.pf-motion body.portfolio-page .portfolio-chapter .portfolio-chapter__more {
-  border-bottom: 0;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  border: 0;
+  background: none;
   transition: none;
 }
 
@@ -1353,7 +1352,7 @@ body.portfolio-page #montaz .chapter-montaz {
   cursor: pointer;
 }
 .pf-wall__close::before {
-  content: "←";
+  content: ""; display:inline-block; width:14px; height:14px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform:rotate(180deg);
   font-size: 14px;
   letter-spacing: 0;
 }
@@ -2763,4 +2762,84 @@ html.reduce-motion .sys-poster .sys-art > :not(.sys-art__type) { animation: none
   opacity: 1;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.82rem;
+}
+
+/* Mobile chapter hierarchy: copy occupies the upper zone; project tiles stay below. */
+@media (max-width:600px) {
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__copy {
+    position:absolute;left:6vw;right:6vw;top:clamp(164px,22vh,188px);bottom:auto;
+    z-index:20;width:auto;max-width:34ch;margin:0;padding:12px 14px 14px;
+    row-gap:10px;border:0;background:transparent;
+    -webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;
+  }
+  body.portfolio-page .portfolio-chapter[data-ground="light"] .portfolio-chapter__copy {
+    background:transparent;
+  }
+  body.portfolio-page .pf-cube-portal {z-index:0;}
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__title {font-size:clamp(36px,10vw,52px);line-height:.96;max-width:12ch;}
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__lead {font-size:13px;line-height:1.45;}
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__more {font-size:15px;padding-bottom:3px;}
+  .pf-ch-index {top:92px;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot {--lux-w:20vw;--lux-y:27vh!important;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot[data-lux-shot="0"] {--lux-x:-38vw!important;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot[data-lux-shot="1"] {--lux-x:-19vw!important;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot[data-lux-shot="2"] {--lux-x:0vw!important;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot[data-lux-shot="3"] {--lux-x:19vw!important;}
+  body.portfolio-page--tiles #strony .chapter-lux__shot[data-lux-shot="4"] {--lux-x:38vw!important;}
+  body.portfolio-page--tiles .chapter-os .sys-fan--catalog .sys-fan__arc {top:82%!important;}
+  /* Grafiki: compress the floating wall into the band between the copy and the pager. */
+  body.portfolio-page--tiles .chapter-show__tile {transform:translate(calc(-50% + var(--sh-x) * .92),calc(-50% + var(--sh-y) * .66 + 13vh)) rotate(var(--sh-r));}
+  body.portfolio-page--tiles .portfolio-chapter .portfolio-chapter__hit {left:auto;right:7vw;top:auto;bottom:clamp(108px,17vh,136px);width:min(38vw,155px);height:min(38vw,155px);}
+  body.portfolio-page .portfolio-chapters__pager {bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;}
+  body.portfolio-page .gyro-enable {bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:24;}
+}
+
+/* Keep the mobile copy zone open and editorial while gently separating it from artwork. */
+@media (max-width:600px) {
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__copy::before {
+    content:"";position:absolute;z-index:-1;inset:-22px -24px -24px;
+    background:radial-gradient(ellipse at 42% 42%,color-mix(in srgb,var(--carbon) 82%,transparent) 0%,color-mix(in srgb,var(--carbon) 54%,transparent) 48%,transparent 78%);
+    pointer-events:none;
+  }
+  body.portfolio-page .portfolio-chapter[data-ground="light"] .portfolio-chapter__copy::before {
+    background:radial-gradient(ellipse at 42% 42%,color-mix(in srgb,var(--paper) 92%,transparent) 0%,color-mix(in srgb,var(--paper) 66%,transparent) 48%,transparent 78%);
+  }
+  body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__title {
+    opacity:1;transform:none;transition:opacity .45s ease .08s,transform .55s cubic-bezier(.16,1,.3,1) .08s;
+  }
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__more {border:0;padding:0;}
+  body.portfolio-page .portfolio-chapter .portfolio-chapter__more > span,
+  body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__more > span {
+    background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;
+    background-color:transparent;
+    text-decoration:none;
+  }
+}
+
+/* Shared arrow mark used by CTA labels without a text arrow character. */
+.portfolio-chapter__more::after,a[data-i18n="portfolio.view_more"]::after {
+  display:inline-block;width:.9em;height:.9em;margin-left:.42em;vertical-align:-.08em;content:"";
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* Shared thin SVG arrow for card metadata, case links and gallery controls. */
+.ui-arrow,.ui-arrow-button::before,.pfd-links a::after,.sys-fan__article a::after,.viz-steps__arrow::before,
+.case-study__back a::before,.reels-gallery-page__back a::before,.graphics-gallery-page__back a::before {
+  display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.ui-arrow {width:.9em;height:.9em;margin-left:.42em;}
+.ui-arrow-button {font-size:0!important;}
+.ui-arrow-button::before {content:"";width:18px;height:18px;}
+.ui-arrow-button--prev::before,.case-study__back a::before,.reels-gallery-page__back a::before,.graphics-gallery-page__back a::before {transform:rotate(180deg);}
+.ui-arrow-button--next::before {transform:none;}
+.pfd-links a::after,.sys-fan__article a::after {content:"";margin-left:.42em;}
+.viz-steps__arrow {display:grid;place-items:center;min-width:16px;font-size:0;}
+.viz-steps__arrow::before {content:"";width:14px;height:14px;opacity:.72;}
+.case-study__back a::before,.reels-gallery-page__back a::before,.graphics-gallery-page__back a::before {content:"";margin-right:.45em;}
+@media (hover:hover) and (pointer:fine) {
+ a:hover .ui-arrow,a:focus-visible .ui-arrow,.pfd-links a:hover::after,.sys-fan__article a:hover::after {transform:translateX(3px);}
 }

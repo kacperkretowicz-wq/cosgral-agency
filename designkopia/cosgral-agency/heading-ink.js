@@ -23,8 +23,8 @@
   // Body copy is 16-22px on desktop and 16-17px on phones; display text sits above that.
   var MIN_PX = narrow ? 20 : 24;
   var MIN_HEADING_PX = narrow ? 18 : 20;
-  var DURATION = 1150;
-  var CHAPTER_DELAY = 450; // Realizacje: let the chapter slide in before its title is inked
+  var DURATION = 860;
+  var CHAPTER_DELAY = 340; // Realizacje: let the chapter slide in before its title is inked
   var MIN_ASPECT = 6;      // drops are at least 6x taller than wide
   var MAX_PIXELS = 900000; // per canvas, keeps the one-off distance pass short on phones
   var HAS_LETTER = /[A-Za-z0-9À-ɏЀ-ӿ]/;
@@ -442,7 +442,7 @@
     el.appendChild(scene.canvas);
     item.scene = scene;
     item.state = "running";
-    item.stagger = Math.min(75, 850 / scene.count);
+    item.stagger = Math.min(56, 640 / scene.count);
     item.total = DURATION + item.stagger * (scene.count - 1);
     item.start = performance.now();
     drawFrame(item, item.start);
@@ -613,8 +613,11 @@
     if (el.__fxAnim) el.__fxAnim.cancel();
     el.classList.remove("fx-wait");
     if (!el.animate) return;
+    // Menu labels are already moved by GSAP (home-nav-menu.js). A second offset here
+    // made WebKit bake 18px into GSAP's transform, pushing "Usługi" onto its sub-list.
+    var inMenu = !!el.closest(".nav-overlay");
     el.__fxAnim = el.animate(
-      [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
+      inMenu ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
       { duration: 700, delay: delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
     );
   }
