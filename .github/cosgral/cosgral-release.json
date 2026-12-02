@@ -1,0 +1,434 @@
+[
+  {
+    "path": "cosgral-menu-cube.js",
+    "before": "cf81c1d820bd3f9d333e77ea42ae92dbc8ed15be35527f3f071ab5b6a0182125",
+    "after": "a134eadeb7d3590e5707a62634037b6a6b2dbcf9f553f4f76939e435627ba106"
+  },
+  {
+    "path": "home-nav-menu.js",
+    "before": "2fab2245282a45aa10cf766cab51386da190f79a7b96063e120b6fa09b7af354",
+    "after": "b0e04cc34faaf7b5caeda998295a92a887fb35348890c254b1e57ac0daf4420a"
+  },
+  {
+    "path": "portfolio-cube.js",
+    "before": "a9af77c0ae5624d21cb336384482cc79482ad655df0674360ca107e14e596c6f",
+    "after": "f54e9ef3762ecf03ff10df5729afa762417e820ff7164c6d5fcd93127d325b70"
+  },
+  {
+    "path": "subpage-cube.js",
+    "before": "9e628b356c991fa4457aa2553fd8fadc7b45a13959eb4d72e559f64fc2865c94",
+    "after": "972a15c4e0db7c4749d83ad2cc9d8df796a8c5e96042e880f93c94c62ed06e6d"
+  },
+  {
+    "path": "index.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "o-nas.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-chatbot-ai.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-crm-leady.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-grafiki.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-montaz.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-strona-aleksandra-szczepanek.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-strona-juicy-events.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-strona-mj.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-strona-trove.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-telforceone-code39.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-telforceone-crm.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-telforceone-forecast.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-trove-panel.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio-trove-workflow.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "portfolio.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "portfolio-cube.js": [
+          "20261018perf1"
+        ]
+      }
+    }
+  },
+  {
+    "path": "privacy-policy.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "subpage-cube.js": [
+          "20261130bbccs"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/grafika-i-montaz-wideo.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/pozycjonowanie-seo-geo.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/projektowanie-aplikacji.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/systemy-crm.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/tworzenie-stron-internetowych.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  },
+  {
+    "path": "uslugi/wdrazanie-automatyzacji.html",
+    "refresh": {
+      "to": "20261202cubeflight",
+      "scripts": {
+        "home-nav-menu.js": [
+          "20261201menu",
+          "20261201brgha"
+        ],
+        "cosgral-menu-cube.js": [
+          "20261201menu",
+          "20261201brgha"
+        ]
+      }
+    }
+  }
+]
