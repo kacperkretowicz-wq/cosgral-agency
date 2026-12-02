@@ -366,6 +366,11 @@
           group.name +
           " " +
           (idx + 1) +
+          '" aria-label="' +
+          (document.documentElement.lang === "en" ? "Play: " : "Odtwórz: ") +
+          group.name +
+          " " +
+          (idx + 1) +
           '" data-reel-audio="' +
           (item.audio === false ? "false" : "true") +
           '" style="--ar:' +
@@ -414,7 +419,7 @@
 
   bindLightboxUi();
 
-  fetch("portfolio-media/reels/manifest.json?v=20261018self1")
+  fetch("portfolio-media/reels/manifest.json?v=20261130thumb1")
     .then(function (r) {
       return r.json();
     })

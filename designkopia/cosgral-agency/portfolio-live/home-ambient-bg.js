@@ -212,6 +212,10 @@
         schedule();
         return;
       }
+      if (window.cosgralGfx && !window.cosgralGfx.allow("ambient", now)) {
+        schedule();
+        return;
+      }
       var ptr = window.cosgralPointer;
       if (ptr) {
         mouse.tx = ptr.nx;

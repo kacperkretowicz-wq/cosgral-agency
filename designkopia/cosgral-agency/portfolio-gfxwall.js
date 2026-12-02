@@ -366,7 +366,7 @@
     row: 0.3,
     rowMobile: 0.22,
     load: function () {
-      return fetch("portfolio-media/graphics/manifest.json?v=20261018self1").then(function (r) { return r.json(); }).then(function (m) {
+      return fetch("portfolio-media/graphics/manifest.json?v=20261130thumb1").then(function (r) { return r.json(); }).then(function (m) {
         return (m.groups || []).map(function (g) {
           return {
             name: g.name || g.id,

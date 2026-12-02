@@ -1378,8 +1378,8 @@
     if (manifests[kind]) return Promise.resolve(manifests[kind]);
     var url =
       kind === "reels"
-        ? "portfolio-media/reels/manifest.json"
-        : "portfolio-media/graphics/manifest.json";
+        ? "portfolio-media/reels/manifest.json?v=20261130thumb1"
+        : "portfolio-media/graphics/manifest.json?v=20261130thumb1";
     return fetch(url)
       .then(function (r) {
         return r.json();

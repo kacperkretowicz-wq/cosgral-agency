@@ -85,6 +85,12 @@
     block.__ink = item;
     nodes.forEach(function (node) {
       if (!node.parentNode) return;
+      // In a flex/grid parent every letter span would become its own item: the
+      // container's gap would land between letters and spaces would collapse.
+      // Keep the split text as one inline item instead.
+      var pd = getComputedStyle(node.parentNode).display;
+      var holder = /flex|grid/.test(pd) ? document.createElement("span") : null;
+      if (holder) holder.className = "ink-w";
       var frag = document.createDocumentFragment();
       Array.from(node.nodeValue).forEach(function (ch) {
         if (/\s/.test(ch)) { frag.appendChild(document.createTextNode(ch)); return; }
@@ -95,6 +101,7 @@
         frag.appendChild(c);
         item.chars.push(c);
       });
+      if (holder) { holder.appendChild(frag); frag = holder; }
       node.parentNode.replaceChild(frag, node);
     });
     if (!item.chars.length) { item.state = "done"; return; }
@@ -293,7 +300,8 @@
     canvas.className = "ink-canvas";
     canvas.setAttribute("aria-hidden", "true");
     canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    // Read back once, then putImageData every frame: a CPU-backed canvas avoids GPU stalls.
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return null;
     ctx.setTransform(res, 0, 0, res, 0, 0);
     ctx.textBaseline = "alphabetic";

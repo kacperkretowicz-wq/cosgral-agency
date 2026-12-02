@@ -242,6 +242,11 @@
       groupName +
       " " +
       (idx + 1) +
+      '" aria-label="' +
+      (document.documentElement.lang === "en" ? "Open: " : "Powiększ: ") +
+      groupName +
+      " " +
+      (idx + 1) +
       '"'
     );
   }
@@ -1675,7 +1680,7 @@
 
   bindLightboxUi();
 
-  fetch("portfolio-media/graphics/manifest.json?v=20260919h")
+  fetch("portfolio-media/graphics/manifest.json?v=20261130thumb1")
     .then(function (r) {
       return r.json();
     })

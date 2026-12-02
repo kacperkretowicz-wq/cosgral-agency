@@ -40,16 +40,22 @@ body.case-page--no-fx #portfolio-sand-front {
 .portfolio-case-card--linked .portfolio-case-card__visual {
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s ease;
 }
-.portfolio-case-card--telforce .portfolio-case-card__link:hover .portfolio-case-card__visual,
 .portfolio-case-card--telforce .portfolio-case-card__link:focus-visible .portfolio-case-card__visual,
-.portfolio-case-card--linked .portfolio-case-card__link:hover .portfolio-case-card__visual,
 .portfolio-case-card--linked .portfolio-case-card__link:focus-visible .portfolio-case-card__visual {
   transform: scale(1.025);
 }
-.portfolio-case-card--telforce .portfolio-case-card__link:hover .portfolio-case-card__more,
+@media (hover: hover) {
+  .portfolio-case-card--telforce .portfolio-case-card__link:hover .portfolio-case-card__visual,
+.portfolio-case-card--linked .portfolio-case-card__link:hover .portfolio-case-card__visual {
+  transform: scale(1.025);
+}
+}
+@media (hover: hover) {
+  .portfolio-case-card--telforce .portfolio-case-card__link:hover .portfolio-case-card__more,
 .portfolio-case-card--linked .portfolio-case-card__link:hover .portfolio-case-card__more {
   color: #fff;
   letter-spacing: 0.16em;
+}
 }
 .portfolio-case-card--telforce .portfolio-case-card__link:focus-visible,
 .portfolio-case-card--linked .portfolio-case-card__link:focus-visible {
@@ -79,11 +85,15 @@ body.case-page--no-fx #portfolio-sand-front {
   overflow: hidden;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.portfolio-case-card--telforce .portfolio-case-card__link:hover .tf-preview-motion,
 .portfolio-case-card--telforce .portfolio-case-card__link:focus-visible .tf-preview-motion,
-.portfolio-case-card--linked .portfolio-case-card__link:hover .tf-preview-motion,
 .portfolio-case-card--linked .portfolio-case-card__link:focus-visible .tf-preview-motion {
   transform: scale(1.025);
+}
+@media (hover: hover) {
+  .portfolio-case-card--telforce .portfolio-case-card__link:hover .tf-preview-motion,
+.portfolio-case-card--linked .portfolio-case-card__link:hover .tf-preview-motion {
+  transform: scale(1.025);
+}
 }
 .tf-motion__route,
 .tf-motion__forecast {
@@ -284,6 +294,17 @@ body.case-page--no-fx #portfolio-sand-front {
   margin-right: 0.75rem;
   vertical-align: middle;
   background: rgba(255, 255, 255, 0.35);
+}
+/* Light systems field (WebGL clears to #eef1f6): the dark-theme greys above
+   would be white on near-white. */
+body.is-tile-bg-light .case-study--systems .case-study__eyebrow {
+  color: rgba(17, 17, 17, 0.6);
+}
+body.is-tile-bg-light .case-study--systems .case-study__client {
+  color: rgba(17, 17, 17, 0.82);
+}
+body.is-tile-bg-light .case-study--systems .case-study__client::before {
+  background: rgba(17, 17, 17, 0.35);
 }
 .case-study--systems .case-study__title {
   max-width: 16ch;

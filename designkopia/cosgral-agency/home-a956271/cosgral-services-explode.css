@@ -113,10 +113,15 @@
   transition: border-color 0.25s ease;
 }
 .services-explode__cta::after { content: "→"; }
-.services-explode__cta:hover,
 .services-explode__cta:focus-visible {
   border-color: #fff;
   outline: none;
+}
+@media (hover: hover) {
+  .services-explode__cta:hover {
+  border-color: #fff;
+  outline: none;
+}
 }
 
 @media (max-width: 720px) {

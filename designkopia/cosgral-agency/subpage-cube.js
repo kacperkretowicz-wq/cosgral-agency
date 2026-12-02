@@ -1845,7 +1845,7 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
     if (renderer || rendererFailed) return !!renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: MOBILE, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(window.cosgralGfx ? window.cosgralGfx.dpr(1.5) : Math.min(window.devicePixelRatio, 1.5));
       renderer.setClearColor(0x000000, 0);
       fxaa = USE_FXAA ? createFxaaPass(THREE, renderer) : null;
       resize();
@@ -1979,6 +1979,8 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
     if (isPortfolioMainPage && grafikiMenuActive && menuTween.blend <= 0.001 &&
         !menuRequested) return;
     animationRaf = requestAnimationFrame(animate);
+    if (window.cosgralGfx && !externalMenuOpen && menuTween.blend <= 0.001 && !menuRequested &&
+        !window.cosgralGfx.allow("cube", performance.now())) return;
     try {
       var nowMs = performance.now();
       var t = nowMs * 0.001;

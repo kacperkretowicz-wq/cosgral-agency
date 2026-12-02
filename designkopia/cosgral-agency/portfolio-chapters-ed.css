@@ -172,9 +172,13 @@ body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__lead {
 body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__more {
   transition: opacity 1.1s ease 0.9s, transform 1.5s var(--ed-ease) 0.9s, border-color 0.35s ease;
 }
-body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__more:hover,
 body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__more:focus-visible {
   border-color: currentColor;
+}
+@media (hover: hover) {
+  body.portfolio-page .portfolio-chapter.is-active .portfolio-chapter__more:hover {
+  border-color: currentColor;
+}
 }
 
 /* ——— The cube is the button ——— */
@@ -227,9 +231,13 @@ html[lang^="en"] .pf-hit-label::before {
   opacity: 1;
   transition-delay: 0s;
 }
-.portfolio-chapter__hit:hover .pf-hit-label::after,
 .portfolio-chapter__hit:focus-visible .pf-hit-label::after {
   transform: scaleX(1);
+}
+@media (hover: hover) {
+  .portfolio-chapter__hit:hover .pf-hit-label::after {
+  transform: scaleX(1);
+}
 }
 .portfolio-chapters.is-expanded .pf-hit-label {
   opacity: 0 !important;
@@ -282,11 +290,17 @@ body.portfolio-page.portfolio-page--tiles.is-tile-bg-light .portfolio-chapters__
   color: inherit;
   background: transparent;
 }
-body.portfolio-page .portfolio-chapters__arrow:hover:not(:disabled),
 body.portfolio-page .portfolio-chapters__arrow:focus-visible:not(:disabled) {
   color: inherit;
   background: transparent;
   border-color: currentColor;
+}
+@media (hover: hover) {
+  body.portfolio-page .portfolio-chapters__arrow:hover:not(:disabled) {
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
 }
 
 /* ——— Navigation: the homepage pills, flipping per side with the ground ——— */
@@ -497,7 +511,9 @@ body.portfolio-page .sys-fan__cap i {
   font-style: normal;
   transition: transform 0.35s var(--ed-ease);
 }
-body.portfolio-page .sys-fan__card:hover .sys-fan__cap i { transform: rotate(45deg); }
+@media (hover: hover) {
+  body.portfolio-page .sys-fan__card:hover .sys-fan__cap i { transform: rotate(45deg); }
+}
 
 /* The artwork */
 .sys-art {
@@ -712,13 +728,20 @@ body.portfolio-page .portfolio-tile-expand__back::before {
   letter-spacing: 0;
   transition: transform 0.35s var(--ed-ease);
 }
-body.portfolio-page .portfolio-tile-expand__back:hover,
 body.portfolio-page .portfolio-tile-expand__back:focus-visible {
   color: var(--paper);
   border-color: #ffffff66;
 }
-body.portfolio-page .portfolio-tile-expand__back:hover::before {
+@media (hover: hover) {
+  body.portfolio-page .portfolio-tile-expand__back:hover {
+  color: var(--paper);
+  border-color: #ffffff66;
+}
+}
+@media (hover: hover) {
+  body.portfolio-page .portfolio-tile-expand__back:hover::before {
   transform: translateX(-3px);
+}
 }
 
 /* Galleries: hairline-indexed groups, wide grids */
@@ -770,9 +793,11 @@ body.portfolio-page .expand-gallery .graphics-masonry__item img,
 body.portfolio-page .expand-gallery .reels-masonry__item video {
   transition: transform 1.1s var(--ed-ease), filter 0.6s ease;
 }
-body.portfolio-page .expand-gallery .graphics-masonry__item:hover img,
+@media (hover: hover) {
+  body.portfolio-page .expand-gallery .graphics-masonry__item:hover img,
 body.portfolio-page .expand-gallery .reels-masonry__item:hover video {
   transform: scale(1.035);
+}
 }
 body.portfolio-page .expand-gallery--video .reels-masonry {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -832,9 +857,13 @@ body.portfolio-page .sys-fan__more::after {
   font-size: 14px;
   transition: transform 0.35s var(--ed-ease);
 }
-body.portfolio-page .sys-fan__more:hover::after,
 body.portfolio-page .sys-fan__more:focus-visible::after {
   transform: rotate(45deg);
+}
+@media (hover: hover) {
+  body.portfolio-page .sys-fan__more:hover::after {
+  transform: rotate(45deg);
+}
 }
 body.portfolio-page .sys-fan__dot {
   width: 18px;
@@ -910,9 +939,11 @@ body.portfolio-page .expand-deck__arrow {
   border: 1px solid rgba(238, 237, 232, 0.35);
   color: var(--paper);
 }
-body.portfolio-page .expand-deck__arrow:hover:not(:disabled) {
+@media (hover: hover) {
+  body.portfolio-page .expand-deck__arrow:hover:not(:disabled) {
   background: transparent;
   border-color: var(--paper);
+}
 }
 body.portfolio-page .expand-web-panel__eyebrow {
   font-family: Arial, Helvetica, sans-serif;
@@ -978,7 +1009,8 @@ body.portfolio-page--tiles .portfolio-chapter { --d: 0; --ad: 0; }
   color: transparent;
   -webkit-text-stroke: 1px rgba(238, 237, 232, 0.13);
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none;
+          user-select: none;
   translate: calc(var(--d) * -58vw) calc(var(--ad) * 8vh);
   will-change: translate;
 }
@@ -1200,10 +1232,15 @@ body.portfolio-page #montaz .chapter-montaz {
   filter: grayscale(0.4) brightness(0.72);
   transition: filter 0.6s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.pf-wall__tile:hover img,
 .pf-wall__tile:focus-visible img {
   filter: grayscale(0) brightness(1);
   transform: scale(1.05);
+}
+@media (hover: hover) {
+  .pf-wall__tile:hover img {
+  filter: grayscale(0) brightness(1);
+  transform: scale(1.05);
+}
 }
 .pf-wall__tile:focus-visible {
   outline: 1px solid var(--paper);
@@ -1320,10 +1357,15 @@ body.portfolio-page #montaz .chapter-montaz {
   font-size: 14px;
   letter-spacing: 0;
 }
-.pf-wall__close:hover,
 .pf-wall__close:focus-visible {
   border-color: #ffffff66;
   outline: none;
+}
+@media (hover: hover) {
+  .pf-wall__close:hover {
+  border-color: #ffffff66;
+  outline: none;
+}
 }
 /* The cube stays above the wall while it taps out the wave */
 body.pf-wall-open .pf-cube-portal {
@@ -1375,10 +1417,15 @@ body.pf-wall-open .gyro-enable {
   opacity: 1;
 }
 .pf-wall__tile img,
-.pf-wall__tile:hover img,
 .pf-wall__tile:focus-visible img {
   filter: none;
   transform: none;
+}
+@media (hover: hover) {
+  .pf-wall__tile:hover img {
+  filter: none;
+  transform: none;
+}
 }
 .pf-wall__tile.is-hover,
 .pf-wall__tile:focus-visible {
@@ -1655,9 +1702,13 @@ body.pf-gfx-open .gyro-enable {
   object-fit: cover;
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.pf-gfx__item:hover .pf-gfx__fig img,
 .pf-gfx__item:focus-visible .pf-gfx__fig img {
   transform: scale(1.06);
+}
+@media (hover: hover) {
+  .pf-gfx__item:hover .pf-gfx__fig img {
+  transform: scale(1.06);
+}
 }
 .pf-gfx__item:focus-visible {
   outline: 2px solid #121417;
@@ -1808,9 +1859,11 @@ body.pf-gfx-open .gyro-enable {
   font-size: 16px;
   cursor: pointer;
 }
-.pf-gfx__nav button:hover,
+@media (hover: hover) {
+  .pf-gfx__nav button:hover,
 .pf-gfx__x:hover {
   border-color: #121417;
+}
 }
 .pf-gfx__x {
   position: absolute;
@@ -2036,9 +2089,13 @@ html.reduce-motion .pf-gfx__track { animation: none; }
   transform-origin: 0 50%;
   transition: transform 0.6s var(--pf-ease);
 }
-.pf-web__index button:hover,
 .pf-web__index button.is-on {
   color: #121417;
+}
+@media (hover: hover) {
+  .pf-web__index button:hover {
+  color: #121417;
+}
 }
 .pf-web__index button.is-on span::after {
   transform: scaleX(1);
@@ -2083,12 +2140,19 @@ html.reduce-motion .pf-gfx__track { animation: none; }
   cursor: pointer;
   transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
-.pf-web__open:hover,
 .pf-web__open:focus-visible {
   background: #121417;
   border-color: #121417;
   color: #fbfaf7;
   outline: none;
+}
+@media (hover: hover) {
+  .pf-web__open:hover {
+  background: #121417;
+  border-color: #121417;
+  color: #fbfaf7;
+  outline: none;
+}
 }
 .pf-web__cursor {
   position: fixed;
@@ -2386,8 +2450,10 @@ html.reduce-motion .pf-gfx__track { animation: none; }
   text-decoration: none;
   transition: color 0.3s ease;
 }
-.pfd-link:hover {
+@media (hover: hover) {
+  .pfd-link:hover {
   color: #ff482b;
+}
 }
 .pfd-next {
   display: grid;
@@ -2421,11 +2487,15 @@ html.reduce-motion .pf-gfx__track { animation: none; }
   height: auto;
   transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.pfd-next:hover strong {
+@media (hover: hover) {
+  .pfd-next:hover strong {
   translate: 1.2vw 0;
 }
-.pfd-next:hover img {
+}
+@media (hover: hover) {
+  .pfd-next:hover img {
   scale: 0.97;
+}
 }
 
 /* Things settle in as they scroll into view; pictures unveil upwards */

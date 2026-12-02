@@ -1,3 +1,9 @@
+/* iOS Safari: no automatic text inflation in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* COSGRAL HOME — dark minimal + globe 3D */
 /* Fonty: <link rel="stylesheet"> w <head> index.html (równolegle z tym plikiem,
    @import tutaj ładował je dopiero po pobraniu i sparsowaniu całego CSS). */
@@ -630,6 +636,7 @@ html:not(.reduce-motion) body.home-page:not(.is-ready) {
   inset: 0;
   z-index: 0;
   background: rgba(3, 3, 3, 0.38);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   opacity: 0;
   transition: opacity 0.55s var(--ease);
@@ -717,11 +724,17 @@ html:not(.reduce-motion) body.home-page:not(.is-ready) {
   pointer-events: none;
 }
 .nav-overlay__list a.is-hovered,
-.nav-overlay__list a:hover,
 .nav-overlay__list a:focus-visible {
   color: #fff;
   transform: scale(1.06);
   outline: none;
+}
+@media (hover: hover) {
+  .nav-overlay__list a:hover {
+  color: #fff;
+  transform: scale(1.06);
+  outline: none;
+}
 }
 .nav-overlay__list a.is-hovered::after,
 .nav-overlay__list a:hover::after,
@@ -799,12 +812,17 @@ html.reduce-motion .nav-overlay__char {
   font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
   border: 1px solid var(--border);
   background: rgba(255,255,255,0.04);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition: transform 0.35s var(--ease), background 0.25s, border-color 0.25s;
 }
-.btn:hover { transform: scale(1.04); border-color: rgba(255,255,255,0.35); }
+@media (hover: hover) {
+  .btn:hover { transform: scale(1.04); border-color: rgba(255,255,255,0.35); }
+}
 .btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn--primary:hover { background: #ddd; }
+@media (hover: hover) {
+  .btn--primary:hover { background: #ddd; }
+}
 
 .section-label {
   font-family: var(--font-mono);
@@ -1026,6 +1044,7 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
   border-radius: 50%;
   background: rgba(8, 8, 8, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   animation: fan-tap-pulse-icon 1.15s ease-in-out infinite;
 }
@@ -1197,8 +1216,10 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
   --ly: 50%;
   transition: box-shadow 0.45s var(--ease), border-color 0.35s var(--ease);
   transform-style: preserve-3d;
-  backface-visibility: hidden;
-  appearance: none;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+  -webkit-appearance: none;
+          appearance: none;
   text-align: left;
   cursor: pointer;
   font: inherit;
@@ -1444,9 +1465,13 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
 .home-work__card:not(.home-work__card--wide) {
   min-height: clamp(7.5rem, 15dvh, 11.5rem);
 }
-.home-work__card:hover,
 .home-work__card:focus-visible {
   border-color: rgba(255, 255, 255, 0.28);
+}
+@media (hover: hover) {
+  .home-work__card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
 }
 .home-work__card.is-cursor-active {
   border-color: rgba(255, 255, 255, 0.32);
@@ -1480,12 +1505,17 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
   filter: saturate(0.92) contrast(1.04);
   transition: transform 0.6s var(--ease), filter 0.45s var(--ease);
 }
-.home-work__card:hover .home-work__card-media video,
-.home-work__card:hover .home-work__card-media img,
 .home-work__card:focus-visible .home-work__card-media video,
 .home-work__card:focus-visible .home-work__card-media img {
   transform: scale(1.04);
   filter: saturate(1) contrast(1.08);
+}
+@media (hover: hover) {
+  .home-work__card:hover .home-work__card-media video,
+.home-work__card:hover .home-work__card-media img {
+  transform: scale(1.04);
+  filter: saturate(1) contrast(1.08);
+}
 }
 .home-work__card-body {
   position: relative;
@@ -1547,10 +1577,15 @@ body.home-page.is-hero-intro-done .home-hero__tagline {
     0 0 12px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s var(--ease-out), filter 0.2s ease;
 }
-.glass-btn:hover,
 .glass-btn:focus-visible {
   transform: scale(1.05);
   filter: brightness(1.15);
+}
+@media (hover: hover) {
+  .glass-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
 }
 .glass-btn:active {
   transform: scale(0.98);
@@ -1994,16 +2029,22 @@ html.is-footer-step .site-footer__ambient {
   transform-origin: right center;
   transition: transform 0.38s var(--ease);
 }
-.footer-col a:not(.footer-social__link):hover {
+@media (hover: hover) {
+  .footer-col a:not(.footer-social__link):hover {
   color: #fff;
   transform: translateX(3px);
 }
-.footer-col a:hover {
+}
+@media (hover: hover) {
+  .footer-col a:hover {
   color: #fff;
 }
-.footer-col a:hover::after {
+}
+@media (hover: hover) {
+  .footer-col a:hover::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
 }
 .footer-social {
   display: flex;
@@ -2063,16 +2104,23 @@ html.is-footer-step .site-footer__ambient {
     background 0.25s var(--ease),
     transform 0.25s var(--ease);
 }
-.footer-social .footer-social__link:hover,
 .footer-social .footer-social__link:focus-visible,
-.footer-col--social .footer-social__link:hover,
 .footer-col--social .footer-social__link:focus-visible,
-.footer-social__link:hover,
 .footer-social__link:focus-visible {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.38);
   background: rgba(255, 255, 255, 0.08);
   outline: none;
+}
+@media (hover: hover) {
+  .footer-social .footer-social__link:hover,
+.footer-col--social .footer-social__link:hover,
+.footer-social__link:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
 }
 .footer-social .footer-social__link svg,
 .footer-social__link svg {
@@ -2130,13 +2178,15 @@ html.is-footer-step .cosgral-footer-wordmark {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.55);
 }
 .footer-bottom a {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   transition: color 0.25s var(--ease);
 }
-.footer-bottom a:hover { color: rgba(255, 255, 255, 0.85); }
+@media (hover: hover) {
+  .footer-bottom a:hover { color: rgba(255, 255, 255, 0.85); }
+}
 
 html.is-footer-step .site-footer [data-enter],
 .site-footer [data-enter] {
@@ -2299,10 +2349,15 @@ html.reduce-motion .reveal-word > span {
   transform: translateX(0);
   cursor: pointer;
 }
-.home-scroll-rail__item.is-title-revealed .home-scroll-rail__title:hover,
 .home-scroll-rail__item.is-title-revealed .home-scroll-rail__title:focus-visible {
   color: rgba(255, 255, 255, 0.92);
   outline: none;
+}
+@media (hover: hover) {
+  .home-scroll-rail__item.is-title-revealed .home-scroll-rail__title:hover {
+  color: rgba(255, 255, 255, 0.92);
+  outline: none;
+}
 }
 .home-scroll-rail__item.is-title-revealed.is-current .home-scroll-rail__title {
   color: rgba(255, 255, 255, 0.88);
@@ -2485,7 +2540,8 @@ html.reduce-motion .home-scroll-rail { display: none; }
   .home-work__card-tag {
     font-size: clamp(0.58rem, 2.35vw, 0.74rem);
     line-height: 1.18;
-    hyphens: none;
+    -webkit-hyphens: none;
+            hyphens: none;
     word-break: normal;
     overflow-wrap: normal;
     text-wrap: balance;
@@ -2513,7 +2569,8 @@ html.reduce-motion .home-scroll-rail { display: none; }
     max-width: none;
     font-size: clamp(1.2rem, 4.6vw, 1.55rem);
     line-height: 1.06;
-    hyphens: none;
+    -webkit-hyphens: none;
+            hyphens: none;
     overflow-wrap: normal;
     text-wrap: balance;
   }
@@ -2521,7 +2578,8 @@ html.reduce-motion .home-scroll-rail { display: none; }
     font-size: 0.76rem;
     max-width: none;
     line-height: 1.42;
-    hyphens: none;
+    -webkit-hyphens: none;
+            hyphens: none;
     text-wrap: balance;
   }
 
@@ -2551,7 +2609,8 @@ html.reduce-motion .home-scroll-rail { display: none; }
     font-size: clamp(1.35rem, 5vw, 1.7rem);
     line-height: 1.1;
     padding-inline: 0;
-    hyphens: none;
+    -webkit-hyphens: none;
+            hyphens: none;
     text-wrap: balance;
   }
   .home-contact__lead {
@@ -2666,7 +2725,8 @@ html.reduce-motion .home-scroll-rail { display: none; }
     font-size: 0.78rem;
     line-height: 1.3;
     white-space: nowrap;
-    hyphens: none;
+    -webkit-hyphens: none;
+            hyphens: none;
     word-break: keep-all;
     overflow-wrap: normal;
   }
@@ -2795,9 +2855,13 @@ html.is-nav-menu-open .nav-overlay__stage {
     padding: calc(var(--menu-face-size) * 0.008) 0;
   }
   .nav-overlay__list a.is-hovered,
-  .nav-overlay__list a:hover,
   .nav-overlay__list a:focus-visible {
     transform: scale(1.03);
+  }
+  @media (hover: hover) {
+  .nav-overlay__list a:hover {
+    transform: scale(1.03);
+  }
   }
   /* Services: same size as main menu links, left-aligned */
   .nav-overlay__sublist a {
@@ -2835,10 +2899,15 @@ html.is-nav-menu-open .nav-overlay__stage {
     max-width: 100%;
   }
   .nav-overlay.is-services-expanded .nav-overlay__sublist a.is-hovered,
-  .nav-overlay.is-services-expanded .nav-overlay__sublist a:hover,
   .nav-overlay.is-services-expanded .nav-overlay__sublist a:focus-visible {
     transform: scale(1.03);
     transform-origin: left center;
+  }
+  @media (hover: hover) {
+  .nav-overlay.is-services-expanded .nav-overlay__sublist a:hover {
+    transform: scale(1.03);
+    transform-origin: left center;
+  }
   }
 }
 
@@ -2884,7 +2953,8 @@ html.is-nav-menu-open .nav-overlay__stage {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
-  hyphens: none;
+  -webkit-hyphens: none;
+          hyphens: none;
   word-break: keep-all;
   overflow-wrap: normal;
   padding: calc(var(--menu-face-size) * 0.02) 0;
@@ -2912,11 +2982,17 @@ html.is-nav-menu-open .nav-overlay__stage {
   pointer-events: none;
 }
 .nav-overlay__sublist a.is-hovered,
-.nav-overlay__sublist a:hover,
 .nav-overlay__sublist a:focus-visible {
   color: #fff;
   transform: scale(1.06);
   outline: none;
+}
+@media (hover: hover) {
+  .nav-overlay__sublist a:hover {
+  color: #fff;
+  transform: scale(1.06);
+  outline: none;
+}
 }
 .nav-overlay__sublist a.is-hovered::after,
 .nav-overlay__sublist a:hover::after,
@@ -2930,6 +3006,7 @@ html.is-nav-menu-open .nav-overlay__stage {
 }
 .nav-overlay.is-services-expanded .nav-overlay__backdrop {
   background: rgba(0, 0, 0, 0.95);
+  -webkit-backdrop-filter: blur(38px);
   backdrop-filter: blur(38px);
 }
 .nav-overlay.is-services-expanded .nav-overlay__stage {

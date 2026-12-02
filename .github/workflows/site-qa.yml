@@ -1,0 +1,79 @@
+name: Site QA
+
+# Runs on every change to the site or its tooling: unit tests, the CSS
+# tune-up check, then every public page in Chromium and WebKit (Safari's
+# engine) on phone, tablet and desktop viewports.
+on:
+  push:
+    paths:
+      - "designkopia/cosgral-agency/**"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/site-qa.yml"
+  pull_request:
+    paths:
+      - "designkopia/cosgral-agency/**"
+      - "scripts/**"
+      - "tests/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/site-qa.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: site-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Unit tests and CSS check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Stylesheets are prefixed and touch-safe (fix with npm run css:fix)
+        run: npm run css:check
+      - name: .htaccess keeps the site up and working files closed
+        run: |
+          command -v apache2 >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq apache2)
+          bash scripts/check-htaccess.sh
+
+  browsers:
+    name: Pages in ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright and ${{ matrix.engine }}
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Check every public page
+        env:
+          QA_ENGINES: ${{ matrix.engine }}
+          QA_REPORT: site-qa-${{ matrix.engine }}.json
+        run: npm run qa
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-qa-${{ matrix.engine }}
+          path: site-qa-${{ matrix.engine }}.json
+          if-no-files-found: ignore

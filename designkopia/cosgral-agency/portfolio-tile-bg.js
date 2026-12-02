@@ -64,6 +64,7 @@ import * as THREE from "./vendor/three-0.170.0.module.min.js";
   function tick(now) {
     if (!running) return;
     window.requestAnimationFrame(tick);
+    if (window.cosgralGfx && !window.cosgralGfx.allow("tile-bg", now)) return;
     var t = (now - t0) * 0.001;
     var ptr = window.cosgralPointer;
     if (ptr) {
@@ -100,7 +101,7 @@ import * as THREE from "./vendor/three-0.170.0.module.min.js";
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
+    renderer.setPixelRatio(window.cosgralGfx ? window.cosgralGfx.dpr(MOBILE ? 1.25 : 2) : Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
     renderer.setClearColor(theme.clear, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 

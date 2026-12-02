@@ -43,6 +43,34 @@
     return node;
   }
 
+  // The chat is built in script, outside data-i18n: keep its copy in PL/EN here
+  // and relabel on every language switch.
+  function isEn() {
+    var i18n = window.cosgralI18n;
+    var l = (i18n && i18n.getLang && i18n.getLang()) || document.documentElement.lang;
+    return l === "en";
+  }
+  function tx(pl, en) { return isEn() ? en : pl; }
+  var labels = [];
+  function bind(node, attr, pl, en) {
+    labels.push([node, attr, pl, en]);
+    if (attr === "text") node.textContent = tx(pl, en);
+    else node.setAttribute(attr, tx(pl, en));
+    return node;
+  }
+  function relabel() {
+    labels.forEach(function (b) {
+      if (b[1] === "text") b[0].textContent = tx(b[2], b[3]);
+      else b[0].setAttribute(b[1], tx(b[2], b[3]));
+    });
+    if (typeof launcher !== "undefined") {
+      launcher.setAttribute("aria-label", open ? tx("Zamknij czat", "Close chat") : tx("Otwórz czat", "Open chat"));
+    }
+    if (typeof setEyebrow === "function" && typeof eyebrow !== "undefined") setEyebrow();
+  }
+  window.addEventListener("cosgral:langchange", relabel);
+  window.addEventListener("cosgral:i18n-ready", relabel);
+
   var visitorKey = getVisitorKey();
   var open = false;
   var knownIds = Object.create(null);
@@ -131,12 +159,12 @@
 
   function setEyebrow() {
     if (humanTakeover) {
-      var who = activeHumanName || "Zespół";
+      var who = activeHumanName || tx("Zespół", "Team");
       eyebrow.textContent = who;
       statusDot.title = who + " online";
     } else {
       eyebrow.textContent = "Cosgral AI";
-      statusDot.title = "Asystent online";
+      statusDot.title = tx("Asystent online", "Assistant online");
     }
   }
 
@@ -145,7 +173,7 @@
     takeoverNoticeShown = true;
     if (empty.parentNode) empty.remove();
     var notice = el("div", "cg-chat-notice", {
-      text: name + " dołączył do rozmowy",
+      text: name + tx(" dołączył do rozmowy", " joined the conversation"),
     });
     msgs.appendChild(notice);
     scrollBottom();
@@ -197,7 +225,7 @@
 
   var panel = el("div", "cg-chat-panel");
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Czat z Cosgral");
+  bind(panel, "aria-label", "Czat z Cosgral", "Chat with Cosgral");
   panel.setAttribute("aria-hidden", "true");
 
   var head = el("div", "cg-chat-head");
@@ -219,11 +247,11 @@
       html: ICON_CHAT,
     }),
   );
-  empty.appendChild(el("div", "cg-chat-empty__label", { text: "Napisz do nas" }));
+  empty.appendChild(bind(el("div", "cg-chat-empty__label"), "text", "Napisz do nas", "Write to us"));
   empty.appendChild(
-    el("div", "cg-chat-empty__text", {
-      text: "Opisz, czego szukasz — Cosgral AI doradzi i poprowadzi rozmowę, aż dołączy Jakub albo Kacper.",
-    }),
+    bind(el("div", "cg-chat-empty__text", {}), "text",
+      "Opisz, czego szukasz — Cosgral AI doradzi i poprowadzi rozmowę, aż dołączy Jakub albo Kacper.",
+      "Describe what you are looking for — Cosgral AI will advise and keep the conversation going until Jakub or Kacper joins."),
   );
   msgs.appendChild(empty);
 
@@ -233,10 +261,10 @@
     name: "message",
     autocomplete: "off",
     maxlength: "2000",
-    placeholder: "Twoja wiadomość…",
-    "aria-label": "Wiadomość",
   });
-  var submit = el("button", null, { type: "submit", text: "Wyślij" });
+  bind(input, "placeholder", "Twoja wiadomość…", "Your message…");
+  bind(input, "aria-label", "Wiadomość", "Message");
+  var submit = bind(el("button", null, { type: "submit" }), "text", "Wyślij", "Send");
   form.appendChild(input);
   form.appendChild(submit);
 
@@ -247,8 +275,8 @@
   var launcher = el("button", "cg-chat-launcher", {
     type: "button",
     "aria-expanded": "false",
-    "aria-label": "Otwórz czat",
   });
+  launcher.setAttribute("aria-label", tx("Otwórz czat", "Open chat"));
   var stage = el("span", "cg-chat-launcher__stage");
   var cubeCanvas = el("canvas", "cg-chat-cube-canvas");
   cubeCanvas.setAttribute("data-cg-chat-cube", "1");
@@ -258,7 +286,7 @@
   });
   stage.appendChild(cubeCanvas);
   stage.appendChild(iconClose);
-  var label = el("span", "cg-chat-label", { text: "LIVE CZAT" });
+  var label = bind(el("span", "cg-chat-label"), "text", "LIVE CZAT", "LIVE CHAT");
   launcher.appendChild(stage);
   launcher.appendChild(label);
   var badge = el("span", "cg-chat-badge");
@@ -279,7 +307,7 @@
     }
 
     launcher.setAttribute("aria-expanded", open ? "true" : "false");
-    launcher.setAttribute("aria-label", open ? "Zamknij czat" : "Otwórz czat");
+    launcher.setAttribute("aria-label", open ? tx("Zamknij czat", "Close chat") : tx("Otwórz czat", "Open chat"));
     panel.setAttribute("aria-hidden", open ? "false" : "true");
     document.documentElement.classList.toggle("is-chat-open", open);
     document.body.classList.toggle("is-chat-open", open);
@@ -538,26 +566,33 @@
       if (m && m.role === "visitor" && m.body) blob += " " + m.body;
     });
     var low = blob.toLowerCase();
-    var confused = /o czym ty mów|nie rozumiem/i.test(String(userBody || ""));
+    var confused = /o czym ty mów|nie rozumiem|what do you mean|don'?t understand/i.test(String(userBody || ""));
     var greeting = /^(witam|cześć|czesc|hej|heja|siema|hello|hi|dzień dobry|dzien dobry)[\s!.?,]*$/i.test(
       String(userBody || "").trim(),
     );
     var body;
     if (greeting) {
-      body =
-        "Cześć — tu Cosgral AI. Nad czym chcesz poukładać projekt: strona, sklep, CRM, SEO, automatyzacja czy wideo?";
-    } else if (/sklep|e-?comm|woo|shopify|koszyk/.test(low)) {
+      body = tx(
+        "Cześć — tu Cosgral AI. Nad czym chcesz poukładać projekt: strona, sklep, CRM, SEO, automatyzacja czy wideo?",
+        "Hi — Cosgral AI here. What would you like to work on: a website, an online shop, CRM, SEO, automation or video?");
+    } else if (/sklep|e-?comm|woo|shopify|koszyk|shop|store|cart/.test(low)) {
       body = confused
-        ? "Przepraszam — wracam do sklepu. W Cosgral robimy e-commerce (WooCommerce / Shopify): katalog, zamówienia, płatności. Jaka branża, ile produktów i na kiedy start?"
-        : "Sklep internetowy zrobimy w Cosgral — WooCommerce albo Shopify, z zamówieniami i dodawaniem produktów. Jaka branża i na kiedy start?";
+        ? tx("Przepraszam — wracam do sklepu. W Cosgral robimy e-commerce (WooCommerce / Shopify): katalog, zamówienia, płatności. Jaka branża, ile produktów i na kiedy start?",
+            "Sorry — back to the shop. At Cosgral we build e-commerce (WooCommerce / Shopify): catalogue, orders, payments. What industry, how many products, and when would you like to launch?")
+        : tx("Sklep internetowy zrobimy w Cosgral — WooCommerce albo Shopify, z zamówieniami i dodawaniem produktów. Jaka branża i na kiedy start?",
+            "We can build your online shop — WooCommerce or Shopify, with orders and product management. What industry, and when would you like to launch?");
     } else if (/crm|leady|hubspot|pipedrive/.test(low)) {
-      body = "CRM ogarniamy: HubSpot, Pipedrive albo panel pod Was. Ile osób w zespole i z czego korzystacie dziś?";
-    } else if (/stron|landing|www|witryn/.test(low)) {
-      body = "Stronę firmową albo landing zrobimy pod zapytania. Jest już witryna, czy start od zera?";
+      body = tx("CRM ogarniamy: HubSpot, Pipedrive albo panel pod Was. Ile osób w zespole i z czego korzystacie dziś?",
+        "We handle CRM: HubSpot, Pipedrive or a custom panel. How big is your team and what do you use today?");
+    } else if (/stron|landing|www|witryn|website|site/.test(low)) {
+      body = tx("Stronę firmową albo landing zrobimy pod zapytania. Jest już witryna, czy start od zera?",
+        "We'll build a company site or landing page that brings in enquiries. Do you have a site already, or are we starting from scratch?");
     } else {
       body = confused
-        ? "Masz rację, za ogólnie. Napisz w jednym zdaniu: strona, sklep, CRM, SEO, automatyzacja czy wideo?"
-        : "Napisz krótko, co chcesz ruszyć (strona, sklep, CRM, SEO, automatyzacja) i na kiedy.";
+        ? tx("Masz rację, za ogólnie. Napisz w jednym zdaniu: strona, sklep, CRM, SEO, automatyzacja czy wideo?",
+            "Fair point, that was vague. In one sentence: website, shop, CRM, SEO, automation or video?")
+        : tx("Napisz krótko, co chcesz ruszyć (strona, sklep, CRM, SEO, automatyzacja) i na kiedy.",
+            "Tell me briefly what you'd like to start (website, shop, CRM, SEO, automation) and by when.");
     }
     return {
       id: "ai-local-" + uuid(),

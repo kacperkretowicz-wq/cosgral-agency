@@ -125,7 +125,7 @@
       field.appendChild(tile);return tile;
     });measure(true);
   }
-  fetch('portfolio-media/reels/manifest.json?v=20261018self1').then(r=>{if(!r.ok)throw Error('manifest');return r.json();}).then(m=>{
+  fetch('portfolio-media/reels/manifest.json?v=20261130thumb1').then(r=>{if(!r.ok)throw Error('manifest');return r.json();}).then(m=>{
     (m.groups||[]).forEach(g=>(g.items||[]).forEach((item,k)=>items.push({client:g.name||g.id,n:k+1,poster:item.poster,src:item.full||item.src,aspect:Math.max(.5,Math.min(1.8,(item.w||720)/(item.h||1280)))})));
     build();
   }).catch(()=>{wall.dataset.loadError='true';});
