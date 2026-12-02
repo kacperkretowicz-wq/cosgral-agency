@@ -5,6 +5,7 @@
   "use strict";
 
   var REDUCED = document.documentElement.classList.contains("reduce-motion");
+  var OPEN_TIME_SCALE = 1.2;
   var nav = document.getElementById("site-nav");
   var toggle = document.getElementById("nav-toggle");
   var overlay = document.getElementById("nav-overlay");
@@ -12,11 +13,12 @@
 
   var links = overlay.querySelectorAll(".nav-overlay__list a");
   var stage = overlay.querySelector(".nav-overlay__stage");
-  var backdrop = overlay.querySelector("[data-nav-backdrop], .nav-overlay__backdrop");
+  document.body.classList.add("has-nav-menu");
   var isOpen = false;
   var servicesExpanded = false;
   var menuTargetOpen = false;
   var menuDriveToken = 0;
+  var settleTimer = null;
   var syncRaf = null;
   var servicesLink = null;
   var servicesItem = null;
@@ -24,12 +26,12 @@
   var subLinks = [];
 
   var SERVICE_ITEMS = [
-    { theme: "blue", i18n: "services.card1" },
-    { theme: "purple", i18n: "services.card2" },
-    { theme: "gold", i18n: "services.card3" },
-    { theme: "orange", i18n: "services.card4" },
-    { theme: "crimson", i18n: "services.card5" },
-    { theme: "green", i18n: "services.card6" },
+    { theme: "blue", i18n: "services.card1", label: "Strony internetowe" },
+    { theme: "purple", i18n: "services.card2", label: "Aplikacje" },
+    { theme: "gold", i18n: "services.card3", label: "SEO i GEO" },
+    { theme: "orange", i18n: "services.card4", label: "Automatyzacje" },
+    { theme: "crimson", i18n: "services.card5", label: "Systemy CRM" },
+    { theme: "green", i18n: "services.card6", label: "Grafika i wideo" },
   ];
 
   function siteRoot() {
@@ -68,17 +70,20 @@
     servicesItem.classList.add("nav-overlay__item--services");
     servicesLink.setAttribute("data-nav-services-toggle", "");
     servicesLink.setAttribute("data-no-transition", "");
-    servicesLink.setAttribute("aria-haspopup", "true");
     servicesLink.setAttribute("aria-expanded", "false");
+    servicesLink.setAttribute("aria-controls", "nav-services-sublist");
 
     servicesSublist = document.createElement("ul");
+    servicesSublist.id = "nav-services-sublist";
     servicesSublist.className = "nav-overlay__sublist";
     servicesSublist.setAttribute("aria-hidden", "true");
+    servicesSublist.inert = true;
 
     SERVICE_ITEMS.forEach(function (item) {
       var li = document.createElement("li");
       var a = document.createElement("a");
       a.href = serviceHref(item.theme);
+      a.textContent = item.label;
       a.setAttribute("data-service-theme", item.theme);
       a.setAttribute("data-i18n", item.i18n);
       a.setAttribute("data-nav-services-sub", "");
@@ -92,11 +97,8 @@
   }
 
   function refreshServiceSubLabels() {
-    subLinks.forEach(function (a) {
-      var key = a.getAttribute("data-i18n");
-      var text = key && window.cosgralI18n?.t ? window.cosgralI18n.t(key) : a.textContent;
-      a.textContent = text;
-      a.href = serviceHref(a.getAttribute("data-service-theme"));
+    SERVICE_ITEMS.forEach(function (item, index) {
+      subLinks[index].textContent = window.cosgralI18n?.t?.(item.i18n) || item.label;
     });
   }
 
@@ -107,66 +109,38 @@
   }
 
   function setServicesExpanded(open, animate) {
+    if (!servicesSublist || open === servicesExpanded) return;
+    var restoreFocus = !open && servicesSublist.contains(document.activeElement);
     servicesExpanded = open;
     overlay.classList.toggle("is-services-expanded", open);
     document.body.classList.toggle("is-nav-services-expanded", open);
-    if (servicesSublist) servicesSublist.setAttribute("aria-hidden", open ? "false" : "true");
-    if (servicesLink) {
-      servicesLink.setAttribute("aria-expanded", open ? "true" : "false");
-      servicesLink.classList.toggle("is-services-active", open);
-    }
+    servicesSublist.setAttribute("aria-hidden", open ? "false" : "true");
+    servicesSublist.inert = !open;
+    servicesLink.setAttribute("aria-expanded", open ? "true" : "false");
+    servicesLink.classList.toggle("is-services-active", open);
+    if (restoreFocus) servicesLink.focus({ preventScroll: true });
 
-    if (REDUCED || !window.gsap || animate === false) return;
+    if (REDUCED || !window.gsap) return;
 
-    var otherItems = overlay.querySelectorAll(".nav-overlay__list > li:not(.nav-overlay__item--services)");
-    if (open) {
-      gsap.killTweensOf(otherItems);
-      gsap.killTweensOf(subLinks);
-      gsap.to(otherItems, {
-        opacity: 0,
-        y: -8,
-        duration: 0.24,
-        stagger: 0.018,
-        ease: "power2.in",
-        overwrite: true,
-      });
+    gsap.killTweensOf(links);
+    gsap.killTweensOf(subLinks);
+    gsap.set(links, { clearProps: "opacity,transform,clipPath" });
+    gsap.set(subLinks, { clearProps: "opacity,transform" });
+    if (open && animate) {
       gsap.fromTo(
         subLinks,
-        { opacity: 0, y: 10 },
+        { opacity: 0.65, y: 8 },
         {
           opacity: 1,
           y: 0,
           duration: 0.3,
           stagger: 0.04,
-          delay: 0.1,
           ease: "power3.out",
           overwrite: true,
+          clearProps: "opacity,transform",
         }
       );
-      if (backdrop) {
-        gsap.to(backdrop, { opacity: 1, duration: 0.34, ease: "power2.out", overwrite: true });
-      }
-      return;
     }
-
-    gsap.killTweensOf(subLinks);
-    gsap.to(subLinks, {
-      opacity: 0,
-      y: 8,
-      duration: 0.16,
-      stagger: { each: 0.02, from: "end" },
-      ease: "power2.in",
-      overwrite: true,
-    });
-    gsap.to(otherItems, {
-      opacity: 1,
-      y: 0,
-      duration: 0.28,
-      stagger: 0.02,
-      delay: 0.06,
-      ease: "power3.out",
-      overwrite: true,
-    });
   }
 
   function toggleServicesSubmenu() {
@@ -300,47 +274,93 @@
     syncRaf = null;
   }
 
+  /* ---------- keyboard & screen-reader handling ----------
+     Opened from the keyboard, focus moves to the first link; Tab stays inside
+     the menu; the rest of the page is inert while it is open; closing returns
+     focus to the toggle. Pointer/touch opens never draw a focus ring. */
+  var keyboardOpen = false;
+  var focusBeforeOpen = null;
+  var inertNodes = [];
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " " || e.key === "Tab") keyboardOpen = true;
+  }, true);
+  document.addEventListener("pointerdown", function () { keyboardOpen = false; }, true);
+
+  function menuFocusables() {
+    var list = [toggle];
+    overlay.querySelectorAll("a[href], button:not([disabled])").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && r.height && getComputedStyle(el).visibility !== "hidden" && !el.closest("[aria-hidden='true']")) list.push(el);
+    });
+    return list;
+  }
+
+  function setPageInert(on) {
+    if (on) {
+      inertNodes = [];
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el === overlay || el === nav || el.contains(nav) || el.contains(overlay)) return;
+        if (/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName) || el.hasAttribute("inert")) return;
+        el.setAttribute("inert", "");
+        inertNodes.push(el);
+      });
+    } else {
+      inertNodes.forEach(function (el) { el.removeAttribute("inert"); });
+      inertNodes = [];
+    }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !isOpen) return;
+    var items = menuFocusables();
+    if (!items.length) return;
+    var i = items.indexOf(document.activeElement);
+    var next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    items[next].focus();
+  });
+
+  function syncMenuA11y(open) {
+    setPageInert(open);
+    if (open) {
+      focusBeforeOpen = document.activeElement;
+      if (keyboardOpen) {
+        setTimeout(function () {
+          if (!isOpen) return;
+          var first = menuFocusables()[1];
+          if (first) first.focus({ preventScroll: true });
+        }, 60);
+      }
+    } else if (overlay.contains(document.activeElement) || document.activeElement === document.body) {
+      var back = focusBeforeOpen && document.contains(focusBeforeOpen) && !overlay.contains(focusBeforeOpen) ? focusBeforeOpen : toggle;
+      if (keyboardOpen || overlay.contains(document.activeElement)) back.focus({ preventScroll: true });
+    }
+  }
+
   function setOpenState(open) {
+    var wasOpen = isOpen;
     isOpen = open;
+    if (wasOpen !== open) syncMenuA11y(open);
     nav.classList.toggle("is-open", open);
     overlay.classList.toggle("is-open", open);
     overlay.setAttribute("aria-hidden", open ? "false" : "true");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.classList.toggle("is-nav-menu-open", open);
+    if (!open) document.body.classList.remove("is-nav-menu-closing");
     document.documentElement.classList.toggle("is-nav-menu-open", open);
     var scrolling = window.cosgralSmoothScroll?.lenis;
     if (scrolling) { if (open) scrolling.stop(); else scrolling.start(); }
     window.dispatchEvent(new CustomEvent("cosgral:menu-state", { detail: { open: open } }));
-    if (open && backdrop && window.gsap) {
-      gsap.set(backdrop, { opacity: 1 });
-    }
     if (open) startStageSync();
     else {
       stopStageSync();
-      overlay.classList.remove("is-services-expanded");
-      document.body.classList.remove("is-nav-services-expanded");
-      servicesExpanded = false;
-      if (servicesLink) {
-        servicesLink.classList.remove("is-services-active");
-        servicesLink.setAttribute("aria-expanded", "false");
-      }
-      if (servicesSublist) servicesSublist.setAttribute("aria-hidden", "true");
+      setServicesExpanded(false, false);
     }
   }
 
   function bumpDriveToken() {
     menuDriveToken += 1;
     return menuDriveToken;
-  }
-
-  function linksDelayForBlend() {
-    var openDur = window.cosgralCube?.getMenuOpenDuration?.() || 5.3;
-    var fullDelay = window.cosgralCube?.getMenuLinksDelay?.() ?? openDur * 0.128;
-    var blend = window.cosgralCube?.getMenuBlend?.() ?? 0;
-    if (blend >= 0.98) return 0;
-    var linksThreshold = fullDelay / openDur;
-    if (blend >= linksThreshold) return 0;
-    return Math.max(0, fullDelay - blend * openDur);
   }
 
   function animateLinksForOpen() {
@@ -350,9 +370,10 @@
     gsap.killTweensOf(chars);
     gsap.set(chars, { opacity: 1, y: 0, clearProps: "filter,transform" });
     gsap.set(links, { clipPath: "inset(0 0% 0 0)" });
+    // Labels arrive as the cube face settles (cube: 0.28s delay + 1.85s glide).
     gsap.fromTo(links, { opacity: 0, y: 8 }, {
-      opacity: 1, y: 0, duration: 0.2, stagger: 0.018,
-      ease: "power2.out", overwrite: true, clearProps: "transform",
+      opacity: 1, y: 0, duration: 0.55, stagger: 0.06, delay: 0.7,
+      ease: "sine.out", overwrite: true, clearProps: "transform",
     });
   }
 
@@ -399,16 +420,16 @@
     gsap.to(chars, {
       opacity: 0,
       y: -8,
-      duration: 0.14,
+      duration: 0.3,
       stagger: { each: 0.004, from: "end" },
-      ease: "power2.in",
+      ease: "power1.inOut",
       overwrite: true,
     });
     gsap.to(links, {
       clipPath: "inset(0 0 0 100%)",
-      duration: 0.16,
+      duration: 0.32,
       stagger: 0.02,
-      ease: "power2.in",
+      ease: "power1.inOut",
       overwrite: true,
     });
   }
@@ -479,48 +500,30 @@
   function driveMenuOpen() {
     menuTargetOpen = true;
     bumpDriveToken();
+    clearTimeout(settleTimer);
+    document.body.classList.remove("is-nav-menu-closing", "is-nav-menu-settling");
 
     if (!isOpen) {
       prepareNavLabels();
+      window.cosgralCube?.preparePageMenuFlight?.();
       setOpenState(true);
-    }
-
-    if (backdrop && window.gsap) {
-      gsap.killTweensOf(backdrop);
-      gsap.to(backdrop, { opacity: 1, duration: 0.22, ease: "power2.out", overwrite: true });
     }
 
     animateLinksForOpen();
 
-    var cubeTween = invokeCubeOpen();
-    if (!cubeTween && !REDUCED) {
-      window.addEventListener(
-        "cosgral:cube-ready",
-        function onCubeReady() {
-          window.removeEventListener("cosgral:cube-ready", onCubeReady);
-          if (!menuTargetOpen) return;
-          invokeCubeOpen();
-        },
-        { once: true }
-      );
-    }
+    invokeCubeOpen();
   }
+
+  window.addEventListener("cosgral:cube-ready", function () {
+    if (menuTargetOpen) invokeCubeOpen();
+  });
 
   function driveMenuClose(onComplete) {
     menuTargetOpen = false;
     var token = bumpDriveToken();
     collapseServicesSubmenu(true);
-
-    if (window.gsap) {
-      gsap.killTweensOf(links);
-      gsap.killTweensOf(menuChars());
-    }
-
+    document.body.classList.add("is-nav-menu-closing");
     animateLinksOut();
-    if (backdrop && window.gsap && !REDUCED) {
-      gsap.killTweensOf(backdrop);
-      gsap.to(backdrop, { opacity: 0, duration: 0.26, ease: "power2.in", overwrite: true });
-    }
 
     invokeCubeClose();
     var overlayDone = false;
@@ -535,6 +538,14 @@
       if (token !== menuDriveToken) return;
       if (menuTargetOpen) return;
       finishOverlay();
+      // The cube keeps gliding home for ~1s; hold it above the fading dim meanwhile.
+      if (!REDUCED) {
+        document.body.classList.add("is-nav-menu-settling");
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () {
+          if (!menuTargetOpen) document.body.classList.remove("is-nav-menu-settling");
+        }, 1100);
+      }
       setOpenState(false);
       if (onComplete) onComplete();
     };
@@ -557,6 +568,10 @@
 
   toggle.addEventListener("click", function (e) {
     e.stopPropagation();
+    if (servicesExpanded) {
+      collapseServicesSubmenu();
+      return;
+    }
     menuTargetOpen ? driveMenuClose() : driveMenuOpen();
   });
 
@@ -565,7 +580,7 @@
       if (a.hasAttribute("data-nav-services-toggle")) {
         e.preventDefault();
         e.stopPropagation();
-        toggleServicesSubmenu();
+        if (menuTargetOpen) toggleServicesSubmenu();
         return;
       }
 
@@ -595,15 +610,12 @@
     });
   });
 
-  if (backdrop) {
-    backdrop.addEventListener("click", function () {
-      closeNav();
-    });
-  }
-
   overlay.addEventListener("click", function (e) {
-    if (!isOpen) return;
-    if (toggle.contains(e.target)) return;
+    if (!menuTargetOpen) return;
+    if (servicesExpanded) {
+      collapseServicesSubmenu();
+      return;
+    }
     if (stage && stage.contains(e.target)) return;
     closeNav();
   });
@@ -619,7 +631,7 @@
   });
 
   window.addEventListener("cosgral:langchange", function () {
-    refreshServiceSubLabels();
+    if (servicesSublist) refreshServiceSubLabels();
     if (!isOpen) return;
     prepareNavLabels();
     if (!REDUCED && window.gsap) {
@@ -650,6 +662,6 @@
     });
   });
 
-  window.cosgralNavMenu = { open: openNav, close: closeNav, isOpen: function () { return isOpen; } };
+  window.cosgralNavMenu = { open: openNav, close: closeNav, isOpen: function () { return isOpen; }, openTimeScale: OPEN_TIME_SCALE };
   bindLinkHover();
 })();

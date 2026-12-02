@@ -166,9 +166,10 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
   var menuPhase = { time: 0, qHold: new THREE.Quaternion() };
   var lastAnimT = 0;
   var animationRaf = 0, suspended = false, externalMenuOpen = false, menuRequested = false;
+  var externalFlight = false, cubeDrawn = false, flightCanvasVisibility = "";
   var portalRect = null, idlePortalOpacity = null;
   function wakeAnimation() {
-    if (!animationRaf && !document.hidden && !suspended && !externalMenuOpen) {
+    if (!animationRaf && !document.hidden && !suspended && !externalMenuOpen && !externalFlight) {
       lastAnimT = 0;
       animationRaf = requestAnimationFrame(animate);
     }
@@ -1845,7 +1846,7 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
     if (renderer || rendererFailed) return !!renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: MOBILE, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(window.cosgralGfx ? window.cosgralGfx.dpr(1.5) : Math.min(window.devicePixelRatio, 1.5));
       renderer.setClearColor(0x000000, 0);
       fxaa = USE_FXAA ? createFxaaPass(THREE, renderer) : null;
       resize();
@@ -1964,7 +1965,7 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
 
   function animate() {
     animationRaf = 0;
-    if (document.hidden || suspended || externalMenuOpen) return;
+    if (document.hidden || suspended || externalMenuOpen || externalFlight) return;
     if (document.body.classList.contains("is-portfolio-cube-off") && menuTween.blend <= 0.001 && !menuRequested) return;
     if (isSandHeroPage && portfolioFlight.phase === "hidden" && menuTween.blend <= 0.001 && !menuRequested) {
       syncCamera();
@@ -1979,6 +1980,8 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
     if (isPortfolioMainPage && grafikiMenuActive && menuTween.blend <= 0.001 &&
         !menuRequested) return;
     animationRaf = requestAnimationFrame(animate);
+    if (window.cosgralGfx && !externalMenuOpen && menuTween.blend <= 0.001 && !menuRequested &&
+        !window.cosgralGfx.allow("cube", performance.now())) return;
     try {
       var nowMs = performance.now();
       var t = nowMs * 0.001;
@@ -2179,6 +2182,7 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
       if ((cubeGroup.visible || menuBlend > 0.001) && ensureRenderer()) {
         if (fxaa) fxaa.render(scene, camera);
         else renderer.render(scene, camera);
+        cubeDrawn = true;
       }
     } catch (err) {
       console.error("[subpage-cube]", err);
@@ -2233,6 +2237,41 @@ import { createFxaaPass } from "./three-fxaa-pass.js";
   }
 
   window.cosgralCube = {
+    getMenuFlightPose: function () {
+      if (!cubeDrawn || !cubeGroup.visible || renderer.getContext().isContextLost() || !portal ||
+          document.body.classList.contains("is-portfolio-cube-off")) return null;
+      var portalStyle = getComputedStyle(portal);
+      if (portalStyle.display === "none" || portalStyle.visibility !== "visible" ||
+          getComputedStyle(canvas).visibility !== "visible") return null;
+      var opacity = Number(portalStyle.opacity) * sMat.uniforms.uFade.value;
+      if (opacity < 0.06) return null;
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      var world = cubeGroup.getWorldPosition(new THREE.Vector3());
+      var distance = -world.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      var point = world.project(camera);
+      var x = (rect.left + (point.x + 1) * rect.width / 2) / window.innerWidth;
+      var y = (rect.top + (1 - point.y) * rect.height / 2) / window.innerHeight;
+      if (distance <= 0 || x < 0 || x > 1 || y < 0 || y > 1) return null;
+      var z = 0.36;
+      return {
+        x: x, y: y, z: z, opacity: opacity,
+        scale: cubeGroup.getWorldScale(new THREE.Vector3()).x * (MENU_CAM.z - z) / distance * rect.height / window.innerHeight,
+        quaternion: camera.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(cubeGroup.getWorldQuaternion(new THREE.Quaternion())),
+      };
+    },
+    setMenuFlightActive: function (active) {
+      externalFlight = active;
+      if (active) {
+        flightCanvasVisibility = canvas.style.visibility;
+        canvas.style.visibility = "hidden";
+        cancelAnimationFrame(animationRaf);
+        animationRaf = 0;
+      } else {
+        canvas.style.visibility = flightCanvasVisibility;
+        wakeAnimation();
+      }
+    },
     getMenuFaceRect: getMenuFaceRect,
     getMenuFaceAnchorRect: getMenuFaceAnchorRect,
     getMenuBlend: function () {
