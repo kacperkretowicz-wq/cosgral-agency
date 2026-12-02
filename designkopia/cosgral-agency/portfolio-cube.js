@@ -59,11 +59,9 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
   let spinX = 0, spinY = 0, velX = 0, velY = 0;
   let drag = null, dragged = false;
   let lastTime = 0, lastRender = 0, glass = null, openFlag = null, raf = 0, contextLost = false;
-  let menuFlying = false, renderedPose = null;
-  const normalZ = portal.style.zIndex;
   let sizeWidth = 0, sizeHeight = 0, sizeRatio = 0;
   function queue() {
-    if (!raf && glass && !document.hidden && !contextLost && !menuFlying) raf = requestAnimationFrame(frame);
+    if (!raf && glass && !document.hidden && !contextLost) raf = requestAnimationFrame(frame);
   }
 
   function worldHeight(z) { return 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.position.z - z); }
@@ -82,18 +80,12 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
     full.aspect = camera.aspect = width / height;
     full.updateProjectionMatrix(); full.updateMatrixWorld(true);
     renderer.setPixelRatio(ratio);
-    tile = 0;
-    resizeTile();
-    queue();
-  }
-  function resizeTile() {
-    const menuSize = Math.min(width * (mobile ? 0.72 : 0.54), height * 0.55);
-    const size = Math.min(Math.max(width, height), Math.ceil((menuFlying ? menuSize * 1.45 + 40 : cubeSize() * 2.05 + 40) / 32) * 32);
-    if (tile === size) return;
+    const size = Math.min(Math.max(width, height), Math.ceil((cubeSize() * 2.05 + 40) / 32) * 32);
     tile = size;
     renderer.setSize(size, size, false);
     canvas.style.width = canvas.style.height = size + 'px';
     lastX = lastY = NaN;
+    queue();
   }
   function crop() {
     v.copy(group.position).project(full);
@@ -249,7 +241,7 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
     raf = 0;
     const dt = Math.min(0.05, Math.max(0.001, (now - (lastTime || now - 16.7)) / 1000));
     lastTime = now;
-    if (document.hidden || contextLost || menuFlying) { lastTime = 0; return; }
+    if (document.hidden || contextLost) { lastTime = 0; return; }
     const time = reduced ? 0 : now / 1000;
     glass.userData.rainbowTime.value = time;
     const n = chapters.length;
@@ -341,7 +333,6 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
     group.visible = glass.visible = opacity > 0.01;
     glass.userData.transmissionBackdrop.visible = group.visible;
     if (!group.visible) {
-      renderedPose = null;
       if (canvas.style.visibility !== 'hidden') canvas.style.visibility = 'hidden';
       updateLens(0);
       if (intro < 0.999 || Math.abs(dive - (isOpen ? 1 : 0)) > 0.002 || Math.abs(hide - (root.classList.contains('is-nav-menu-open') ? 1 : 0)) > 0.002) queue();
@@ -355,56 +346,11 @@ import { installGlassCube } from './cosgral-glass-cube.js?v=20261019editorial14'
       || Math.abs(dive - (isOpen ? 1 : 0)) > 0.002 || Math.abs(pointerX - px) + Math.abs(pointerY - py) > 0.004;
     if (now - lastRender < (active ? 14 : 42)) return;
     lastRender = now;
-    resizeTile();
     crop();
     canvas.style.visibility = 'visible';
     renderer.render(scene, camera);
     updateLens(opacity);
-    if (!renderedPose) renderedPose = { quaternion: new THREE.Quaternion() };
-    const centre = cubeScreen();
-    renderedPose.x = centre.x / width;
-    renderedPose.y = centre.y / height;
-    renderedPose.z = group.position.z;
-    renderedPose.scale = group.scale.x;
-    renderedPose.quaternion.copy(group.quaternion);
-    renderedPose.opacity = opacity;
   }
-
-  const menuFlight = {
-    getMenuFlightPose() {
-      if (!renderedPose || renderedPose.opacity < 0.1 || contextLost ||
-          renderedPose.x < 0 || renderedPose.x > 1 || renderedPose.y < 0 || renderedPose.y > 1) return null;
-      return renderedPose;
-    },
-    setMenuFlightActive(active) {
-      menuFlying = active;
-      if (active) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-        // Keep the existing GL layer and move it above the dimming backdrop.
-        portal.style.zIndex = '9995';
-        updateLens(0);
-      } else {
-        portal.style.zIndex = normalZ;
-        lastTime = 0;
-        lastRender = 0;
-        queue();
-      }
-    },
-    render(menuGroup, opacity) {
-      if (contextLost) return false;
-      resizeTile();
-      group.position.copy(menuGroup.position);
-      group.quaternion.copy(menuGroup.quaternion);
-      group.scale.copy(menuGroup.scale);
-      glass.material.opacity = opacity;
-      glass.material.depthWrite = opacity > 0.995;
-      glass.visible = group.visible = glass.userData.transmissionBackdrop.visible = true;
-      crop();
-      renderer.render(scene, camera);
-    },
-  };
-  window.cosgralCube?.setPageMenuFlight?.(menuFlight);
   scroller.addEventListener('scroll', queue, { passive: true });
   new ResizeObserver(resize).observe(scroller);
   new MutationObserver(queue).observe(root, { attributes: true, attributeFilter: ['class'] });

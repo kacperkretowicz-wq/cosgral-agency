@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { lstatSync, readFileSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { isAbsolute, relative } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
-const root = new URL('../designkopia/cosgral-agency/', import.meta.url);
+const root = new URL('./release/', import.meta.url);
 const expectedHost = 'h109.seohost.pl';
 const publicOrigin = 'https://cosgral.pl/';
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -163,7 +164,10 @@ function createTransport(username, password, port) {
 
 function readSource(path) {
   const source = new URL(path, root);
-  if (!lstatSync(source).isFile()) throw new Error(`Release source is not a regular file: ${path}`);
+  const resolved = relative(realpathSync(root), realpathSync(source));
+  if (!lstatSync(source).isFile() || resolved.startsWith('..') || isAbsolute(resolved)) {
+    throw new Error(`Release source is outside the release folder or is not a regular file: ${path}`);
+  }
   return readFileSync(source);
 }
 

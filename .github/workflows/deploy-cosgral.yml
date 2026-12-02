@@ -26,17 +26,15 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: |
-            deployment
-            designkopia/cosgral-agency
+          sparse-checkout: .github
       - name: Check deployment code and release checksums
         run: |
-          node --test deployment/deploy-cosgral.test.mjs
-          node deployment/deploy-cosgral.mjs --check-manifest
+          node --test .github/cosgral/deploy-cosgral.test.mjs
+          node .github/cosgral/deploy-cosgral.mjs --check-manifest
       - name: Validate, publish when requested, and verify
         env:
           COSGRAL_FTPS_USER: ${{ secrets.COSGRAL_FTPS_USER }}
           COSGRAL_FTPS_PASSWORD: ${{ secrets.COSGRAL_FTPS_PASSWORD }}
           COSGRAL_FTPS_PORT: ${{ vars.COSGRAL_FTPS_PORT }}
           COSGRAL_PUBLISH: ${{ inputs.publish }}
-        run: node deployment/deploy-cosgral.mjs
+        run: node .github/cosgral/deploy-cosgral.mjs
